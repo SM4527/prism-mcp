@@ -5,7 +5,8 @@
 [![release](https://img.shields.io/github/v/release/SM4527/prism-mcp?color=orange)](https://github.com/SM4527/prism-mcp/releases)
 [![M8ven Score](https://m8ven.ai/badge/mcp/sm4527-prism-mcp-eqsac8?v=d4ab3c6b950a513f10dabb3f40c98701)](https://m8ven.ai/mcp/sm4527-prism-mcp-eqsac8?s=readme)
 
-A read-only MCP server (stdio) that lets an AI assistant answer questions about your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine and only talks to loopback addresses.
+A read-only MCP server (stdio) that lets an AI assistant answer questions about your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine (on the host, not in Docker) and only talks to loopback addresses.
+>>>>>>> 718ae05 (Use shared prism network to reach FolioPrism)
 
 A personal analysis tool, not investment advice. Data comes from your own FolioPrism and SignalPrism instances.
 
@@ -180,6 +181,7 @@ Tested on Windows on ARM (Snapdragon X): Claude Desktop ran as native ARM64 and 
 
 - Ask the assistant to call `prism_status` first. It shows the stack, detail level, enabled tools and whether each app is reachable.
 - Confirm FolioPrism (`127.0.0.1:8420` for the sample stack) and SignalPrism (`127.0.0.1:8500`) are running and listening on loopback.
+- Apps in Docker Engine inside WSL2, server and client on Windows: Windows reaches the apps' `127.0.0.1` ports through WSL's localhost forwarding. If a port is unreachable from Windows after sleep or restart, set `networkingMode=mirrored` under `[wsl2]` in `%USERPROFILE%\.wslconfig` and run `wsl --shutdown`.
 - Use an absolute path for `--config` or `PRISM_MCP_CONFIG`. A missing or invalid config stops the server.
 - Check `~/.prism-mcp/logs/calls.jsonl` (or your `logDir`) to see which tools were called, with what arguments, and whether they succeeded.
 
