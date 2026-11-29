@@ -29,6 +29,10 @@ A personal analysis tool, not investment advice. Data comes from your own FolioP
 
 *prism_status verifying both sample stacks and percent detail level, Qwen3 4B Instruct in LM Studio*
 
+![signalprism_status on the sample stack](docs/signalprism-status.png)
+
+*signalprism_status on the sample stack, with a local Qwen3 4B in LM Studio*
+
 ## Example
 
 Question: *Any insider buys in my holdings in the last 30 days?*
