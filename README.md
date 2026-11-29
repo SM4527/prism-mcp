@@ -7,7 +7,17 @@
 
 A read-only MCP server (stdio) that lets an AI assistant answer questions about your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine (on the host, not in Docker) and only talks to loopback addresses.
 
-A personal analysis tool, not investment advice. Data comes from your own FolioPrism and SignalPrism instances.
+## Disclaimer
+
+Prism MCP is a personal analysis tool, not investment advice. Data comes from your own FolioPrism and SignalPrism instances.
+
+```mermaid
+flowchart LR
+    FP["FolioPrism :8420"] --> MCP["prism-mcp (stdio)"]
+    SP["SignalPrism :8500"] --> MCP
+    MCP --> AI["AI Client (LM Studio / Claude)"]
+    MCP --> PB["PrismBrief CLI"]
+```
 
 **Tech stack.** Node 24+, TypeScript 6, the v1 MCP TypeScript SDK (`@modelcontextprotocol/sdk`, stdio transport), zod, decimal.js and Vitest. It connects to a local FolioPrism instance (sample stack on `127.0.0.1:8420`) and/or a local SignalPrism instance (sample stack on `127.0.0.1:8500`).
 
@@ -99,7 +109,14 @@ Small local models can add details that aren't in the tool's answer. Expand the 
 | `percent` (default) | Percentages, tickers and names. No dollar amounts, no portfolio total | Any client |
 | `full` | Adds dollar values and the portfolio total | Local models only |
 
-**Sample vs personal stack.** The default points at FolioPrism's sample stack on port 8420. Pointing at your personal stack (port 8430) is your own choice, made in your own config outside this repo. The server refuses any base URL that is not `127.0.0.1`, `localhost` or `[::1]`, and only sends GET requests.
+| | Sample stack (default) | Personal stack (optional) |
+|---|---|---|
+| Upstream ports | FolioPrism `:8420`, SignalPrism `:8500` | FolioPrism `:8430`, SignalPrism `:8510` |
+| Config | Built-in defaults (no file needed) | External JSON file via `--config` or `PRISM_MCP_CONFIG` |
+| `detail` level | `percent` (default) | `percent` or `full` (set in external config only) |
+| Recommended clients | Any client (LM Studio, Claude Desktop) | Local models only when `detail: "full"` |
+
+The server refuses any base URL that is not `127.0.0.1`, `localhost` or `[::1]`, and only sends GET requests.
 
 `npm run privacy-scan` runs on pre-push (`.githooks/pre-push`) and blocks local config, env files and logs. `npm install` activates the hook through the `prepare` script; if you skipped it, run `git config core.hooksPath .githooks` once.
 
@@ -128,8 +145,7 @@ SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until yo
 
 *Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
 
-- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first. Pointing at your personal stack (port 8510) is your own choice, made in your own config outside this repo.
-- Tools: `signalprism_recent` (`days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan`), `signalprism_clusters` (`days`), `signalprism_ticker` (`ticker`). Each answer starts with `as of <time>`. `signalprism_status` takes no input, is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
+- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first.- Tools: `signalprism_recent` (`days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan`), `signalprism_clusters` (`days`), `signalprism_ticker` (`ticker`). Each answer starts with `as of <time>`. `signalprism_status` takes no input, is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
 - Same guards as FolioPrism: loopback only, GET only, per-tool allowlist, calls logged without results. `prism_status` shows whether SignalPrism is reachable, sample or personal, its last poll and whether polling is paused.
 - Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or null).
 - Research data, not investment advice.
