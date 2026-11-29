@@ -87,13 +87,17 @@ export interface FakeSignalPrism {
   requests: { method: string; url: string }[];
   /** Override a response body by file name without extension, such as "status". */
   bodies: Record<string, string>;
+  /** Wait this long before answering, to test timeouts. */
+  delayMs: number;
 }
 
 function respondSignalPrism(fake: FakeSignalPrism, req: IncomingMessage, res: ServerResponse): void {
   const url = new URL(req.url ?? "/", fake.baseUrl);
   const send = (status: number, body: string) => {
-    res.writeHead(status, { "content-type": "application/json" });
-    res.end(body);
+    setTimeout(() => {
+      res.writeHead(status, { "content-type": "application/json" });
+      res.end(body);
+    }, fake.delayMs);
   };
   const body = (name: string) => fake.bodies[name] ?? signalFixture(name);
   const allowed = SIGNALPRISM_PARAMS[url.pathname] ?? [];
@@ -114,6 +118,7 @@ export async function startFakeSignalPrism(): Promise<FakeSignalPrism> {
     baseUrl: "",
     requests: [],
     bodies: {},
+    delayMs: 0,
     server: createHttpServer((req, res) => {
       fake.requests.push({ method: req.method ?? "", url: req.url ?? "" });
       respondSignalPrism(fake, req, res);
@@ -169,13 +174,15 @@ export async function connectToFake(
   return { client, fake };
 }
 
-export interface SignalPrismFakeOptions {
+export interface SignalPrismFakeOptions extends ServerOptions {
   detail?: "percent" | "full";
   tools?: Record<string, boolean>;
 }
 
 /** Start a fake SignalPrism and connect an MCP client to a server with SignalPrism enabled against it. */
-export async function connectToFakeSignalPrism({ detail, tools }: SignalPrismFakeOptions = {}): Promise<{
+export async function connectToFakeSignalPrism(
+  { detail, tools, ...options }: SignalPrismFakeOptions = {},
+): Promise<{
   client: Client;
   fake: FakeSignalPrism;
 }> {
@@ -184,7 +191,7 @@ export async function connectToFakeSignalPrism({ detail, tools }: SignalPrismFak
     ...(detail && { detail }),
     apps: { signalprism: { enabled: true, baseUrl: fake.baseUrl, ...(tools && { tools }) } },
   };
-  return { client: await connectClient(raw), fake };
+  return { client: await connectClient(raw, options), fake };
 }
 
 /** Call a tool and return its text and structured content. */

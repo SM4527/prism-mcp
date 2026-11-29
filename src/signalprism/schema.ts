@@ -94,7 +94,29 @@ export const StatusResponse = z.strictObject({
     .nullable(),
   paused_until: z.string().nullable(),
   parse_errors: z.number().int(),
+  /** Added in SignalPrism after 0.2.0; optional so an older SignalPrism still parses. */
+  last_success_at: z.string().nullable().optional(),
 });
+
+const isoTime = z.iso.datetime({ offset: true });
+
+/**
+ * Output of `signalprism_status`, stable for callers such as PrismBrief. Times are ISO 8601 with an
+ * offset. When SignalPrism isn't reachable, everything but `reachable`, `lastError` and `checkedAt` is null.
+ */
+export const SignalPrismStatusShape = {
+  reachable: z.boolean(),
+  stack: z.enum(["sample", "personal"]).nullable(),
+  lastPollAt: isoTime.nullable(),
+  lastSuccessfulPollAt: isoTime.nullable(),
+  parseErrorsTotal: z.number().int().nullable(),
+  companiesWatched: z.number().int().nullable(),
+  backoffUntil: isoTime.nullable(),
+  lastError: z.string().nullable(),
+  checkedAt: isoTime,
+};
+export const SignalPrismStatusOutput = z.strictObject(SignalPrismStatusShape);
+export type SignalPrismStatusOutput = z.infer<typeof SignalPrismStatusOutput>;
 
 export type SignalItem = z.infer<typeof SignalItem>;
 export type SignalsResponse = z.infer<typeof SignalsResponse>;

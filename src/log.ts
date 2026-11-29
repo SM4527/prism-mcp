@@ -9,6 +9,8 @@ export interface CallEntry {
   resultBytes: number;
   durationMs: number;
   ok: boolean;
+  /** Why a call degraded, such as the schema path that failed. Never tool output. */
+  note?: string;
 }
 
 export type CallLog = (entry: CallEntry) => void;

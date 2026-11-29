@@ -26,10 +26,13 @@ export interface ClientOptions {
   ttlMs?: number;
   timeoutMs?: number;
   now?: () => number;
+  /** Timeout of `status({ fresh: true })`, shorter than the others so a health check answers fast. */
+  statusTimeoutMs?: number;
 }
 
 export interface SignalPrismClient {
-  status(): Promise<StatusResponse>;
+  /** The status, cached; with `fresh` always a new request. */
+  status(options?: { fresh?: boolean }): Promise<StatusResponse>;
   signals(query: SignalsQuery): Promise<SignalsResponse>;
   clusters(days?: number): Promise<ClustersResponse>;
   ticker(symbol: string): Promise<TickerResponse>;
@@ -47,7 +50,7 @@ export function withQuery(path: string, params: Record<string, string | number |
 /** A GET-only SignalPrism client that caches each URL for `ttlMs`. */
 export function createSignalPrismClient(
   baseUrl: string,
-  { ttlMs = 30_000, timeoutMs = SIGNALPRISM_TIMEOUT_MS, now = Date.now }: ClientOptions = {},
+  { ttlMs = 30_000, timeoutMs = SIGNALPRISM_TIMEOUT_MS, now = Date.now, statusTimeoutMs = 5000 }: ClientOptions = {},
 ): SignalPrismClient {
   const cache = new Map<string, { at: number; value: Promise<unknown> }>();
 
@@ -61,7 +64,10 @@ export function createSignalPrismClient(
   }
 
   return {
-    status: () => get("/api/mcp/status", parseStatus),
+    status: ({ fresh = false } = {}) =>
+      fresh
+        ? getJson(baseUrl, "/api/mcp/status", { app: APP, timeoutMs: statusTimeoutMs }).then(parseStatus)
+        : get("/api/mcp/status", parseStatus),
     signals: (query) => get(withQuery("/api/mcp/signals", { ...query }), parseSignals),
     clusters: (days) => get(withQuery("/api/mcp/clusters", { days }), parseClusters),
     ticker: (symbol) => get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker),

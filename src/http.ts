@@ -1,6 +1,14 @@
 /** An error from a Prism app, with a message fit to show the user as-is. */
 export class PrismAppError extends Error {
   name = "PrismAppError";
+
+  /** True when the app never answered: refused connection or timeout. */
+  constructor(
+    message: string,
+    readonly unreachable = false,
+  ) {
+    super(message);
+  }
 }
 
 export interface GetOptions {
@@ -10,9 +18,9 @@ export interface GetOptions {
 
 function connectionError(error: unknown, url: URL, { app, timeoutMs }: GetOptions): PrismAppError {
   if (error instanceof Error && error.name === "TimeoutError") {
-    return new PrismAppError(`${app} on ${url.host} didn't answer within ${timeoutMs / 1000} s`);
+    return new PrismAppError(`${app} on ${url.host} didn't answer within ${timeoutMs / 1000} s`, true);
   }
-  return new PrismAppError(`${app} isn't running on ${url.host}`);
+  return new PrismAppError(`${app} isn't running on ${url.host}`, true);
 }
 
 /** GET a JSON document from a Prism app. This client never sends any other method. */

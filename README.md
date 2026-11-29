@@ -23,6 +23,7 @@ A personal analysis tool, not investment advice. Data comes from your own FolioP
 | `signalprism_recent` | Recent scored insider purchases from SEC Form 4 filings (off until enabled) |
 | `signalprism_clusters` | Several insiders buying the same stock close together |
 | `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters |
+| `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem |
 
 ![Prism Status](docs/prism-status.png)
 
@@ -124,7 +125,7 @@ SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until yo
 *Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
 
 - Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first. Pointing at your personal stack (port 8510) is your own choice, made in your own config outside this repo.
-- Tools: `signalprism_recent` (`days`, `minScore`, `role`, `heldOnly`, `includePlan`), `signalprism_clusters` (`days`), `signalprism_ticker` (`ticker`). Each answer starts with `as of <time>`. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
+- Tools: `signalprism_recent` (`days`, `minScore`, `role`, `heldOnly`, `includePlan`), `signalprism_clusters` (`days`), `signalprism_ticker` (`ticker`). Each answer starts with `as of <time>`. `signalprism_status` takes no input, is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
 - Same guards as FolioPrism: loopback only, GET only, per-tool allowlist, calls logged without results. `prism_status` shows whether SignalPrism is reachable, sample or personal, its last poll and whether polling is paused.
 - Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or null).
 - Research data, not investment advice.
