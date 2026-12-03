@@ -14,6 +14,8 @@ export class PrismAppError extends Error {
 export interface GetOptions {
   app: string;
   timeoutMs: number;
+  /** Message to use instead of the generic one when the app answers 404. */
+  notFound?: string;
 }
 
 function connectionError(error: unknown, url: URL, { app, timeoutMs }: GetOptions): PrismAppError {
@@ -32,6 +34,7 @@ export async function getJson(baseUrl: string, path: string, options: GetOptions
   } catch (error) {
     throw connectionError(error, url, options);
   }
+  if (response.status === 404 && options.notFound) throw new PrismAppError(options.notFound);
   if (!response.ok) throw new PrismAppError(`${options.app} returned HTTP ${response.status} for ${url.pathname}`);
   try {
     return await response.json();

@@ -10,6 +10,16 @@ import { createServer, type ServerOptions } from "../src/server.js";
 
 export const analysisFixture = readFileSync("tests/fixtures/analysis.json", "utf8");
 
+export const driftFixture = readFileSync("tests/fixtures/drift.json", "utf8");
+
+/** The drift fixture as JSON text after `change` edits a parsed copy of it. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- tests edit arbitrary fixture JSON
+export function driftWith(change: (drift: any) => void): string {
+  const drift = JSON.parse(driftFixture);
+  change(drift);
+  return JSON.stringify(drift);
+}
+
 /** The fixture as JSON text after `change` edits a parsed copy of it. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- tests edit arbitrary fixture JSON
 export function fixtureWith(change: (analysis: any) => void): string {
@@ -26,6 +36,8 @@ export interface FakeFolioPrism {
   requests: { method: string; url: string }[];
   mode: FakeMode;
   body: string;
+  driftBody: string;
+  driftStatus: number;
 }
 
 const SLOW_MS = 1000;
@@ -38,6 +50,7 @@ function respond(fake: FakeFolioPrism, req: IncomingMessage, res: ServerResponse
   };
   if (req.method !== "GET") return send(405, '{"error":"method not allowed"}');
   if (path === "/api/health") return send(200, '{"ok":true}');
+  if (path === "/api/drift") return send(fake.driftStatus, fake.driftBody);
   if (path !== "/api/analysis") return send(404, '{"error":"not found"}');
   if (fake.mode === "http500") return send(500, '{"error":"boom"}');
   if (fake.mode === "malformed") return send(200, '{"summary":{"name":42}}');
@@ -56,6 +69,8 @@ export async function startFakeFolioPrism(mode: FakeMode = "ok"): Promise<FakeFo
     requests: [],
     mode,
     body: analysisFixture,
+    driftBody: driftFixture,
+    driftStatus: 200,
     server: createHttpServer((req, res) => {
       fake.requests.push({ method: req.method ?? "", url: req.url ?? "" });
       respond(fake, req, res);

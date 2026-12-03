@@ -15,11 +15,12 @@ describe("MCP protocol", () => {
     await client.close();
   });
 
-  it("lists all 7 tools when FolioPrism is enabled, each read-only with an output schema", async () => {
+  it("lists all 8 tools when FolioPrism is enabled, each read-only with an output schema", async () => {
     const client = await connectClient({ apps: { folioprism: { baseUrl: BASE_URL } } });
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([
       "folioprism_data_quality",
+      "folioprism_drift",
       "folioprism_fund_overlap",
       "folioprism_prism_view",
       "folioprism_stock_exposure",

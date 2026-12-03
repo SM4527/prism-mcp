@@ -10,10 +10,11 @@ const CALLS: [string, Record<string, unknown>][] = [
   ["folioprism_stock_exposure", { ticker: "AAPL" }],
   ["folioprism_fund_overlap", { fundA: "VTI", fundB: "FXAIX" }],
   ["folioprism_data_quality", {}],
+  ["folioprism_drift", {}],
 ];
 
 /** Tools with dollar values at detail "full". */
-const DOLLAR_TOOLS = CALLS.filter(([name]) => !["prism_status", "folioprism_data_quality"].includes(name));
+const DOLLAR_TOOLS = CALLS.filter(([name]) => !["prism_status", "folioprism_data_quality", "folioprism_drift"].includes(name));
 
 const DOLLARS = /\$|usd|cents/i;
 

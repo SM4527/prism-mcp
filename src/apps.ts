@@ -7,6 +7,7 @@ export const APP_TOOLS: Record<string, readonly string[]> = {
     "folioprism_stock_exposure",
     "folioprism_fund_overlap",
     "folioprism_data_quality",
+    "folioprism_drift",
   ],
   signalprism: ["signalprism_recent", "signalprism_clusters", "signalprism_ticker", "signalprism_status"],
 };

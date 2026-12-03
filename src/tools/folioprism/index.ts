@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ToolContext } from "../register.js";
 import { registerDataQuality } from "./data-quality.js";
+import { registerDrift } from "./drift.js";
 import { registerFundOverlap } from "./fund-overlap.js";
 import { registerPrismView } from "./prism-view.js";
 import { registerStockExposure } from "./stock-exposure.js";
@@ -15,4 +16,5 @@ export function registerFolioPrismTools(server: McpServer, ctx: ToolContext): vo
   registerStockExposure(server, ctx);
   registerFundOverlap(server, ctx);
   registerDataQuality(server, ctx);
+  registerDrift(server, ctx);
 }

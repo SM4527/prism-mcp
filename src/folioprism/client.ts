@@ -1,4 +1,5 @@
 import { getJson } from "../http.js";
+import { type Drift, parseDrift } from "./drift-schema.js";
 import { type Analysis, parseAnalysis } from "./schema.js";
 
 const APP = "FolioPrism";
@@ -12,7 +13,11 @@ export interface ClientOptions {
 
 export interface FolioPrismClient {
   analysis(mergeShareClasses: boolean): Promise<Analysis>;
+  /** Never cached: each call updates FolioPrism's stored drift status. */
+  drift(): Promise<Drift>;
 }
+
+const DRIFT_NEEDS_NEWER = "folioprism_drift needs FolioPrism 1.4.0 or newer";
 
 /** A GET-only FolioPrism client that caches each analysis URL for `ttlMs`. */
 export function createFolioPrismClient(
@@ -30,6 +35,9 @@ export function createFolioPrismClient(
       value.catch(() => cache.delete(path));
       cache.set(path, { at: now(), value });
       return value;
+    },
+    async drift() {
+      return parseDrift(await getJson(baseUrl, "/api/drift", { app: APP, timeoutMs, notFound: DRIFT_NEEDS_NEWER }));
     },
   };
 }

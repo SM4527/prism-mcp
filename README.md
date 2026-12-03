@@ -30,6 +30,7 @@ flowchart LR
 | `folioprism_stock_exposure` | How much of the portfolio is in one stock, in total and through each fund |
 | `folioprism_fund_overlap` | Stocks two held funds both own, with each fund's weight |
 | `folioprism_data_quality` | Freshness and completeness of FolioPrism's data |
+| `folioprism_drift` | Whether your portfolio is inside your own targets and limits (needs FolioPrism 1.4.0); updates FolioPrism's stored drift status |
 | `signalprism_recent` | Recent scored insider purchases from SEC Form 4 filings (off until enabled) |
 | `signalprism_clusters` | Several insiders buying the same stock close together |
 | `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters |
@@ -129,7 +130,7 @@ FolioPrism analyzes your portfolio, including look-through exposure across funds
 *Sample portfolio, Qwen3 4B Instruct in LM Studio*
 
 - Sample stack: `baseUrl` defaults to `http://127.0.0.1:8420`. Start FolioPrism's sample stack first.
-- Tools: `folioprism_summary` (`mergeShareClasses`), `folioprism_prism_view` (`section`; all sections when omitted), `folioprism_top_stocks` (`limit`, 1-50), `folioprism_stock_exposure` (`ticker`), `folioprism_fund_overlap` (`fundA`, `fundB`, `limit`), `folioprism_data_quality` (no parameters). `prism_status` (no parameters) shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
+- Tools: `folioprism_summary` (`mergeShareClasses`), `folioprism_prism_view` (`section`; all sections when omitted), `folioprism_top_stocks` (`limit`, 1-50), `folioprism_stock_exposure` (`ticker`), `folioprism_fund_overlap` (`fundA`, `fundB`, `limit`), `folioprism_data_quality` (no parameters), `folioprism_drift` (no parameters; breached rules first, then recovering, unknown with reason, and a count of ok rules; never cached, and calling it updates FolioPrism's stored drift status, derived state only). `prism_status` (no parameters) shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
 - At `percent` detail, results hold percentages, tickers and names only. At `full` (set in your config file, never by the model) they add dollar values (`valueUsd`, the yearly fee in `folioprism_prism_view`) and the portfolio total (`totalUsd` in `folioprism_summary`).
 - Same guards as SignalPrism: loopback only, GET only, per-tool allowlist, calls logged without results.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- `folioprism_drift`: your portfolio rules from FolioPrism 1.4.0 (`GET /api/drift`). Text lists breached rules with over-cap tickers first, then breached rules that are recovering, unknown rules with their reason, and a count of ok rules. A recovering rule is still breached. Percentages only; `coveragePct` is equity look-through coverage and is null when no stocks are held.
+- Never cached. Calling it updates FolioPrism's stored drift status (derived state only; holdings and rules are not changed).
+- On by default with FolioPrism; turn off with `"tools": { "folioprism_drift": false }`. With an older FolioPrism the tool says it needs 1.4.0 or newer.
+- The server now reports its version from `package.json`.
+
 ## 0.3.0
 
 - `signalprism_status`: SignalPrism health as structured data (reachable, stack, last poll, last successful poll, parse errors, companies watched, SEC backoff, latest problem) for watchdogs such as PrismBrief. Never cached; a down or slow SignalPrism gives `reachable: false`, not an error. Part of the signalprism group, and can be turned off on its own.
