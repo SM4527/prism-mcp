@@ -54,7 +54,7 @@ Question: *Any insider buys in my holdings in the last 30 days?*
 
 The model calls `signalprism_recent` with `days: 30` (and `heldOnly: true` on a stack that has holdings). Abridged answer, sample data:
 
-```
+```text
 as of 2026-11-27 11:50 ET
 IRBR (IRONBRIDGE INDUSTRIAL CORP): Nakamura Ren, CEO, bought $12,000, +16%, on 2026-11-25, filed 2026-11-26, score 6
 ACMR (ACME ROBOTICS CORP): Okafor Sam, DIRECTOR, bought $31,200, +60%, on 2026-11-16, filed 2026-11-17, score 8 [cluster]
@@ -167,7 +167,7 @@ Tested on Windows on ARM (Snapdragon X, 16 GB RAM). The steps are the same on ma
 1. Install [LM Studio](https://lmstudio.ai) and Node 24. On Windows on ARM use the ARM64 builds of both (Windows on Snapdragon is supported; see Qualcomm's [LM Studio tutorial for Windows on Snapdragon](https://www.qualcomm.com/developer/blog/2025/02/how-to-run-deepseek-windows-snapdragon-tutorial-lmstudio)); `node -p process.arch` should print `arm64`.
 2. Download a 4B model with tool-use support, for example a Qwen3 4B build. Check for the tool-use badge. Small models can be unreliable at tool calls; Gemma 3 4B may struggle.
 3. Run `npm run build` and create your config outside the repo.
-4. In the right sidebar open the Program tab (labelled Integration in newer versions), then Install, then Edit mcp.json (`%USERPROFILE%\.lmstudio\mcp.json`). Add one of:
+4. In the right sidebar open the Program tab (labeled Integration in newer versions), then Install, then Edit mcp.json (`%USERPROFILE%\.lmstudio\mcp.json`). Add one of:
 
    ```json
    {
@@ -217,7 +217,12 @@ Tested on Windows on ARM (Snapdragon X): Claude Desktop ran as native ARM64 and 
 
 ## Development
 
-`npm test`, `npm run lint`. Built on the v1 MCP TypeScript SDK (`@modelcontextprotocol/sdk`). Demo recording steps: `docs/demo-checklist.md`.
+```sh
+npm test
+npm run lint
+```
+
+Built on the v1 MCP TypeScript SDK (`@modelcontextprotocol/sdk`). Demo recording steps: `docs/demo-checklist.md`.
 
 ## Built with Claude Code
 
