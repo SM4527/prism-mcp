@@ -40,8 +40,10 @@ describe("folioprism_data_quality", () => {
       benchmarkHoldingsAsOf: "2026-06-30",
       lookThroughPct: 89.3059,
       fundCoveredPct: 87.9548,
+      equityLookThroughPct: 99.8118,
       unavailableFunds: [],
     });
+    expect(text).toContain("Equity look-through coverage: 99.81% of stock exposure.");
     expect(text).toContain("Oldest fund holdings: VTI 2026-06-30");
     expect(text).toContain("Fund holdings older than 180 days: none.");
   });
@@ -54,6 +56,25 @@ describe("folioprism_data_quality", () => {
       { ticker: "SCHD", asOf: "2026-08-31" },
     ]);
     expect(text).toContain("Fund holdings older than 180 days: VTI 2026-06-30, FXAIX 2026-08-31, SCHD 2026-08-31.");
+  });
+
+  it("reports null equity coverage as no stocks held", async () => {
+    const body = fixtureWith((a) => {
+      a.intersection.coverage.equityLookThroughPct = null;
+    });
+    const { structured, text } = await dataQuality("2026-11-24T00:00:00Z", body);
+    expect(structured.equityLookThroughPct).toBeNull();
+    expect(text).toContain("Equity look-through coverage: no stocks held.");
+  });
+
+  it("omits equity coverage when FolioPrism does not send it", async () => {
+    const body = fixtureWith((a) => {
+      delete a.intersection.coverage.equityLookThroughPct;
+    });
+    const { structured, text } = await dataQuality("2026-11-24T00:00:00Z", body);
+    expect(structured).not.toHaveProperty("equityLookThroughPct");
+    expect(structured.lookThroughPct).toBe(89.3059);
+    expect(text).not.toContain("Equity look-through");
   });
 
   it("skips direct stock holdings even with an old date", async () => {

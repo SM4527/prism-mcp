@@ -25,6 +25,7 @@ const Output = {
   benchmarkHoldingsAsOf: z.string().nullable(),
   lookThroughPct: PctOutput,
   fundCoveredPct: PctOutput,
+  equityLookThroughPct: PctOutput.nullable().optional(),
   unavailableFunds: z.array(z.string()),
 };
 
@@ -48,8 +49,16 @@ function quality({ summary, intersection: { coverage } }: Analysis, now: number)
     benchmarkHoldingsAsOf: summary.benchmarkHoldingsAsOf,
     lookThroughPct: pct(coverage.lookThroughPct),
     fundCoveredPct: pct(coverage.fundCoveredPct),
+    ...(coverage.equityLookThroughPct !== undefined && {
+      equityLookThroughPct: coverage.equityLookThroughPct === null ? null : pct(coverage.equityLookThroughPct),
+    }),
     unavailableFunds: coverage.items.filter((i) => i.unavailable).map((i) => i.ticker),
   };
+}
+
+function equityText(value: number | null | undefined): string[] {
+  if (value === undefined) return [];
+  return [`Equity look-through coverage: ${value === null ? "no stocks held" : `${pctText(value)} of stock exposure`}.`];
 }
 
 function describe(q: ReturnType<typeof quality>): string {
@@ -59,6 +68,7 @@ function describe(q: ReturnType<typeof quality>): string {
     `Oldest fund holdings: ${dates(q.oldestFundHoldings ? [q.oldestFundHoldings] : [])}. Benchmark holdings as of ${q.benchmarkHoldingsAsOf ?? "unknown"}.`,
     `Fund holdings older than ${STALE_DAYS} days: ${dates(q.staleFundHoldings)}.`,
     `Look-through covers ${pctText(q.lookThroughPct)} of the portfolio and ${pctText(q.fundCoveredPct)} of fund value.`,
+    ...equityText(q.equityLookThroughPct),
     `Funds without holdings data: ${listText(q.unavailableFunds)}.`,
   ].join("\n");
 }
@@ -73,7 +83,7 @@ export function registerDataQuality(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism data quality",
       description:
-        `How fresh and complete FolioPrism's data is: price time, stale or unpriced tickers, holdings dates, fund holdings older than ${STALE_DAYS} days, look-through coverage and funds without holdings data. ` +
+        `How fresh and complete FolioPrism's data is: price time, stale or unpriced tickers, holdings dates, fund holdings older than ${STALE_DAYS} days, look-through coverage (overall and of stock exposure) and funds without holdings data. ` +
         DATA_NOTICE,
       inputSchema: {},
       outputSchema: Output,

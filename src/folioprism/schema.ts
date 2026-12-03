@@ -55,6 +55,7 @@ const CoverageItem = z.object({
 const Coverage = z.object({
   lookThroughPct: Pct,
   fundCoveredPct: Pct,
+  equityLookThroughPct: Pct.nullable().optional(),
   items: z.array(CoverageItem),
 });
 

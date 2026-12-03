@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- folioprism_data_quality reports equity look-through coverage (covered stock exposure ÷ stock exposure) from FolioPrism 1.4.0; omitted with older FolioPrism.
+
 ## 0.4.0
 
 - `folioprism_drift`: your portfolio rules from FolioPrism 1.4.0 (`GET /api/drift`). Text lists breached rules with over-cap tickers first, then breached rules that are recovering, unknown rules with their reason, and a count of ok rules. A recovering rule is still breached. Percentages only; `coveragePct` is equity look-through coverage and is null when no stocks are held.

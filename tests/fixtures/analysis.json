@@ -1745,6 +1745,7 @@
       "otherPct": "10.6941",
       "fundCoveredPct": "87.9548",
       "fundOtherPct": "12.0452",
+      "equityLookThroughPct": "99.8118",
       "items": [
         {
           "ticker": "BND",
