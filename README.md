@@ -44,6 +44,10 @@ flowchart LR
 
 *signalprism_status on the sample stack, with a local Qwen3 4B in LM Studio*
 
+![folioprism_drift in LM Studio](docs/drift-lmstudio.png)
+
+*folioprism_drift in LM Studio with a local Qwen3 4B, against FolioPrism's sample stack.*
+
 ## Example
 
 Question: *Any insider buys in my holdings in the last 30 days?*
