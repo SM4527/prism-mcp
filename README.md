@@ -230,4 +230,4 @@ Plan, code and tests written in milestone sessions with Claude Code, each milest
 
 ## License
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).
