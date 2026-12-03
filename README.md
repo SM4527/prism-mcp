@@ -36,9 +36,9 @@ flowchart LR
 | `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem |
 
-![Prism Status](docs/prism-status.png)
+![All prism-mcp tools in LM Studio](docs/tools-lmstudio.png)
 
-*prism_status verifying both sample stacks and percent detail level, Qwen3 4B Instruct in LM Studio*
+*All prism-mcp tools in LM Studio with a local Qwen3 4B (sample stacks).*
 
 ![signalprism_status on the sample stack](docs/signalprism-status.png)
 
