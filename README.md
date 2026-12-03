@@ -21,20 +21,20 @@ flowchart LR
 
 **Tech stack.** Node 24+, TypeScript 6, the v1 MCP TypeScript SDK (`@modelcontextprotocol/sdk`, stdio transport), zod, decimal.js and Vitest. It connects to a local FolioPrism instance (sample stack on `127.0.0.1:8420`) and/or a local SignalPrism instance (sample stack on `127.0.0.1:8500`).
 
-| Tool | Answers |
-|---|---|
-| `prism_status` | Which apps are configured and reachable, sample or personal stack, enabled tools, detail level |
-| `folioprism_summary` | Holdings with weights, top-10 look-through concentration, stale or unpriced tickers |
-| `folioprism_prism_view` | Portfolio vs benchmark: allocation, style box, sectors, regions, valuation, fees, bonds |
-| `folioprism_top_stocks` | Largest look-through stock exposures and which funds contribute |
-| `folioprism_stock_exposure` | How much of the portfolio is in one stock, in total and through each fund |
-| `folioprism_fund_overlap` | Stocks two held funds both own, with each fund's weight |
-| `folioprism_data_quality` | Freshness and completeness of FolioPrism's data |
-| `folioprism_drift` | Whether your portfolio is inside your own targets and limits (needs FolioPrism 1.4.0); updates FolioPrism's stored drift status |
-| `signalprism_recent` | Recent scored insider purchases from SEC Form 4 filings (off until enabled) |
-| `signalprism_clusters` | Several insiders buying the same stock close together |
-| `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters |
-| `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem |
+| Tool | Answers | Parameters |
+|---|---|---|
+| `prism_status` | Which apps are configured and reachable, sample or personal stack, enabled tools, detail level | — |
+| `folioprism_summary` | Holdings with weights, top-10 look-through concentration, stale or unpriced tickers | `mergeShareClasses` |
+| `folioprism_prism_view` | Portfolio vs benchmark: allocation, style box, sectors, regions, valuation, fees, bonds | `section` (all sections when omitted) |
+| `folioprism_top_stocks` | Largest look-through stock exposures and which funds contribute | `limit` (1-50) |
+| `folioprism_stock_exposure` | How much of the portfolio is in one stock, in total and through each fund | `ticker` |
+| `folioprism_fund_overlap` | Stocks two held funds both own, with each fund's weight | `fundA`, `fundB`, `limit` |
+| `folioprism_data_quality` | Freshness and completeness of FolioPrism's data | — |
+| `folioprism_drift` | Whether your portfolio is inside your own targets and limits (needs FolioPrism 1.4.0); updates FolioPrism's stored drift status | — |
+| `signalprism_recent` | Recent scored insider purchases from SEC Form 4 filings (off until enabled) | `days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan` |
+| `signalprism_clusters` | Several insiders buying the same stock close together | `days` |
+| `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters | `ticker` |
+| `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
 ![All prism-mcp tools in LM Studio](docs/tools-lmstudio.png)
 
@@ -114,6 +114,8 @@ Small local models can add details that aren't in the tool's answer. Expand the 
 | `percent` (default) | Percentages, tickers and names. No dollar amounts, no portfolio total | Any client |
 | `full` | Adds dollar values and the portfolio total | Local models only |
 
+**Sample vs. personal stack.**
+
 | | Sample stack (default) | Personal stack (optional) |
 |---|---|---|
 | Upstream ports | FolioPrism `:8420`, SignalPrism `:8500` | FolioPrism `:8430`, SignalPrism `:8510` |
@@ -134,7 +136,8 @@ FolioPrism analyzes your portfolio, including look-through exposure across funds
 *Sample portfolio, Qwen3 4B Instruct in LM Studio*
 
 - Sample stack: `baseUrl` defaults to `http://127.0.0.1:8420`. Start FolioPrism's sample stack first.
-- Tools: `folioprism_summary` (`mergeShareClasses`), `folioprism_prism_view` (`section`; all sections when omitted), `folioprism_top_stocks` (`limit`, 1-50), `folioprism_stock_exposure` (`ticker`), `folioprism_fund_overlap` (`fundA`, `fundB`, `limit`), `folioprism_data_quality` (no parameters), `folioprism_drift` (no parameters; breached rules first, then recovering, unknown with reason, and a count of ok rules; never cached, and calling it updates FolioPrism's stored drift status, derived state only). `prism_status` (no parameters) shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
+- `folioprism_drift` lists breached rules first, then recovering, then unknown with the reason, and a count of ok rules. It is never cached, and calling it updates FolioPrism's stored drift status (derived state only).
+- `prism_status` shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
 - At `percent` detail, results hold percentages, tickers and names only. At `full` (set in your config file, never by the model) they add dollar values (`valueUsd`, the yearly fee in `folioprism_prism_view`) and the portfolio total (`totalUsd` in `folioprism_summary`).
 - Same guards as SignalPrism: loopback only, GET only, per-tool allowlist, calls logged without results.
 
@@ -150,44 +153,46 @@ SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until yo
 
 *Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
 
-- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first.- Tools: `signalprism_recent` (`days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan`), `signalprism_clusters` (`days`), `signalprism_ticker` (`ticker`). Each answer starts with `as of <time>`. `signalprism_status` takes no input, is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
+- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first.
+- Each answer starts with `as of <time>`. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
+- `signalprism_status` is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing.
 - Same guards as FolioPrism: loopback only, GET only, per-tool allowlist, calls logged without results. `prism_status` shows whether SignalPrism is reachable, sample or personal, its last poll and whether polling is paused.
-- Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or null).
+- Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or `null`).
 - Research data, not investment advice.
 
 ## Setup: LM Studio (local, recommended for real data)
 
-On Windows on ARM (Snapdragon X, 16 GB RAM):
+Tested on Windows on ARM (Snapdragon X, 16 GB RAM). The steps are the same on macOS, Linux and x64 Windows with the matching LM Studio and Node builds; the paths below are Windows examples.
 
-1. Install the ARM64 build of [LM Studio](https://lmstudio.ai) (Windows on Snapdragon is supported; see Qualcomm's [LM Studio tutorial for Windows on Snapdragon](https://www.qualcomm.com/developer/blog/2025/02/how-to-run-deepseek-windows-snapdragon-tutorial-lmstudio)) and Node 24 for ARM64. `node -p process.arch` should print `arm64`.
+1. Install [LM Studio](https://lmstudio.ai) and Node 24. On Windows on ARM use the ARM64 builds of both (Windows on Snapdragon is supported; see Qualcomm's [LM Studio tutorial for Windows on Snapdragon](https://www.qualcomm.com/developer/blog/2025/02/how-to-run-deepseek-windows-snapdragon-tutorial-lmstudio)); `node -p process.arch` should print `arm64`.
 2. Download a 4B model with tool-use support, for example a Qwen3 4B build. Check for the tool-use badge. Small models can be unreliable at tool calls; Gemma 3 4B may struggle.
 3. Run `npm run build` and create your config outside the repo.
 4. In the right sidebar open the Program tab (labelled Integration in newer versions), then Install, then Edit mcp.json (`%USERPROFILE%\.lmstudio\mcp.json`). Add one of:
 
-```json
-{
-  "mcpServers": {
-    "prism": {
-      "command": "node",
-      "args": ["C:/Users/YOU/projects/prism-mcp/dist/index.js", "--config", "C:/Users/YOU/prism-config.json"]
-    }
-  }
-}
-```
+   ```json
+   {
+     "mcpServers": {
+       "prism": {
+         "command": "node",
+         "args": ["C:/Users/YOU/projects/prism-mcp/dist/index.js", "--config", "C:/Users/YOU/prism-config.json"]
+       }
+     }
+   }
+   ```
 
-```json
-{
-  "mcpServers": {
-    "prism": {
-      "command": "node",
-      "args": ["C:/Users/YOU/projects/prism-mcp/dist/index.js"],
-      "env": { "PRISM_MCP_CONFIG": "C:/Users/YOU/prism-config.json" }
-    }
-  }
-}
-```
+   ```json
+   {
+     "mcpServers": {
+       "prism": {
+         "command": "node",
+         "args": ["C:/Users/YOU/projects/prism-mcp/dist/index.js"],
+         "env": { "PRISM_MCP_CONFIG": "C:/Users/YOU/prism-config.json" }
+       }
+     }
+   }
+   ```
 
-Clients pass only the environment variables listed in their config, so `PRISM_MCP_CONFIG` must be set in `env`.
+   Clients pass only the environment variables listed in their config, so `PRISM_MCP_CONFIG` must be set in `env`.
 
 5. Load the model, enable the `prism` server, and ask it to call `prism_status`. Confirm the stack (sample or personal), the detail level and the enabled tools before asking real questions. LM Studio asks you to confirm each tool call.
 
