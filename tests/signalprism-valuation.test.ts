@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { parseSignals, parseTicker } from "../src/signalprism/schema.js";
-import { signalText, valuationText } from "../src/tools/signalprism/shared.js";
+import { clusterText, ownSharesText, roleText, signalText, valuationText } from "../src/tools/signalprism/shared.js";
 
 const signals = parseSignals(JSON.parse(readFileSync("tests/fixtures/signalprism-v0.3.0/signals.json", "utf8"))).signals;
 const full = signals.find((s) => s.ticker === "ACMR")!;
@@ -43,10 +43,10 @@ describe("open-ended and missing enrichment values", () => {
     expect(parsed[2].enrichment?.status).toBe("error");
   });
 
-  it("shows only the price half for a fund and no line for a failed enrichment", () => {
+  it("shows only the price half for a fund and a reason for a failed enrichment", () => {
     const [, fund, failed] = parseSignals(synthetic()).signals;
     expect(valuationText(fund.enrichment)).toBe("+2.6% vs 200-DMA");
-    expect(signalText(failed)).not.toContain("\n");
+    expect(signalText(failed).split("\n")[1]).toBe("  Valuation: not computed — price provider error");
   });
 
   it("sets an enrichment of the wrong shape to null, keeps the signal and warns with the path only", () => {
@@ -107,5 +107,70 @@ describe("holdings label", () => {
   it("labels the percentage as holdings, not a return", () => {
     expect(signalText({ ...full, new_position: false, pct_increase: "16" })).toContain("holdings +16.0%");
     expect(signalText({ ...full, new_position: true })).toContain("New position");
+  });
+});
+
+const second = (s: Parameters<typeof signalText>[0]) => signalText(s).split("\n")[1];
+const withReasons = (reasons: Record<string, string>) => ({
+  ...full,
+  enrichment: { status: "partial", null_reasons: reasons },
+});
+
+describe("valuation line when nothing was computed", () => {
+  it("explains a fund with no SEC facts and no price", () => {
+    const s = withReasons({ eps_ttm: "no_sec_facts", pe_ttm: "no_sec_facts", close: "no_price" });
+    expect(second(s)).toBe(
+      "  Valuation: not computed — SEC has no financial data for this issuer (common for funds); no price lookup (filed outside the price window)",
+    );
+  });
+
+  it("explains a foreign issuer", () => {
+    expect(second(withReasons({ pe_ttm: "foreign_filer_unsupported" }))).toBe("  Valuation: not computed — foreign issuer, financials not supported");
+  });
+
+  it("explains a missing ticker", () => {
+    expect(second(withReasons({ close: "no_ticker" }))).toBe("  Valuation: not computed — no ticker to look up");
+  });
+
+  it("explains non-positive EPS when it is the only reason", () => {
+    expect(second(withReasons({ pe_ttm: "eps_not_meaningful" }))).toBe("  P/E n/m (negative EPS)");
+  });
+
+  it("says only not computed for an unknown code or no reasons", () => {
+    expect(second(withReasons({ pe_ttm: "something_new" }))).toBe("  Valuation: not computed");
+    expect(second(withReasons({}))).toBe("  Valuation: not computed");
+  });
+
+  it("says plan purchase when enrichment is null and a plan badge is set", () => {
+    expect(second({ ...full, enrichment: null, badges: ["plan:10b5-1"] })).toBe("  Valuation: not computed (plan purchase)");
+  });
+
+  it("adds no line when enrichment is null and it is not a plan purchase", () => {
+    expect(signalText({ ...full, enrichment: null, badges: [] })).not.toContain("\n");
+  });
+
+  it("keeps the existing line when values exist", () => {
+    expect(second(full)).toBe("  P/E 14.0 now · 13.2 at buy · +3.9% vs 200-DMA · P/B 2.8");
+  });
+});
+
+describe("whose shares and which role", () => {
+  it("says the insider bought the issuer's own shares", () => {
+    expect(ownSharesText("FMN")).toBe("insider buys of FMN's own shares");
+    expect(signalText(full).split("\n")[0]).toContain("ACMR (ACME ROBOTICS CORP): insider buys of ACMR's own shares; ");
+  });
+
+  it("writes roles as words in signals and clusters, and keeps unknown codes", () => {
+    expect(roleText("HOLDER_10PCT")).toBe("10% owner");
+    expect(roleText("OTHER_OFFICER")).toBe("officer");
+    expect(roleText("CEO")).toBe("CEO");
+    expect(roleText("NEW_ROLE")).toBe("NEW_ROLE");
+    expect(signalText({ ...full, role: "HOLDER_10PCT" })).toContain(", 10% owner, bought");
+    const cluster = {
+      ticker: "FMN", company: "X", insider_count: 2, total_value_usd: "1000", window_start: "a", window_end: "b", held_via: null,
+      members: [{ insider: "A", role: "OTHER_OFFICER", value_usd: "500", txn_date: "a" }],
+    };
+    expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("insiders bought FMN's own shares for $1,000");
+    expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("(officer, $500)");
   });
 });

@@ -96,7 +96,7 @@ describe("signalprism_ticker", () => {
   it("returns one ticker, any case", async () => {
     const { text, structured } = await callTool(client, "signalprism_ticker", { ticker: "gsbd" });
     expect(text.split("\n")[0]).toBe(asOfLine("ticker-GSBD"));
-    expect(text).toContain("GSBD (Goldman Sachs BDC, Inc.), not held");
+    expect(text).toContain("GSBD (Goldman Sachs BDC, Inc.), insider buys of GSBD's own shares, not held.");
     expect(structured).toMatchObject({ ticker: "GSBD", plan_count: 0 });
     expect(fake.requests[0].url).toBe("/api/mcp/ticker/GSBD");
   });

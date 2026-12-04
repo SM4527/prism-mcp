@@ -3,7 +3,7 @@ import * as z from "zod";
 import { TickerResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { asOfLine, clusterText, HOLDINGS_NOTICE, listLines, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
+import { asOfLine, clusterText, HOLDINGS_NOTICE, listLines, ownSharesText, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
 
 /** Register `signalprism_ticker`. */
 export function registerTicker(server: McpServer, ctx: ToolContext): void {
@@ -27,7 +27,7 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     async ({ ticker }) => {
       const r = await ctx.signalprism.ticker(ticker.toUpperCase());
       const held = r.held_via === null ? "not held" : `you hold it: ${r.held_via === "funds" ? "via funds" : "directly"}`;
-      const head = `${r.ticker} (${r.company ?? "unknown"}), ${held}. ${r.signals.length} signals since ${r.since}, ${r.plan_count} of them plan buys, ${r.clusters.length} clusters.`;
+      const head = `${r.ticker} (${r.company ?? "unknown"}), ${ownSharesText(r.ticker)}, ${held}. ${r.signals.length} signals since ${r.since}, ${r.plan_count} of them plan buys, ${r.clusters.length} clusters.`;
       const lines = [
         ...listLines(r.signals.map(signalText), "signals"),
         ...listLines(r.clusters.map(clusterText), "clusters"),

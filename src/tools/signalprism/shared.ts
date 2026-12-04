@@ -55,20 +55,59 @@ export function valuationText(e: SignalItem["enrichment"]): string | null {
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
+const REASON_TEXT: Record<string, string> = {
+  no_sec_facts: "SEC has no financial data for this issuer (common for funds)",
+  no_fundamentals: "SEC has no financial data for this issuer (common for funds)",
+  foreign_filer_unsupported: "foreign issuer, financials not supported",
+  eps_not_meaningful: "EPS is zero or negative",
+  no_price: "no price lookup (filed outside the price window)",
+  no_ticker: "no ticker to look up",
+  provider_error: "price provider error",
+};
+
+const ROLE_TEXT: Record<string, string> = {
+  PRESIDENT: "president",
+  OTHER_OFFICER: "officer",
+  DIRECTOR: "director",
+  HOLDER_10PCT: "10% owner",
+  OTHER: "other insider",
+};
+
+/** A role code as words ("HOLDER_10PCT" becomes "10% owner"); CEO, CFO, COO and unknown codes stay as they are. */
+export function roleText(role: string): string {
+  return ROLE_TEXT[role] ?? role;
+}
+
+/** Says whose shares were bought, so a fund's own shares are not confused with what it holds. */
+export function ownSharesText(ticker: string | null): string {
+  return `insider buys of ${ticker ?? "this issuer"}'s own shares`;
+}
+
+/** The valuation line: the parts that exist, or why none could be computed. Null when there is no enrichment and no plan flag. */
+export function valuationLine(s: SignalItem): string | null {
+  const e = s.enrichment;
+  if (!e) return s.badges.some((b) => b.startsWith("plan:")) ? "Valuation: not computed (plan purchase)" : null;
+  const parts = valuationText(e);
+  if (parts) return parts;
+  const codes = Object.values(e.null_reasons ?? {});
+  const reasons = [...new Set(codes.flatMap((code) => (code && REASON_TEXT[code] ? [REASON_TEXT[code]] : [])))];
+  return reasons.length > 0 ? `Valuation: not computed — ${reasons.join("; ")}` : "Valuation: not computed";
+}
+
 /** One signal as a line of text, followed by an indented valuation line when there is one. */
 export function signalText(s: SignalItem): string {
   const pct = s.new_position ? "New position" : s.pct_increase === null ? "holdings change unknown" : `holdings +${oneDecimal(s.pct_increase)}%`;
   const badges = s.badges.length > 0 ? ` [${s.badges.join(", ")}]` : "";
   const who = s.insiders.join(" and ");
-  const valuation = valuationText(s.enrichment);
-  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${who}, ${s.role}, bought ${dollars(s.value_usd)}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
+  const valuation = valuationLine(s);
+  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${ownSharesText(s.ticker)}; ${who}, ${roleText(s.role)}, bought ${dollars(s.value_usd)}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
   return valuation ? `${line}\n  ${valuation}` : line;
 }
 
 /** One cluster as a line of text. */
 export function clusterText(c: ClusterItem): string {
-  const members = c.members.map((m) => `${m.insider} (${m.role}, ${dollars(m.value_usd)})`).join("; ");
-  return `${c.ticker ?? "no ticker"} (${c.company ?? "unknown"}): ${c.insider_count} insiders bought ${dollars(c.total_value_usd)} from ${c.window_start} to ${c.window_end}${heldText(c.held_via)}: ${members}`;
+  const members = c.members.map((m) => `${m.insider} (${roleText(m.role)}, ${dollars(m.value_usd)})`).join("; ");
+  return `${c.ticker ?? "no ticker"} (${c.company ?? "unknown"}): ${c.insider_count} insiders bought ${c.ticker ?? "this issuer"}'s own shares for ${dollars(c.total_value_usd)} from ${c.window_start} to ${c.window_end}${heldText(c.held_via)}: ${members}`;
 }
 
 /** The first `TEXT_ROWS` lines, plus a note when more exist. */
