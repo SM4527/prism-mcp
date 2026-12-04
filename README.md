@@ -1,11 +1,11 @@
 # Prism MCP
 
 [![ci](https://img.shields.io/github/actions/workflow/status/SM4527/prism-mcp/ci.yml?branch=main&label=ci&logo=github)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
 [![release](https://img.shields.io/github/v/release/SM4527/prism-mcp?color=orange)](https://github.com/SM4527/prism-mcp/releases)
 [![M8ven Score](https://m8ven.ai/badge/mcp/sm4527-prism-mcp-eqsac8?v=d4ab3c6b950a513f10dabb3f40c98701)](https://m8ven.ai/mcp/sm4527-prism-mcp-eqsac8?s=readme)
 
-A read-only MCP server (stdio) that lets an AI assistant—or scheduled tools like [PrismBrief](https://github.com/SM4527/prismbrief)—query your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine (on the host, not in Docker) and only talks to loopback addresses.
+A read-only MCP server (stdio) that lets an AI assistant—or scheduled tools like [PrismBrief](https://github.com/SM4527/prismbrief)—query your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine (on the host, not in Docker) and only talks to loopback addresses. It never writes portfolio or SEC data; the only side effect is that `folioprism_drift` (a GET to FolioPrism's `/api/drift`) makes FolioPrism update its stored, derived drift status.
 
 ## Disclaimer
 
@@ -20,6 +20,8 @@ flowchart LR
 ```
 
 **Tech stack.** Node 24+, TypeScript 6, the v1 MCP TypeScript SDK (`@modelcontextprotocol/sdk`, stdio transport), zod, decimal.js and Vitest. It connects to a local FolioPrism instance (sample stack on `127.0.0.1:8420`) and/or a local SignalPrism instance (sample stack on `127.0.0.1:8500`).
+
+## Tools
 
 | Tool | Answers | Parameters |
 |---|---|---|
@@ -36,6 +38,9 @@ flowchart LR
 | `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters | `ticker` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
+<details>
+<summary>More screenshots</summary>
+
 ![All prism-mcp tools in LM Studio](docs/tools-lmstudio.png)
 
 *All prism-mcp tools in LM Studio with a local Qwen3 4B (sample stacks).*
@@ -48,21 +53,13 @@ flowchart LR
 
 *folioprism_drift in LM Studio with a local Qwen3 4B, against FolioPrism's sample stack.*
 
-## Example
+</details>
 
-Question: *Any insider buys in my holdings in the last 30 days?*
+## Prerequisites
 
-The model calls `signalprism_recent` with `days: 30` (and `heldOnly: true` on a stack that has holdings). Abridged answer, sample data:
-
-```text
-as of 2026-11-27 11:50 ET
-IRBR (IRONBRIDGE INDUSTRIAL CORP): Nakamura Ren, CEO, bought $12,000, +16%, on 2026-11-25, filed 2026-11-26, score 6
-ACMR (ACME ROBOTICS CORP): Okafor Sam, DIRECTOR, bought $31,200, +60%, on 2026-11-16, filed 2026-11-17, score 8 [cluster]
-ACMR (ACME ROBOTICS CORP): Okafor Sam, CFO, bought $20,000, +10%, on 2026-11-09, filed 2026-11-12, score 9 [cluster]
-...
-```
-
-The sample stack holds no positions, so the holdings filter returns nothing there; the rows above are unfiltered. A local model (Qwen3 4B Instruct in LM Studio) handled the tool calls well.
+- Node 24+.
+- FolioPrism running. Version 1.4.0 or newer is needed only for `folioprism_drift`.
+- SignalPrism is optional; its tools are off until you enable them.
 
 ## Run
 
@@ -76,7 +73,7 @@ Try it by hand with `npx @modelcontextprotocol/inspector node dist/index.js`. Fo
 
 ## Configure
 
-Pass a JSON file shaped like `config.example.json` with `--config <path>` or the `PRISM_MCP_CONFIG` environment variable. If both are set, `--config` wins. Use an absolute path: clients do not control the working directory. Without either, the server uses the FolioPrism sample stack on `http://127.0.0.1:8420` at the `percent` detail level. Keep your own config outside the repo. A missing or invalid config file stops the server; it never falls back to defaults.
+Pass a JSON file shaped like [config.example.json](config.example.json) with `--config <path>` or the `PRISM_MCP_CONFIG` environment variable. If both are set, `--config` wins. Use an absolute path: clients do not control the working directory. Without either, the server uses the FolioPrism sample stack on `http://127.0.0.1:8420` at the `percent` detail level. Keep your own config outside the repo. A missing or invalid config file stops the server; it never falls back to defaults.
 
 ```json
 {
@@ -100,65 +97,6 @@ Pass a JSON file shaped like `config.example.json` with `--config <path>` or the
 - `detail`: `percent` (default) or `full`. Only the config file sets it, never the model.
 - `apps.<app>.enabled` and `apps.<app>.tools`: every tool is on unless set to `false`. Turned-off tools are not listed at all. An unknown tool name stops the server.
 - `logDir` (default `~/.prism-mcp/logs`): each call appends time, tool, arguments, result size, duration and ok to `calls.jsonl`. Results are never logged. It must be outside this folder.
-
-## Privacy
-
-**Where results go.** Whatever a tool returns goes into the AI model's conversation. With a local model (LM Studio) nothing leaves your machine. With a cloud app such as Claude Desktop, results go to that provider.
-
-Small local models can add details that aren't in the tool's answer. Expand the tool result in your chat app to see exactly what came back.
-
-**Detail levels.**
-
-| Level | Tools return | Use with |
-|---|---|---|
-| `percent` (default) | Percentages, tickers and names. No dollar amounts, no portfolio total | Any client |
-| `full` | Adds dollar values and the portfolio total | Local models only |
-
-**Sample vs. personal stack.**
-
-| | Sample stack (default) | Personal stack (optional) |
-|---|---|---|
-| Upstream ports | FolioPrism `:8420`, SignalPrism `:8500` | FolioPrism `:8430`, SignalPrism `:8510` |
-| Config | Built-in defaults (no file needed) | External JSON file via `--config` or `PRISM_MCP_CONFIG` |
-| `detail` level | `percent` (default) | `percent` or `full` (set in external config only) |
-| Recommended clients | Any client (LM Studio, Claude Desktop) | Local models only when `detail: "full"` |
-
-The server refuses any base URL that is not `127.0.0.1`, `localhost` or `[::1]`, and only sends GET requests.
-
-`npm run privacy-scan` runs on pre-push (`.githooks/pre-push`) and blocks local config, env files and logs. `npm install` activates the hook through the `prepare` script; if you skipped it, run `git config core.hooksPath .githooks` once.
-
-## FolioPrism
-
-FolioPrism analyzes your portfolio, including look-through exposure across funds. It is on by default.
-
-![FolioPrism Demo](docs/demo.gif)
-
-*Sample portfolio, Qwen3 4B Instruct in LM Studio*
-
-- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8420`. Start FolioPrism's sample stack first.
-- `folioprism_drift` lists breached rules first, then recovering, then unknown with the reason, and a count of ok rules. It is never cached, and calling it updates FolioPrism's stored drift status (derived state only).
-- `prism_status` shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
-- At `percent` detail, results hold percentages, tickers and names only. At `full` (set in your config file, never by the model) they add dollar values (`valueUsd`, the yearly fee in `folioprism_prism_view`) and the portfolio total (`totalUsd` in `folioprism_summary`).
-- Same guards as SignalPrism: loopback only, GET only, per-tool allowlist, calls logged without results.
-
-## SignalPrism
-
-SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until you enable it in your config:
-
-```json
-{ "apps": { "signalprism": { "enabled": true } } }
-```
-
-![SignalPrism Demo](docs/signalprism-demo.gif)
-
-*Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
-
-- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first.
-- Each answer starts with `as of <time>`. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
-- `signalprism_status` is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing.
-- Same guards as FolioPrism: loopback only, GET only, per-tool allowlist, calls logged without results. `prism_status` shows whether SignalPrism is reachable, sample or personal, its last poll and whether polling is paused.
-- Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or `null`).
-- Research data, not investment advice.
 
 ## Setup: LM Studio (local, recommended for real data)
 
@@ -206,6 +144,81 @@ Tool results go to Anthropic. Keep `detail` at `percent` and do not use `full`.
 4. Ask Claude to call `prism_status` and confirm the stack and detail level before asking real questions.
 
 Tested on Windows on ARM (Snapdragon X): Claude Desktop ran as native ARM64 and `prism_status` worked against the sample stack.
+
+## Privacy
+
+**Where results go.** Whatever a tool returns goes into the AI model's conversation. With a local model (LM Studio) nothing leaves your machine. With a cloud app such as Claude Desktop, results go to that provider.
+
+Small local models can add details that aren't in the tool's answer. Expand the tool result in your chat app to see exactly what came back.
+
+**Detail levels.**
+
+| Level | Tools return | Use with |
+|---|---|---|
+| `percent` (default) | Percentages, tickers and names. No dollar amounts, no portfolio total | Any client |
+| `full` | Adds dollar values and the portfolio total | Local models only |
+
+**Sample vs. personal stack.**
+
+| | Sample stack (default) | Personal stack (optional) |
+|---|---|---|
+| Upstream ports | FolioPrism `:8420`, SignalPrism `:8500` | FolioPrism `:8430`, SignalPrism `:8510` |
+| Config | Built-in defaults (no file needed) | External JSON file via `--config` or `PRISM_MCP_CONFIG` |
+| `detail` level | `percent` (default) | `percent` or `full` (set in external config only) |
+| Recommended clients | Any client (LM Studio, Claude Desktop) | Local models only when `detail: "full"` |
+
+The server refuses any base URL that is not `127.0.0.1`, `localhost` or `[::1]`, and only sends GET requests.
+
+`npm run privacy-scan` runs on pre-push (`.githooks/pre-push`) and blocks local config, env files and logs. `npm install` activates the hook through the `prepare` script; if you skipped it, run `git config core.hooksPath .githooks` once.
+
+## FolioPrism
+
+FolioPrism analyzes your portfolio, including look-through exposure across funds. It is on by default.
+
+![FolioPrism Demo](docs/demo.gif)
+
+*Sample portfolio, Qwen3 4B Instruct in LM Studio*
+
+- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8420`. Start FolioPrism's sample stack first.
+- `folioprism_drift` lists breached rules first, then recovering, then unknown with the reason, and a count of ok rules. It is never cached, and calling it updates FolioPrism's stored drift status (derived state only).
+- `prism_status` shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
+- At `percent` detail, results hold percentages, tickers and names only. At `full` they add dollar values (`valueUsd`, the yearly fee in `folioprism_prism_view`) and the portfolio total (`totalUsd` in `folioprism_summary`).
+
+## SignalPrism
+
+SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until you enable it in your config:
+
+```json
+{ "apps": { "signalprism": { "enabled": true } } }
+```
+
+![SignalPrism Demo](docs/signalprism-demo.gif)
+
+*Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
+
+- Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first.
+- Each answer starts with `as of <time>`. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
+- `signalprism_status` is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing.
+- `prism_status` shows whether SignalPrism is reachable, sample or personal, its last poll and whether polling is paused.
+- With SignalPrism 0.3.0 or newer, `signalprism_recent` and `signalprism_ticker` include each signal's valuation snapshot (P/E now, P/E at the insider's price, % vs 200-day average, P/B), passed through unchanged and summarized in one text line. P/E now appears only for signals inside SignalPrism's price window, and the line says `P/E n/m (negative EPS)` when trailing EPS is zero or negative. Shown, not scored; not investment advice.
+- Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or `null`).
+- Research data, not investment advice.
+
+## Example
+
+Question: *Any insider buys in my holdings in the last 30 days?*
+
+The model calls `signalprism_recent` with `days: 30` (and `heldOnly: true` on a stack that has holdings). Example response (abridged, sample data):
+
+```text
+as of 2026-11-27 11:50 ET
+IRBR (IRONBRIDGE INDUSTRIAL CORP): Nakamura Ren, CEO, bought $12,000, +16%, on 2026-11-25, filed 2026-11-26, score 6
+ACMR (ACME ROBOTICS CORP): Okafor Sam, DIRECTOR, bought $31,200, +60%, on 2026-11-16, filed 2026-11-17, score 8 [cluster]
+ACMR (ACME ROBOTICS CORP): Okafor Sam, CFO, bought $20,000, +10%, on 2026-11-09, filed 2026-11-12, score 9 [cluster]
+...
+```
+
+The sample stack holds no positions, so the holdings filter returns nothing there; the rows above are unfiltered. A local model (Qwen3 4B Instruct in LM Studio) handled the tool calls well.
 
 ## Troubleshooting
 
