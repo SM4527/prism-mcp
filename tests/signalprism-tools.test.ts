@@ -102,16 +102,27 @@ describe("signalprism_ticker", () => {
     expect(fake.requests[0].url).toBe("/api/mcp/ticker/GSBD");
   });
 
-  it("prints the score with its meaning and top positive factors, and no maximum", async () => {
+  it("prints the score with its meaning and the full breakdown, and no maximum", async () => {
     const { text } = await callTool(client, "signalprism_ticker", { ticker: "ACMR" });
-    expect(text).toContain("score 10 (higher = stronger; top factors: CEO, cluster, +35% holdings)");
-    expect(text).not.toMatch(/filed late\)|out of|max/);
+    expect(text).toContain("score 10 (higher = stronger; CEO +3, +35% holdings +2, first buy in 12 months +2, cluster +3)");
+    expect(text).not.toMatch(/out of|max|top factors/);
   });
 
-  it("scores with no positive part have no factor list", () => {
+  it("keeps negative parts and the order, and a score with no parts has no list", () => {
     const signal = JSON.parse(readFileSync("fixtures/signalprism/ticker-HLCM.json", "utf8")).signals[0];
-    const plain = { ...signal, round_trip: false, score: 0, score_parts: [{ label: "late", points: -1 }] };
-    expect(scoreText(plain)).toBe("score 0 (higher = stronger)");
+    const parts = [{ label: "CEO", points: 3 }, { label: "filed late", points: -1 }];
+    expect(scoreText({ ...signal, round_trip: false, score: 2, score_parts: parts })).toBe("score 2 (higher = stronger; CEO +3, filed late -1)");
+    expect(scoreText({ ...signal, round_trip: false, score: 0, score_parts: [] })).toBe("score 0 (higher = stronger)");
+  });
+
+  it("lists cluster members with role, shares and dollars, shares from the matching signal", async () => {
+    const { text } = await callTool(client, "signalprism_ticker", { ticker: "ACMR" });
+    expect(text).toContain("CEO Rivera Dana: 3,500 shares, $35,450; CFO Okafor Sam: 1,000 shares, $20,000; director Mensah Priya: 3,000 shares, $31,200");
+  });
+
+  it("lists cluster members with dollars only when there are no signals to take shares from", async () => {
+    const { text } = await callTool(client, "signalprism_clusters", { days: 400 });
+    expect(text).toContain("CEO Rivera Dana: $35,450; CFO Okafor Sam: $20,000; director Okafor Sam: $31,200");
   });
 
   it("shows only the round-trip penalty for a round trip, not size or increase factors", () => {
@@ -196,6 +207,21 @@ describe("SignalPrism privacy", () => {
   it("offers no tool input that sets the detail level", async () => {
     const { tools } = await client.listTools();
     for (const tool of tools) expect(Object.keys(tool.inputSchema.properties ?? {}), tool.name).not.toContain("detail");
+  });
+});
+
+describe("SignalPrism format mismatch", () => {
+  const MESSAGE = "Could not read SignalPrism data (format mismatch; prism-mcp may need an update)";
+
+  it.each([
+    ["signalprism_recent", {}, "signals"],
+    ["signalprism_clusters", { days: 400 }, "clusters"],
+    ["signalprism_ticker", { ticker: "GSBD" }, "ticker-GSBD"],
+  ])("%s returns isError with a plain message", async (tool, args, body) => {
+    fake.bodies[body] = '{"unexpected":true}';
+    const { isError, text } = await callTool(client, tool, args);
+    expect(isError).toBe(true);
+    expect(text).toBe(MESSAGE);
   });
 });
 

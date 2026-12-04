@@ -30,7 +30,7 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
       const head = `${r.ticker} (${r.company ?? "unknown"}), ${ownSharesText(r.ticker)}, ${held}. ${plural(r.signals.length, "signal")} since ${r.since}, ${r.plan_count} of them plan buys, ${plural(r.clusters.length, "cluster")}.`;
       const lines = [
         ...listLines(r.signals.map((s) => signalText(s, true)), "signals"),
-        ...listLines(r.clusters.map(clusterText), "clusters"),
+        ...listLines(r.clusters.map((c) => clusterText(c, r.signals)), "clusters"),
       ];
       return toolResult([asOfLine(r.as_of), head, ...lines].join("\n"), r);
     },

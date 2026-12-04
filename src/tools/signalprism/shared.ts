@@ -133,10 +133,8 @@ export function valuationLine(s: SignalItem): string | null {
   return reasons.length > 0 ? `Valuation: not computed — ${reasons.join("; ")}` : "Valuation: not computed";
 }
 
-const TOP_FACTORS = 3;
-
 /**
- * The score with its meaning and the labels of the parts that added the most points. No maximum:
+ * The score with its meaning and the full breakdown, such as "CEO +3, cluster +3, filed late -1". No maximum:
  * SignalPrism defines none. A round trip shows only its penalty, since size and increase factors do not apply.
  */
 export function scoreText(s: SignalItem): string {
@@ -145,17 +143,13 @@ export function scoreText(s: SignalItem): string {
     const penalty = s.score_parts.find((p) => p.points < 0 && /round.?trip/i.test(p.label));
     return `score ${s.score} (${meaning}${penalty ? `; round-trip penalty ${penalty.points}` : ""})`;
   }
-  const top = s.score_parts
-    .filter((p) => p.points > 0)
-    .sort((a, b) => b.points - a.points)
-    .slice(0, TOP_FACTORS)
-    .map((p) => p.label);
-  return `score ${s.score} (${meaning}${top.length > 0 ? `; top factors: ${top.join(", ")}` : ""})`;
+  const parts = s.score_parts.map((p) => `${p.label} ${p.points > 0 ? "+" : ""}${p.points}`);
+  return `score ${s.score} (${meaning}${parts.length > 0 ? `; ${parts.join(", ")}` : ""})`;
 }
 
 /**
  * One signal as a line of text, followed by an indented valuation line when there is one.
- * With `explainScore` the score comes with its meaning and top factors.
+ * With `explainScore` the score comes with its meaning and full breakdown.
  */
 export function signalText(s: SignalItem, explainScore = false): string {
   const pct = s.new_position ? "New position" : s.pct_increase === null ? "holdings change unknown" : `holdings +${oneDecimal(s.pct_increase)}%`;
@@ -171,9 +165,18 @@ export function signalText(s: SignalItem, explainScore = false): string {
   return valuation ? `${line}\n  ${valuation}` : line;
 }
 
-/** One cluster as a line of text. */
-export function clusterText(c: ClusterItem): string {
-  const members = c.members.map((m) => `${m.insider} (${roleText(m.role)}, ${dollars(m.value_usd)})`).join("; ");
+/**
+ * One cluster as a line of text. Each member reads "CEO Rivera Dana: 3,500 shares, $35,450"; shares come from
+ * the matching signal (same insider and date) in `signals`, since cluster members carry only dollars.
+ */
+export function clusterText(c: ClusterItem, signals: SignalItem[] = []): string {
+  const members = c.members
+    .map((m) => {
+      const bought = signals.find((s) => s.insiders.includes(m.insider) && s.txn_date === m.txn_date);
+      const shares = bought ? `${sharesText(bought.shares)}, ` : "";
+      return `${roleText(m.role)} ${m.insider}: ${shares}${dollars(m.value_usd)}`;
+    })
+    .join("; ");
   return `${c.ticker ?? "no ticker"} (${c.company ?? "unknown"}): ${plural(c.insider_count, "insider")} bought ${c.ticker ?? "this issuer"}'s own shares for ${dollars(c.total_value_usd)} from ${c.window_start} to ${c.window_end}${heldText(c.held_via)}: ${members}`;
 }
 

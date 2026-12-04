@@ -44,7 +44,8 @@ async function part<T>(on: boolean, call: () => Promise<T>): Promise<Part<T>> {
 function note(app: string, p: Part<unknown>): string[] {
   if (p.source === "off") return app === "SignalPrism" ? ["Insider data is off: SignalPrism is disabled in the config."] : [`${app} is disabled in the config.`];
   if (p.source === "not_tracked") return [p.message];
-  return p.source === "failed" ? [`${app} unavailable: ${p.message}`] : [];
+  if (p.source !== "failed") return [];
+  return [app === "SignalPrism" ? `Insider data failed: ${p.message}` : `${app} unavailable: ${p.message}`];
 }
 
 /** Register `prism_ticker_overview` when at least one app is on. */

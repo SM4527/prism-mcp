@@ -110,11 +110,11 @@ describe("signalprism_status", () => {
     expect(logged.some((e) => e.note?.includes("invalid JSON"))).toBe(true);
   });
 
-  it("answers 'unexpected response' when the shape is wrong, naming the field only in the log", async () => {
+  it("answers 'unexpected response' when the shape is wrong, with no value in the log", async () => {
     await connect({ companies_watched: "many" });
     const { structured } = await callTool(client, "signalprism_status");
     expect(structured).toMatchObject({ reachable: true, lastError: "unexpected response" });
-    expect(logged.find((e) => e.note)?.note).toContain("companies_watched");
+    expect(logged.find((e) => e.note)?.note).toContain("format mismatch");
     expect(logged.find((e) => e.note)?.note).not.toContain("many");
   });
 
