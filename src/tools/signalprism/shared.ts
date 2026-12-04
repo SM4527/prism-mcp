@@ -55,14 +55,28 @@ export function valuationText(e: SignalItem["enrichment"]): string | null {
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
-const REASON_TEXT: Record<string, string> = {
+/** SignalPrism null_reasons codes as words. */
+export const REASON_TEXT: Record<string, string> = {
+  backfill_no_price: "no price lookup (filed outside the price window)",
   no_sec_facts: "SEC has no financial data for this issuer (common for funds)",
-  no_fundamentals: "SEC has no financial data for this issuer (common for funds)",
-  foreign_filer_unsupported: "foreign issuer, financials not supported",
-  eps_not_meaningful: "EPS is zero or negative",
-  no_price: "no price lookup (filed outside the price window)",
-  no_ticker: "no ticker to look up",
-  provider_error: "price provider error",
+  foreign_filer_unsupported: "reports under IFRS in a non-US currency",
+  eps_not_meaningful: "negative or zero EPS (P/E n/m)",
+  equity_not_meaningful: "negative equity (P/B n/m)",
+  no_eps_facts: "no EPS reported to SEC",
+  no_equity: "no equity figure reported to SEC",
+  no_facts: "SEC financial data unavailable",
+  facts_unavailable: "SEC financial data unavailable",
+  insufficient_quarters: "not enough quarterly EPS data",
+  fundamentals_stale: "latest SEC figures are too old",
+  no_shares_outstanding: "no current share count",
+  shares_outstanding_stale: "no current share count",
+  no_price: "no price available",
+  price_unavailable: "no price available",
+  price_unconfigured: "no price provider configured",
+  insufficient_history: "not enough price history",
+  flat_range: "no 52-week range",
+  no_ticker: "no ticker to price",
+  timeout: "lookup timed out",
 };
 
 const ROLE_TEXT: Record<string, string> = {
@@ -87,8 +101,8 @@ export function ownSharesText(ticker: string | null): string {
 export function valuationLine(s: SignalItem): string | null {
   const e = s.enrichment;
   if (!e) return s.badges.some((b) => b.startsWith("plan:")) ? "Valuation: not computed (plan purchase)" : null;
-  const parts = valuationText(e);
-  if (parts) return parts;
+  const hasValues = [e.pe_ttm, e.pe_at_insider_price, e.pct_vs_dma, e.pb].some(Boolean);
+  if (hasValues) return valuationText(e);
   const codes = Object.values(e.null_reasons ?? {});
   const reasons = [...new Set(codes.flatMap((code) => (code && REASON_TEXT[code] ? [REASON_TEXT[code]] : [])))];
   return reasons.length > 0 ? `Valuation: not computed — ${reasons.join("; ")}` : "Valuation: not computed";

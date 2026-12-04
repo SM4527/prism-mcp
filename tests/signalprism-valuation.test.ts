@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { parseSignals, parseTicker } from "../src/signalprism/schema.js";
-import { clusterText, ownSharesText, roleText, signalText, valuationText } from "../src/tools/signalprism/shared.js";
+import { clusterText, ownSharesText, REASON_TEXT, roleText, signalText, valuationText } from "../src/tools/signalprism/shared.js";
 
 const signals = parseSignals(JSON.parse(readFileSync("tests/fixtures/signalprism-v0.3.0/signals.json", "utf8"))).signals;
 const full = signals.find((s) => s.ticker === "ACMR")!;
@@ -46,7 +46,7 @@ describe("open-ended and missing enrichment values", () => {
   it("shows only the price half for a fund and a reason for a failed enrichment", () => {
     const [, fund, failed] = parseSignals(synthetic()).signals;
     expect(valuationText(fund.enrichment)).toBe("+2.6% vs 200-DMA");
-    expect(signalText(failed).split("\n")[1]).toBe("  Valuation: not computed — price provider error");
+    expect(signalText(failed).split("\n")[1]).toBe("  Valuation: not computed — lookup timed out");
   });
 
   it("sets an enrichment of the wrong shape to null, keeps the signal and warns with the path only", () => {
@@ -93,7 +93,7 @@ describe("negative EPS", () => {
   });
 
   it("adds nothing when P/E is missing for another reason", () => {
-    const e = { ...negative.enrichment!, eps_ttm: "1.25", null_reasons: { pe_ttm: "no_price" } };
+    const e = { ...negative.enrichment!, eps_ttm: "1.25", null_reasons: { pe_ttm: "backfill_no_price" } };
     expect(valuationText(e)).toBe("-2.2% vs 200-DMA · P/B 2.3");
   });
 
@@ -118,22 +118,22 @@ const withReasons = (reasons: Record<string, string>) => ({
 
 describe("valuation line when nothing was computed", () => {
   it("explains a fund with no SEC facts and no price", () => {
-    const s = withReasons({ eps_ttm: "no_sec_facts", pe_ttm: "no_sec_facts", close: "no_price" });
+    const s = withReasons({ eps_ttm: "no_sec_facts", pe_ttm: "no_sec_facts", close: "backfill_no_price" });
     expect(second(s)).toBe(
       "  Valuation: not computed — SEC has no financial data for this issuer (common for funds); no price lookup (filed outside the price window)",
     );
   });
 
   it("explains a foreign issuer", () => {
-    expect(second(withReasons({ pe_ttm: "foreign_filer_unsupported" }))).toBe("  Valuation: not computed — foreign issuer, financials not supported");
+    expect(second(withReasons({ pe_ttm: "foreign_filer_unsupported" }))).toBe("  Valuation: not computed — reports under IFRS in a non-US currency");
   });
 
   it("explains a missing ticker", () => {
-    expect(second(withReasons({ close: "no_ticker" }))).toBe("  Valuation: not computed — no ticker to look up");
+    expect(second(withReasons({ close: "no_ticker" }))).toBe("  Valuation: not computed — no ticker to price");
   });
 
-  it("explains non-positive EPS when it is the only reason", () => {
-    expect(second(withReasons({ pe_ttm: "eps_not_meaningful" }))).toBe("  P/E n/m (negative EPS)");
+  it("explains non-positive EPS when nothing else was computed", () => {
+    expect(second(withReasons({ pe_ttm: "eps_not_meaningful" }))).toBe("  Valuation: not computed — negative or zero EPS (P/E n/m)");
   });
 
   it("says only not computed for an unknown code or no reasons", () => {
@@ -173,4 +173,43 @@ describe("whose shares and which role", () => {
     expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("insiders bought FMN's own shares for $1,000");
     expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("(officer, $500)");
   });
+});
+
+describe("every SignalPrism reason code", () => {
+  const expected: Record<string, string> = {
+    backfill_no_price: "no price lookup (filed outside the price window)",
+    no_sec_facts: "SEC has no financial data for this issuer (common for funds)",
+    foreign_filer_unsupported: "reports under IFRS in a non-US currency",
+    eps_not_meaningful: "negative or zero EPS (P/E n/m)",
+    equity_not_meaningful: "negative equity (P/B n/m)",
+    no_eps_facts: "no EPS reported to SEC",
+    no_equity: "no equity figure reported to SEC",
+    no_facts: "SEC financial data unavailable",
+    facts_unavailable: "SEC financial data unavailable",
+    insufficient_quarters: "not enough quarterly EPS data",
+    fundamentals_stale: "latest SEC figures are too old",
+    no_shares_outstanding: "no current share count",
+    shares_outstanding_stale: "no current share count",
+    no_price: "no price available",
+    price_unavailable: "no price available",
+    price_unconfigured: "no price provider configured",
+    insufficient_history: "not enough price history",
+    flat_range: "no 52-week range",
+    no_ticker: "no ticker to price",
+    timeout: "lookup timed out",
+  };
+
+  it("maps to its text and nothing else is mapped", () => {
+    expect(REASON_TEXT).toEqual(expected);
+  });
+
+  it.each(Object.entries(expected))("%s shows in the valuation line", (code, text) => {
+    expect(second(withReasons({ pe_ttm: code }))).toBe(`  Valuation: not computed — ${text}`);
+  });
+});
+
+it("words eps_not_meaningful next to another reason", () => {
+  expect(second(withReasons({ pe_ttm: "eps_not_meaningful", pb: "no_equity" }))).toBe(
+    "  Valuation: not computed — negative or zero EPS (P/E n/m); no equity figure reported to SEC",
+  );
 });

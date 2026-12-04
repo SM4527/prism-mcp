@@ -27,15 +27,15 @@ flowchart LR
 |---|---|---|
 | `prism_status` | Which apps are configured and reachable, sample or personal stack, enabled tools, detail level | — |
 | `folioprism_summary` | Holdings with weights, top-10 look-through concentration, stale or unpriced tickers | `mergeShareClasses` |
-| `folioprism_prism_view` | Portfolio vs benchmark: allocation, style box, sectors, regions, valuation, fees, bonds | `section` (all sections when omitted) |
+| `folioprism_prism_view` | Whole-portfolio vs benchmark (not for a single ticker): allocation, style box, sectors, regions, valuation, fees, bonds | `section` (all sections when omitted) |
 | `folioprism_top_stocks` | Largest look-through stock exposures and which funds contribute | `limit` (1-50) |
 | `folioprism_stock_exposure` | How much of the portfolio is in one stock, in total and through each fund | `ticker` |
 | `folioprism_fund_overlap` | Stocks two held funds both own, with each fund's weight | `fundA`, `fundB`, `limit` |
 | `folioprism_data_quality` | Freshness and completeness of FolioPrism's data | — |
 | `folioprism_drift` | Whether your portfolio is inside your own targets and limits (needs FolioPrism 1.4.0); updates FolioPrism's stored drift status | — |
-| `signalprism_recent` | Recent scored insider purchases from SEC Form 4 filings (off until enabled) | `days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan` |
-| `signalprism_clusters` | Several insiders buying the same stock close together | `days` |
-| `signalprism_ticker` | One stock's insider purchases over 12 months and its clusters | `ticker` |
+| `signalprism_recent` | Recent signals across all watched companies: scored insider purchases from SEC Form 4 filings (off until enabled) | `days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan` |
+| `signalprism_clusters` | Across all watched companies: several insiders buying the same stock close together | `days` |
+| `signalprism_ticker` | One ticker: insider purchases over 12 months, clusters and valuation for a named stock | `ticker` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
 <details>
@@ -201,6 +201,7 @@ SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until yo
 - `signalprism_status` is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing.
 - `prism_status` shows whether SignalPrism is reachable, sample or personal, its last poll and whether polling is paused.
 - With SignalPrism 0.3.0 or newer, `signalprism_recent` and `signalprism_ticker` include each signal's valuation snapshot (P/E now, P/E at the insider's price, % vs 200-day average, P/B), passed through unchanged and summarized in one text line. P/E now appears only for signals inside SignalPrism's price window, and the line says `P/E n/m (negative EPS)` when trailing EPS is zero or negative. Shown, not scored; not investment advice.
+- When no valuation can be computed, the text answer says why (for example no SEC financial data for a fund, filed outside SignalPrism's price window, a plan purchase, or negative EPS) instead of leaving it blank. Holdings read `you hold it: directly` or `you hold it: via funds`.
 - Purchase values (`value_usd`) are public SEC data, so they are returned at `percent` detail too. The tools never return your own holdings amounts, only `held_via` (`direct`, `funds` or `null`).
 - Research data, not investment advice.
 
@@ -227,6 +228,7 @@ The SignalPrism sample stack has no linked holdings (`held_via` is `null`), so `
 - Apps in Docker Engine inside WSL2, server and client on Windows: Windows reaches the apps' `127.0.0.1` ports through WSL's localhost forwarding. If a port is unreachable from Windows after sleep or restart, set `networkingMode=mirrored` under `[wsl2]` in `%USERPROFILE%\.wslconfig` and run `wsl --shutdown`.
 - Use an absolute path for `--config` or `PRISM_MCP_CONFIG`. A missing or invalid config stops the server.
 - Check `~/.prism-mcp/logs/calls.jsonl` (or your `logDir`) to see which tools were called, with what arguments, and whether they succeeded.
+- Small local models occasionally pick the wrong tool. Naming the source helps: "show the SignalPrism valuation for FMN" rather than "show valuation for FMN", or "show my portfolio valuation" for the FolioPrism view.
 
 ## Development
 

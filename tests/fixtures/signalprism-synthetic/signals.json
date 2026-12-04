@@ -125,11 +125,11 @@
     "fundamentals_period_end": null,
     "price_source": "tiingo",
     "null_reasons": {
-     "eps_ttm": "no_fundamentals",
-     "pe_ttm": "no_fundamentals",
-     "pe_at_insider_price": "no_fundamentals",
-     "bvps": "no_fundamentals",
-     "pb": "no_fundamentals"
+     "eps_ttm": "no_sec_facts",
+     "pe_ttm": "no_sec_facts",
+     "pe_at_insider_price": "no_sec_facts",
+     "bvps": "no_sec_facts",
+     "pb": "no_sec_facts"
     }
    }
   },
@@ -189,8 +189,8 @@
     "status": "error",
     "as_of": "2026-12-04 07:00 ET",
     "null_reasons": {
-     "close": "provider_error",
-     "pe_ttm": "provider_error"
+     "close": "timeout",
+     "pe_ttm": "timeout"
     }
    }
   },
