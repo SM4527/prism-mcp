@@ -4,6 +4,7 @@
 
 - SignalPrism 0.3.0 support: each signal from `signalprism_recent` and `signalprism_ticker` can carry an `enrichment` valuation snapshot (P/E now, P/E at the insider's price, percent vs the 200-day average, P/B), or null. Passed through unchanged with decimal strings kept as strings; before this, any 0.3.0 signal failed to parse.
 - P/E now and the price fields are null for signals filed outside the price window; `null_reasons` says why. Shown, not scored; not investment advice.
+- The text answer adds an indented valuation line per signal, for example `P/E 14.0 now · 13.2 at buy · +3.9% vs 200-DMA · P/B 2.8`, with only the parts that exist; omitted when enrichment is null or empty. Rounded to one place from the decimal strings.
 - Enrichment is parsed loosely, so a field SignalPrism adds later does not break parsing. Older SignalPrism without enrichment still works.
 
 ## 0.4.1

@@ -1,3 +1,4 @@
+import { Decimal } from "decimal.js";
 import type { ClusterItem, SignalItem } from "../../signalprism/schema.js";
 
 export const SIGNAL_NOTICE =
@@ -26,12 +27,32 @@ function heldText(heldVia: SignalItem["held_via"]): string {
   return heldVia === null ? "" : `, held via ${heldVia}`;
 }
 
-/** One signal as a line of text. */
+/** A decimal string rounded to one place, exact; "-0.0" becomes "0.0". */
+function oneDecimal(value: string): string {
+  const d = new Decimal(value).toDecimalPlaces(1);
+  return d.isZero() ? "0.0" : d.toFixed(1);
+}
+
+/** The valuation snapshot as one line of the parts that exist, or null when there are none. */
+export function valuationText(e: SignalItem["enrichment"]): string | null {
+  if (!e) return null;
+  const pe = [e.pe_ttm ? `${oneDecimal(e.pe_ttm)} now` : null, e.pe_at_insider_price ? `${oneDecimal(e.pe_at_insider_price)} at buy` : null].filter(Boolean);
+  const parts = [
+    pe.length > 0 ? `P/E ${pe.join(" · ")}` : null,
+    e.pct_vs_dma ? `${new Decimal(e.pct_vs_dma).gt(0) ? "+" : ""}${oneDecimal(e.pct_vs_dma)}% vs 200-DMA` : null,
+    e.pb ? `P/B ${oneDecimal(e.pb)}` : null,
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+/** One signal as a line of text, followed by an indented valuation line when there is one. */
 export function signalText(s: SignalItem): string {
   const pct = s.new_position ? "new position" : s.pct_increase === null ? "increase unknown" : `+${s.pct_increase}%`;
   const badges = s.badges.length > 0 ? ` [${s.badges.join(", ")}]` : "";
   const who = s.insiders.join(" and ");
-  return `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${who}, ${s.role}, bought ${dollars(s.value_usd)}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
+  const valuation = valuationText(s.enrichment);
+  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${who}, ${s.role}, bought ${dollars(s.value_usd)}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
+  return valuation ? `${line}\n  ${valuation}` : line;
 }
 
 /** One cluster as a line of text. */
