@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Docs: README screenshots (LM Studio with Qwen3 4B, sample stacks only) in `docs/screenshots/`, a ticker overview section, and the example output updated to the 0.5.2 wording.
+
 ## 0.5.2
 
 Fixes `signalprism_recent` against SignalPrism 0.3.2, which added `include_round_trips` to the signals filters echo and was rejected by the strict schema. A small model then reported "no insider buys" instead of an error.

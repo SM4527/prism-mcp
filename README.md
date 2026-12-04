@@ -7,6 +7,12 @@
 
 A read-only MCP server (stdio) that lets an AI assistant—or scheduled tools like [PrismBrief](https://github.com/SM4527/prismbrief)—query your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine (on the host, not in Docker) and only talks to loopback addresses. It never writes portfolio or SEC data; the only side effect is that `folioprism_drift` (a GET to FolioPrism's `/api/drift`) makes FolioPrism update its stored, derived drift status.
 
+<img src="docs/screenshots/overview-acmr.png" alt="LM Studio answering "What do I know about ACMR?" with one prism_ticker_overview call" width="640">
+
+*One question, one tool call: holdings, insider buys, cluster and valuation for a ticker. Sample data.*
+
+All screenshots in this README come from the sample stacks, with Qwen3 4B in LM Studio.
+
 ## Disclaimer
 
 Prism MCP is a personal analysis tool, not investment advice. Data comes from your own FolioPrism and SignalPrism instances.
@@ -38,6 +44,31 @@ flowchart LR
 | `signalprism_clusters` | Across all watched companies: several insiders buying the same stock close together | `days` |
 | `signalprism_ticker` | One ticker: insider purchases over 12 months, clusters and valuation for a named stock | `ticker` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
+
+<img src="docs/screenshots/prism-status.png" alt="prism_status answering "Is everything up to date?"" width="640">
+
+*`prism_status`: which apps are up, which stack, which tools.*
+
+## Ticker overview
+
+`prism_ticker_overview` answers "what do I know about TICKER?" in one call: your exposure (directly and through funds), insider signals, clusters and valuation. If one app is off or down it still returns the other half and says why. Round trips (bought and sold the same day) are listed but never called buys.
+
+<img src="docs/screenshots/overview-aapl.png" alt="prism_ticker_overview for AAPL, a holding with no insider signals" width="640">
+
+*A holding, shown as percent of the portfolio, with no insider signals.*
+
+<details>
+<summary>More overview examples</summary>
+
+<img src="docs/screenshots/overview-hlcm-round-trip.png" alt="prism_ticker_overview for HLCM, a round trip that is not a buy" width="640">
+
+*A round trip is reported as not a buy.*
+
+<img src="docs/screenshots/overview-unknown-ticker.png" alt="prism_ticker_overview for ZZZZ, a ticker SignalPrism does not track" width="640">
+
+*A ticker SignalPrism does not track.*
+
+</details>
 
 <details>
 <summary>More screenshots</summary>
@@ -181,6 +212,27 @@ FolioPrism analyzes your portfolio, including look-through exposure across funds
 
 *Sample portfolio, Qwen3 4B Instruct in LM Studio*
 
+<details>
+<summary>FolioPrism tool screenshots</summary>
+
+<img src="docs/screenshots/folioprism-summary.png" alt="folioprism_summary in LM Studio" width="640">
+
+*`folioprism_summary`: holdings and top-10 concentration.*
+
+<img src="docs/screenshots/folioprism-top-stocks.png" alt="folioprism_top_stocks in LM Studio" width="640">
+
+*`folioprism_top_stocks`: largest look-through exposures.*
+
+<img src="docs/screenshots/folioprism-fund-overlap.png" alt="folioprism_fund_overlap in LM Studio" width="640">
+
+*`folioprism_fund_overlap`: stocks two funds share.*
+
+<img src="docs/screenshots/folioprism-drift.png" alt="folioprism_drift in LM Studio" width="640">
+
+*`folioprism_drift`: a single-stock cap breached.*
+
+</details>
+
 - Sample stack: `baseUrl` defaults to `http://127.0.0.1:8420`. Start FolioPrism's sample stack first.
 - `folioprism_drift` lists breached rules first, then recovering, then unknown with the reason, and a count of ok rules. It is never cached, and calling it updates FolioPrism's stored drift status (derived state only).
 - `prism_status` shows whether FolioPrism is reachable, sample or personal, and which tools are enabled.
@@ -198,6 +250,14 @@ SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until yo
 
 *Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
 
+<img src="docs/screenshots/signalprism-recent.png" alt="signalprism_recent listing insider buys in the last 30 days" width="640">
+
+*`signalprism_recent`: insider buys in the last 30 days.*
+
+<img src="docs/screenshots/signalprism-clusters.png" alt="signalprism_clusters showing an insider buying cluster" width="640">
+
+*`signalprism_clusters`: several insiders buying the same stock.*
+
 - Sample stack: `baseUrl` defaults to `http://127.0.0.1:8500`. Start SignalPrism's sample stack first.
 - Each answer starts with `as of <time>`. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless `includePlan` is true.
 - `signalprism_status` is never cached and returns ISO 8601 times; if SignalPrism is down it answers `reachable: false` instead of failing.
@@ -214,10 +274,13 @@ Question: *Any insider buys in my holdings in the last 30 days?*
 The model calls `signalprism_recent` with `days: 30` (and `heldOnly: true` on a stack that has holdings). Example response (abridged, sample data):
 
 ```text
-as of 2026-11-27 11:50 ET
-IRBR (IRONBRIDGE INDUSTRIAL CORP): Nakamura Ren, CEO, bought $12,000, +16%, on 2026-11-25, filed 2026-11-26, score 6
-ACMR (ACME ROBOTICS CORP): Okafor Sam, DIRECTOR, bought $31,200, +60%, on 2026-11-16, filed 2026-11-17, score 8 [cluster]
-ACMR (ACME ROBOTICS CORP): Okafor Sam, CFO, bought $20,000, +10%, on 2026-11-09, filed 2026-11-12, score 9 [cluster]
+as of 2026-12-04 17:35 ET
+IRBR (IRONBRIDGE INDUSTRIAL CORP): insider buys of IRBR's own shares; Nakamura Ren, CEO, bought $12,000, holdings +16.0%, on 2026-12-02, filed 2026-12-03, score 6
+  P/E 12.0 (12.0 at filing); price 2.2% below its 200-day average; P/B 2.3
+IRBK (IRONBARK TIMBER CORP): insider buys of IRBK's own shares; Vance Marguerite Holdings LLC, 10% owner, bought $140,000, holdings +10.0%, on 2026-11-25, filed 2026-11-26, score 4
+  Valuation: not computed — no price available; SEC financial data unavailable
+ACMR (ACME ROBOTICS CORP): insider buys of ACMR's own shares; Mensah Priya, director, bought $31,200, holdings +60.0%, on 2026-11-23, filed 2026-11-24, score 8 [cluster]
+  P/E 14.0 (13.2 at filing); price 3.9% above its 200-day average; P/B 2.8
 ...
 ```
 
