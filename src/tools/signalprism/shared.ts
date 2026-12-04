@@ -37,12 +37,18 @@ function oneDecimal(value: string): string {
   return d.isZero() ? "0.0" : d.toFixed(1);
 }
 
+/** True when trailing EPS is zero or negative, so P/E has no meaning. */
+function epsNotMeaningful(e: NonNullable<SignalItem["enrichment"]>): boolean {
+  const reasons = Object.values(e.null_reasons ?? {});
+  return (e.eps_ttm != null && new Decimal(e.eps_ttm).lte(0)) || reasons.includes("eps_not_meaningful");
+}
+
 /** The valuation snapshot as one line of the parts that exist, or null when there are none. */
 export function valuationText(e: SignalItem["enrichment"]): string | null {
   if (!e) return null;
   const pe = [e.pe_ttm ? `${oneDecimal(e.pe_ttm)} now` : null, e.pe_at_insider_price ? `${oneDecimal(e.pe_at_insider_price)} at buy` : null].filter(Boolean);
   const parts = [
-    pe.length > 0 ? `P/E ${pe.join(" · ")}` : null,
+    pe.length > 0 ? `P/E ${pe.join(" · ")}` : epsNotMeaningful(e) ? "P/E n/m (negative EPS)" : null,
     e.pct_vs_dma ? `${new Decimal(e.pct_vs_dma).gt(0) ? "+" : ""}${oneDecimal(e.pct_vs_dma)}% vs 200-DMA` : null,
     e.pb ? `P/B ${oneDecimal(e.pb)}` : null,
   ].filter(Boolean);

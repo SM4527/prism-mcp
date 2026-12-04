@@ -78,6 +78,31 @@ describe("open-ended and missing enrichment values", () => {
   });
 });
 
+describe("negative EPS", () => {
+  const [negative] = parseSignals(JSON.parse(readFileSync("tests/fixtures/signalprism-synthetic/negative-eps.json", "utf8"))).signals;
+
+  it("says P/E is not meaningful and keeps the other parts", () => {
+    expect(valuationText(negative.enrichment)).toBe("P/E n/m (negative EPS) · -2.2% vs 200-DMA · P/B 2.3");
+    expect(signalText(negative).split("\n")[1]).toBe("  P/E n/m (negative EPS) · -2.2% vs 200-DMA · P/B 2.3");
+  });
+
+  it("also applies on zero EPS or on the reason alone", () => {
+    const e = negative.enrichment!;
+    expect(valuationText({ ...e, eps_ttm: "0", null_reasons: {} })).toContain("P/E n/m (negative EPS)");
+    expect(valuationText({ ...e, eps_ttm: null, null_reasons: { pe_ttm: "eps_not_meaningful" } })).toContain("P/E n/m (negative EPS)");
+  });
+
+  it("adds nothing when P/E is missing for another reason", () => {
+    const e = { ...negative.enrichment!, eps_ttm: "1.25", null_reasons: { pe_ttm: "no_price" } };
+    expect(valuationText(e)).toBe("-2.2% vs 200-DMA · P/B 2.3");
+  });
+
+  it("does not replace a P/E that exists", () => {
+    const e = { ...negative.enrichment!, eps_ttm: "1.25", pe_at_insider_price: "12", null_reasons: {} };
+    expect(valuationText(e)).toBe("P/E 12.0 at buy · -2.2% vs 200-DMA · P/B 2.3");
+  });
+});
+
 describe("holdings label", () => {
   it("labels the percentage as holdings, not a return", () => {
     expect(signalText({ ...full, new_position: false, pct_increase: "16" })).toContain("holdings +16.0%");

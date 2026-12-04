@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.4
+
+- The valuation line says `P/E n/m (negative EPS)` when P/E is missing because trailing EPS is zero or negative (`eps_ttm` <= 0, or the reason `eps_not_meaningful`). P/B and the other parts still show. A P/E missing only because the signal is outside the price window adds nothing extra.
+- `docs/signalprism-status.png` refreshed from the current sample stack, with image metadata stripped.
+- README reorganized.
+
 ## 0.4.3
 
 - Fix: `signalprism_recent` and `signalprism_ticker` failed against a real SignalPrism 0.3.0 because `enrichment.price_source` and `enrichment.equity_includes_nci` can be null (no price, or a fund). Every enrichment field except `status` now accepts null; open-ended strings stay plain strings.
