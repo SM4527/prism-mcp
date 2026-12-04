@@ -1,7 +1,7 @@
 # Prism MCP
 
 [![ci](https://img.shields.io/github/actions/workflow/status/SM4527/prism-mcp/ci.yml?branch=main&label=ci&logo=github)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
+[![License](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
 [![release](https://img.shields.io/github/v/release/SM4527/prism-mcp?color=orange)](https://github.com/SM4527/prism-mcp/releases)
 [![M8ven Score](https://m8ven.ai/badge/mcp/sm4527-prism-mcp-eqsac8?v=d4ab3c6b950a513f10dabb3f40c98701)](https://m8ven.ai/mcp/sm4527-prism-mcp-eqsac8?s=readme)
 
@@ -218,7 +218,7 @@ ACMR (ACME ROBOTICS CORP): Okafor Sam, CFO, bought $20,000, +10%, on 2026-11-09,
 ...
 ```
 
-The sample stack holds no positions, so the holdings filter returns nothing there; the rows above are unfiltered. A local model (Qwen3 4B Instruct in LM Studio) handled the tool calls well.
+The SignalPrism sample stack has no linked holdings (`held_via` is `null`), so `heldOnly: true` returns nothing there; the rows above are unfiltered. A local model (Qwen3 4B Instruct in LM Studio) handled the tool calls well.
 
 ## Troubleshooting
 
