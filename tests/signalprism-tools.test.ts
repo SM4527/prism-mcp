@@ -1,7 +1,7 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { APP_TOOLS } from "../src/apps.js";
-import { plural, sharesText } from "../src/tools/signalprism/shared.js";
+import { plural, scoreText, sharesText } from "../src/tools/signalprism/shared.js";
 import { readFileSync } from "node:fs";
 import {
   callTool,
@@ -102,10 +102,42 @@ describe("signalprism_ticker", () => {
     expect(fake.requests[0].url).toBe("/api/mcp/ticker/GSBD");
   });
 
+  it("prints the score with its meaning and top positive factors, and no maximum", async () => {
+    const { text } = await callTool(client, "signalprism_ticker", { ticker: "ACMR" });
+    expect(text).toContain("score 10 (higher = stronger; top factors: CEO, cluster, +35% holdings)");
+    expect(text).not.toMatch(/filed late\)|out of|max/);
+  });
+
+  it("scores with no positive part have no factor list", () => {
+    const signal = JSON.parse(readFileSync("fixtures/signalprism/ticker-HLCM.json", "utf8")).signals[0];
+    const plain = { ...signal, round_trip: false, score: 0, score_parts: [{ label: "late", points: -1 }] };
+    expect(scoreText(plain)).toBe("score 0 (higher = stronger)");
+  });
+
+  it("shows only the round-trip penalty for a round trip, not size or increase factors", () => {
+    const signal = JSON.parse(readFileSync("fixtures/signalprism/ticker-HLCM.json", "utf8")).signals[0];
+    expect(signal.score_parts.map((p: { label: string }) => p.label)).toEqual(["$410K", "+25% holdings", "round trip"]);
+    expect(scoreText(signal)).toBe("score 0 (higher = stronger; round-trip penalty -3)");
+  });
+
+  it("prints a round-trip line without a holdings change or new position", async () => {
+    const { text } = await callTool(client, "signalprism_ticker", { ticker: "HLCM" });
+    const line = text.split("\n").find((l) => l.includes("ROUND TRIP")) ?? "";
+    expect(line).toContain("ROUND TRIP, not a buy: bought 50,000 shares ($410,000) and sold 50,000 shares the same day");
+    expect(line).toContain("score 0 (higher = stronger; round-trip penalty -3)");
+    expect(line).not.toMatch(/holdings|New position|\+25|insider buys|top factors/);
+  });
+
+  it("leaves signalprism_recent with the plain score", async () => {
+    const { text } = await callTool(client, "signalprism_recent");
+    expect(text).toMatch(/score \d+[ \[\n]/);
+    expect(text).not.toContain("higher = stronger");
+  });
+
   it("answers an unknown ticker in plain words", async () => {
     const { isError, text } = await callTool(client, "signalprism_ticker", { ticker: "ZZZZ" });
     expect(isError).toBe(true);
-    expect(text).toContain("SignalPrism returned HTTP 404");
+    expect(text).toBe("SignalPrism does not track ZZZZ (not in holdings or watchlist)");
   });
 });
 

@@ -43,8 +43,9 @@ describe("SignalPrism client", () => {
 
   it("does not cache a failure", async () => {
     const client = createSignalPrismClient(fake.baseUrl);
-    await expect(client.ticker("NOPE")).rejects.toThrow("SignalPrism returned HTTP 404 for /api/mcp/ticker/NOPE");
-    await expect(client.ticker("NOPE")).rejects.toThrow(/HTTP 404/);
+    const message = "SignalPrism does not track NOPE (not in holdings or watchlist)";
+    await expect(client.ticker("NOPE")).rejects.toThrow(message);
+    await expect(client.ticker("NOPE")).rejects.toThrow(message);
     expect(fake.requests).toHaveLength(2);
   });
 
