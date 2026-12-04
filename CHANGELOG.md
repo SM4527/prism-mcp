@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+- New tool `prism_ticker_overview(ticker)`: one call for "what do I know about TICKER?". It calls FolioPrism and SignalPrism in parallel and returns `portfolio` (held directly, held through funds, percent of the portfolio), `insider` (latest 5 signals, clusters, counts), `valuation` (newest signal's valuation snapshot) and `sources`. Listed when at least one app is enabled. Small models no longer have to choose between `folioprism_stock_exposure` and `signalprism_ticker`.
+- Degrades instead of failing: SignalPrism off gives the portfolio section and says insider data is off; one app unreachable gives the other app's section and a note; only when neither answers is the result an error, naming both.
+- Detail level is unchanged: at `percent` the portfolio section has no dollar values and no total; `full` adds them. SignalPrism's public purchase values stay at `percent`.
+- SignalPrism 0.3.2 round trips: signals can carry `round_trip` and `sold_same_day_shares`, and the ticker response `round_trip_count` (all optional, so older SignalPrism still parses). A round trip is listed but written as `ROUND TRIP, not a buy`, in this tool and in `signalprism_ticker`.
+- SignalPrism text answers use singular and plural correctly (`1 signal`, `1 cluster`, `1 day`) and show share counts with thousands separators (`50,000 shares sold the same day`), through shared `plural` and `sharesText` helpers.
+- `folioprism_stock_exposure` and `signalprism_ticker` descriptions now point single-ticker questions to the new tool.
+- Fixtures from the SignalPrism sample stack: `ticker-HLCM` (round trip), `ticker-ACMR` (signals and a cluster), `ticker-AAPL` (held, no signals).
+
 ## 0.4.5
 
 - Tool descriptions rewritten to route small models: `folioprism_prism_view` starts with "Whole-portfolio" and says it is not for a single ticker (use `signalprism_ticker` for one stock's valuation or insider signals, `folioprism_stock_exposure` for exposure); `signalprism_ticker` starts with "One ticker:" and names itself the tool for valuation of a named stock; `signalprism_recent` and `signalprism_clusters` say they cover all watched companies.

@@ -26,6 +26,7 @@ flowchart LR
 | Tool | Answers | Parameters |
 |---|---|---|
 | `prism_status` | Which apps are configured and reachable, sample or personal stack, enabled tools, detail level | — |
+| `prism_ticker_overview` | Use first for one ticker: your exposure (directly and through funds), insider signals, clusters and valuation in one call | `ticker` |
 | `folioprism_summary` | Holdings with weights, top-10 look-through concentration, stale or unpriced tickers | `mergeShareClasses` |
 | `folioprism_prism_view` | Whole-portfolio vs benchmark (not for a single ticker): allocation, style box, sectors, regions, valuation, fees, bonds | `section` (all sections when omitted) |
 | `folioprism_top_stocks` | Largest look-through stock exposures and which funds contribute | `limit` (1-50) |
@@ -133,6 +134,7 @@ Tested on Windows on ARM (Snapdragon X, 16 GB RAM). The steps are the same on ma
    Clients pass only the environment variables listed in their config, so `PRISM_MCP_CONFIG` must be set in `env`.
 
 5. Load the model, enable the `prism` server, and ask it to call `prism_status`. Confirm the stack (sample or personal), the detail level and the enabled tools before asking real questions. LM Studio asks you to confirm each tool call.
+6. Try a one-ticker question, such as "What do I know about AAPL?". The model should call `prism_ticker_overview` once, which combines FolioPrism exposure with SignalPrism insider signals when SignalPrism is enabled.
 
 ## Setup: Claude Desktop (cloud)
 

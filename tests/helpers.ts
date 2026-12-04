@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { createServer as createHttpServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -123,7 +123,9 @@ function respondSignalPrism(fake: FakeSignalPrism, req: IncomingMessage, res: Se
   if (url.pathname === "/api/mcp/signals") {
     return send(200, body(url.searchParams.get("includePlan") === "true" ? "signals-with-plan" : "signals"));
   }
-  if (url.pathname === "/api/mcp/ticker/GSBD") return send(200, body("ticker-GSBD"));
+  const ticker = url.pathname.match(/^\/api\/mcp\/ticker\/([^/]+)$/)?.[1];
+  const name = `ticker-${ticker}`;
+  if (ticker && (fake.bodies[name] || existsSync(`${SIGNAL_FIXTURES}/${name}.json`))) return send(200, body(name));
   send(404, '{"error":"not found"}');
 }
 
@@ -207,6 +209,26 @@ export async function connectToFakeSignalPrism(
     apps: { signalprism: { enabled: true, baseUrl: fake.baseUrl, ...(tools && { tools }) } },
   };
   return { client: await connectClient(raw, options), fake };
+}
+
+export interface BothOptions extends ServerOptions {
+  detail?: "percent" | "full";
+  /** Set false to leave SignalPrism disabled in the config. Default true. */
+  signalprism?: boolean;
+}
+
+/** Start both fakes and connect an MCP client to a server with FolioPrism on and SignalPrism on unless `signalprism` is false. */
+export async function connectToBoth({ detail, signalprism = true, ...options }: BothOptions = {}) {
+  const folio = await startFakeFolioPrism();
+  const signal = await startFakeSignalPrism();
+  const raw = {
+    ...(detail && { detail }),
+    apps: {
+      folioprism: { baseUrl: folio.baseUrl },
+      signalprism: { enabled: signalprism, baseUrl: signal.baseUrl },
+    },
+  };
+  return { client: await connectClient(raw, options), folio, signal };
 }
 
 /** Call a tool and return its text and structured content. */

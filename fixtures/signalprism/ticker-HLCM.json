@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-04 14:23 ET",
+  "ticker": "HLCM",
+  "company": "HALCYON MARINE INC",
+  "held_via": null,
+  "since": "2025-12-04",
+  "plan_count": 0,
+  "round_trip_count": 1,
+  "signals": [
+    {
+      "ticker": "HLCM",
+      "company": "HALCYON MARINE INC",
+      "insiders": [
+        "Orlov Dmitri Capital LP"
+      ],
+      "role": "HOLDER_10PCT",
+      "title_raw": null,
+      "shares": "50000",
+      "value_usd": "410000",
+      "avg_price": "8.2",
+      "pct_increase": "25",
+      "new_position": false,
+      "txn_date": "2026-11-25",
+      "filed_at": "2026-11-26",
+      "form_type": "4",
+      "score": 0,
+      "score_parts": [
+        {
+          "label": "$410K",
+          "points": 1
+        },
+        {
+          "label": "+25% holdings",
+          "points": 2
+        },
+        {
+          "label": "round trip",
+          "points": -3
+        }
+      ],
+      "badges": [
+        "round-trip"
+      ],
+      "round_trip": true,
+      "sold_same_day_shares": "50000",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000041/999999999926000019/9999999999-26-000019-index.htm",
+      "enrichment": {
+        "status": "failed",
+        "as_of": "2026-12-04 07:00 ET",
+        "close": null,
+        "close_date": null,
+        "dma200": null,
+        "pct_vs_dma": null,
+        "high_52w": null,
+        "low_52w": null,
+        "pos_52w": null,
+        "eps_ttm": null,
+        "eps_basis": null,
+        "eps_q4_derived": false,
+        "pe_ttm": null,
+        "pe_at_insider_price": null,
+        "bvps": null,
+        "pb": null,
+        "equity_includes_nci": null,
+        "fundamentals_period_end": null,
+        "price_source": "mock",
+        "null_reasons": {
+          "close": "price_unavailable",
+          "dma200": "price_unavailable",
+          "pct_vs_dma": "price_unavailable",
+          "high_52w": "price_unavailable",
+          "low_52w": "price_unavailable",
+          "pos_52w": "price_unavailable",
+          "eps_ttm": "no_facts",
+          "pe_ttm": "price_unavailable",
+          "pe_at_insider_price": "no_facts",
+          "bvps": "no_facts",
+          "pb": "price_unavailable"
+        }
+      }
+    }
+  ],
+  "clusters": []
+}

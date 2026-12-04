@@ -63,6 +63,9 @@ export const SignalItem = z.strictObject({
   score: z.number().int(),
   score_parts: z.array(z.strictObject({ label: z.string(), points: z.number().int() })),
   badges: z.array(z.string()),
+  /** Added in SignalPrism 0.3.2: bought and sold the same shares the same day; not a real buy. */
+  round_trip: flag,
+  sold_same_day_shares: decimal,
   rule_match: z.boolean(),
   held_via: heldVia,
   sec_url: z.string(),
@@ -111,6 +114,8 @@ export const TickerResponse = z.strictObject({
   held_via: heldVia,
   since: z.string(),
   plan_count: z.number().int(),
+  /** Added in SignalPrism 0.3.2; optional so an older SignalPrism still parses. */
+  round_trip_count: z.number().int().optional(),
   signals: z.array(SignalItem),
   clusters: z.array(ClusterItem),
 });
