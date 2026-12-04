@@ -1,0 +1,36 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { connectClient } from "./helpers.js";
+
+const NOT_SINGLE_TICKER = "Not for a single ticker";
+
+let client: Client;
+let descriptions: Record<string, string>;
+
+beforeAll(async () => {
+  client = await connectClient({
+    apps: { folioprism: { baseUrl: "http://127.0.0.1:8420" }, signalprism: { baseUrl: "http://127.0.0.1:8421" } },
+  });
+  const { tools } = await client.listTools();
+  descriptions = Object.fromEntries(tools.map((t) => [t.name, t.description ?? ""]).sort());
+});
+afterAll(() => client.close());
+
+describe("tool descriptions", () => {
+  it("match the snapshot, so edits are deliberate", () => {
+    expect(descriptions).toMatchSnapshot();
+  });
+
+  it("say Not for a single ticker on every portfolio-level tool that mentions valuation", () => {
+    const portfolioLevel = Object.entries(descriptions).filter(
+      ([name, text]) => name.startsWith("folioprism_") && name !== "folioprism_stock_exposure" && /valuation|P\/E|P\/B/.test(text),
+    );
+    expect(portfolioLevel.map(([name]) => name)).toContain("folioprism_prism_view");
+    for (const [name, text] of portfolioLevel) expect(text, name).toContain(NOT_SINGLE_TICKER);
+  });
+
+  it("front-load the routing words", () => {
+    expect(descriptions.folioprism_prism_view).toMatch(/^Whole-portfolio/);
+    expect(descriptions.signalprism_ticker).toMatch(/^One ticker:/);
+  });
+});

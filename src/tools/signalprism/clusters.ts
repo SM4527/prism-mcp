@@ -15,7 +15,7 @@ export function registerClusters(server: McpServer, ctx: ToolContext): void {
     {
       title: "SignalPrism insider buying clusters",
       description:
-        "Clusters: two or more insiders, at least one an officer, buying the same stock close together. Lists each member's purchase. " +
+        "Clusters across all watched companies: two or more insiders, at least one an officer, buying the same stock close together. Lists each member's purchase. " +
         SIGNAL_NOTICE,
       inputSchema: {
         days: z.number().int().positive().optional().describe("Window ended within this many days; SignalPrism sets the default."),

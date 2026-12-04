@@ -15,7 +15,7 @@ export function registerRecent(server: McpServer, ctx: ToolContext): void {
     {
       title: "SignalPrism recent insider purchases",
       description:
-        "Recent open-market insider purchases from SEC Form 4 filings, scored, newest first. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless includePlan is true. held_via says whether the user holds the stock now, never amounts. " +
+        "Recent signals across all watched companies; for one named ticker use signalprism_ticker. Open-market insider purchases from SEC Form 4 filings, scored, newest first. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless includePlan is true. held_via says whether you hold the stock now (directly or via funds), not how the insider bought; never amounts. " +
         HOLDINGS_NOTICE +
         " " +
         VALUATION_NOTICE +

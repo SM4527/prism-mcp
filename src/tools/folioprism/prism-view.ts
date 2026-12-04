@@ -71,7 +71,7 @@ export function registerPrismView(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism Prism view",
       description:
-        "Portfolio vs benchmark for allocation, style box, sectors, regions, valuation, fees (expense ratio, and the yearly fee in dollars when the detail level is full) and bonds. " +
+        "Whole-portfolio vs benchmark for allocation, style box, sectors, regions, valuation, fees (expense ratio, and the yearly fee in dollars when the detail level is full) and bonds. Not for a single ticker; for one stock's insider signals or valuation use signalprism_ticker; for your exposure to one stock use folioprism_stock_exposure. " +
         "Values are percentages except valuation ratios, market cap in millions and bond years. " +
         DATA_NOTICE,
       inputSchema: { section: z.enum(SECTION_NAMES).optional().describe("One section; all sections when omitted.") },

@@ -28,7 +28,7 @@ export function asOfLine(asOf: string): string {
 }
 
 function heldText(heldVia: SignalItem["held_via"]): string {
-  return heldVia === null ? "" : `, held via ${heldVia}`;
+  return heldVia === null ? "" : `, you hold it: ${heldVia === "funds" ? "via funds" : "directly"}`;
 }
 
 /** A decimal string rounded to one place, exact; "-0.0" becomes "0.0". */

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.5
+
+- Tool descriptions rewritten to route small models: `folioprism_prism_view` starts with "Whole-portfolio" and says it is not for a single ticker (use `signalprism_ticker` for one stock's valuation or insider signals, `folioprism_stock_exposure` for exposure); `signalprism_ticker` starts with "One ticker:" and names itself the tool for valuation of a named stock; `signalprism_recent` and `signalprism_clusters` say they cover all watched companies.
+- Holding wording: text answers now say `you hold it: directly` or `you hold it: via funds` instead of `held via ...`, so it cannot be read as how the insider bought.
+- Tests: snapshot of every tool description, and a check that portfolio-level valuation tools carry the "Not for a single ticker" line.
+
 ## 0.4.4
 
 - The valuation line says `P/E n/m (negative EPS)` when P/E is missing because trailing EPS is zero or negative (`eps_ttm` <= 0, or the reason `eps_not_meaningful`). P/B and the other parts still show. A P/E missing only because the signal is outside the price window adds nothing extra.

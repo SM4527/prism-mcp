@@ -15,7 +15,7 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     {
       title: "SignalPrism one ticker",
       description:
-        "One stock's insider purchases over the last 12 months, including plan buys flagged by a plan badge, and its clusters. " +
+        "One ticker: the tool for \"valuation for <TICKER>\" and for insider buys and clusters of a named stock, including funds and foreign issuers. Covers the last 12 months, including plan buys flagged by a plan badge, and its clusters. " +
         HOLDINGS_NOTICE +
         " " +
         VALUATION_NOTICE +
@@ -26,8 +26,8 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     },
     async ({ ticker }) => {
       const r = await ctx.signalprism.ticker(ticker.toUpperCase());
-      const held = r.held_via === null ? "not held" : `held via ${r.held_via}`;
-      const head = `${r.ticker} (${r.company ?? "unknown"}), ${held}: ${r.signals.length} signals since ${r.since}, ${r.plan_count} of them plan buys, ${r.clusters.length} clusters.`;
+      const held = r.held_via === null ? "not held" : `you hold it: ${r.held_via === "funds" ? "via funds" : "directly"}`;
+      const head = `${r.ticker} (${r.company ?? "unknown"}), ${held}. ${r.signals.length} signals since ${r.since}, ${r.plan_count} of them plan buys, ${r.clusters.length} clusters.`;
       const lines = [
         ...listLines(r.signals.map(signalText), "signals"),
         ...listLines(r.clusters.map(clusterText), "clusters"),
