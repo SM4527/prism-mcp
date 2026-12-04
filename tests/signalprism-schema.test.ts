@@ -32,3 +32,44 @@ describe("SignalPrism schema", () => {
     expect(() => parseStatus({ ...(fixture("status") as object), extra: 1 })).toThrow(/unexpected shape/);
   });
 });
+
+const v030 = (name: string): { signals: { ticker: string; enrichment?: Record<string, unknown> | null }[] } =>
+  JSON.parse(readFileSync(`tests/fixtures/signalprism-v0.3.0/${name}.json`, "utf8"));
+
+describe("SignalPrism 0.3.0 enrichment", () => {
+  it.each([
+    ["signals", parseSignals],
+    ["signals-with-plan", parseSignals],
+    ["ticker-GSBD", parseTicker],
+  ] as const)("parses the 0.3.0 %s fixture", (name, parse) => {
+    expect(() => parse(v030(name))).not.toThrow();
+  });
+
+  it("keeps a full enrichment unchanged, values as strings", () => {
+    const raw = v030("signals");
+    const full = raw.signals.find((s) => s.enrichment?.status === "ok")!;
+    const parsed = parseSignals(raw).signals.find((s) => s.ticker === full.ticker && s.enrichment?.status === "ok");
+    expect(parsed?.enrichment).toEqual(full.enrichment);
+    expect(parsed?.enrichment?.pe_ttm).toBeTypeOf("string");
+  });
+
+  it("accepts enrichment null", () => {
+    const raw = v030("signals");
+    raw.signals[0].enrichment = null;
+    expect(parseSignals(raw).signals[0].enrichment).toBeNull();
+  });
+
+  it("accepts a partial enrichment without the price half", () => {
+    const partial = parseSignals(v030("signals")).signals.find((s) => s.enrichment?.status === "partial")!.enrichment!;
+    expect(partial.close).toBeNull();
+    expect(partial.pe_ttm).toBeNull();
+    expect(partial.pe_at_insider_price).toBeTypeOf("string");
+    expect(partial.null_reasons?.pe_ttm).toBe("price_unavailable");
+  });
+
+  it("accepts a field SignalPrism may add later", () => {
+    const raw = v030("signals");
+    raw.signals[0].enrichment!.future_field = "1.5";
+    expect(parseSignals(raw).signals[0].enrichment?.future_field).toBe("1.5");
+  });
+});

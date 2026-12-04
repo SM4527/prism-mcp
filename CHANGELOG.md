@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- SignalPrism 0.3.0 support: each signal from `signalprism_recent` and `signalprism_ticker` can carry an `enrichment` valuation snapshot (P/E now, P/E at the insider's price, percent vs the 200-day average, P/B), or null. Passed through unchanged with decimal strings kept as strings; before this, any 0.3.0 signal failed to parse.
+- P/E now and the price fields are null for signals filed outside the price window; `null_reasons` says why. Shown, not scored; not investment advice.
+- Enrichment is parsed loosely, so a field SignalPrism adds later does not break parsing. Older SignalPrism without enrichment still works.
+
 ## 0.4.1
 
 - folioprism_data_quality reports equity look-through coverage (covered stock exposure ÷ stock exposure) from FolioPrism 1.4.0; omitted with older FolioPrism.

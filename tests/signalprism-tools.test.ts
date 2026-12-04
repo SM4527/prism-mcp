@@ -165,3 +165,24 @@ describe("SignalPrism allowlist", () => {
     fake = await startFakeSignalPrism();
   });
 });
+
+describe("SignalPrism 0.3.0 enrichment", () => {
+  it("passes enrichment through unchanged, null included", async () => {
+    const body = JSON.parse(readFileSync("tests/fixtures/signalprism-v0.3.0/signals.json", "utf8"));
+    body.signals[0].enrichment = null;
+    fake.bodies.signals = JSON.stringify(body);
+    const { structured, isError } = await callTool(client, "signalprism_recent");
+    expect(isError).toBeFalsy();
+    expect((structured as { signals: unknown[] }).signals).toEqual(body.signals);
+  });
+
+  it("mentions the valuation snapshot in both signal tool descriptions", async () => {
+    const { tools } = await client.listTools();
+    for (const name of ["signalprism_recent", "signalprism_ticker"]) {
+      const description = tools.find((t) => t.name === name)?.description ?? "";
+      expect(description).toContain("P/E now");
+      expect(description).toContain("filed within the price window");
+      expect(description).toContain("Shown, not scored; not investment advice");
+    }
+  });
+});
