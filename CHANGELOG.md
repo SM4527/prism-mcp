@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.2
+
+Fixes `signalprism_recent` against SignalPrism 0.3.2, which added `include_round_trips` to the signals filters echo and was rejected by the strict schema. A small model then reported "no insider buys" instead of an error.
+
+- Schema: `filters.include_round_trips` is optional. A contract test parses fresh 0.3.2 responses (signals, with plan buys, with round trips, clusters, tickers, status) in `tests/fixtures/signalprism-v0.3.2/`. Nothing else failed.
+- Errors: a SignalPrism response that does not match the contract returns `isError: true` with `Could not read SignalPrism data (format mismatch; prism-mcp may need an update)`. The failing path goes to stderr only. In `prism_ticker_overview` the note now reads `Insider data failed: ...` and the portfolio still answers.
+- Cluster members read `CEO Rivera Dana: 3,500 shares, $35,450`. SignalPrism sends shares only on signals, so they are matched by insider and date and appear in `signalprism_ticker` and the overview; `signalprism_clusters` shows dollars only.
+- Scores show the full breakdown in order, negatives included: `score 10 (higher = stronger; CEO +3, +35% holdings +2, first buy in 12 months +2, cluster +3)`. Round trips still show only the penalty.
+- `prism_status` reports SignalPrism's parse-error count (new `parseErrors`) when it is above zero.
+
 ## 0.5.1
 
 Text fixes from testing with a 4B local model (no data or schema changes, except the new `not_tracked` source value).

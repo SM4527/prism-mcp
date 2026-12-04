@@ -74,7 +74,7 @@ describe("open-ended and missing enrichment values", () => {
   it("still fails the call when a non-enrichment field is wrong", () => {
     const raw = synthetic();
     raw.signals[0].score = "high";
-    expect(() => parseSignals(raw)).toThrow(/signals\.0\.score/);
+    expect(() => parseSignals(raw)).toThrow("Could not read SignalPrism data");
   });
 });
 
@@ -171,7 +171,7 @@ describe("whose shares and which role", () => {
       members: [{ insider: "A", role: "OTHER_OFFICER", value_usd: "500", txn_date: "a" }],
     };
     expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("insiders bought FMN's own shares for $1,000");
-    expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("(officer, $500)");
+    expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("officer A: $500");
   });
 });
 

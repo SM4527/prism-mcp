@@ -34,11 +34,11 @@ describe("SignalPrism schema", () => {
   it("rejects a wrong shape with the failing path", () => {
     const raw = fixture("signals") as { signals: { score: unknown }[] };
     raw.signals[0].score = "high";
-    expect(() => parseSignals(raw)).toThrow(new PrismAppError("SignalPrism returned data in an unexpected shape at signals.0.score"));
+    expect(() => parseSignals(raw)).toThrow(new PrismAppError("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)"));
   });
 
   it("rejects a field the contract does not have", () => {
-    expect(() => parseStatus({ ...(fixture("status") as object), extra: 1 })).toThrow(/unexpected shape/);
+    expect(() => parseStatus({ ...(fixture("status") as object), extra: 1 })).toThrow("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)");
   });
 });
 

@@ -51,7 +51,7 @@ describe("SignalPrism client", () => {
 
   it("rejects a malformed response in plain words", async () => {
     fake.bodies.clusters = '{"clusters":42}';
-    await expect(createSignalPrismClient(fake.baseUrl).clusters()).rejects.toThrow(/SignalPrism returned data in an unexpected shape/);
+    await expect(createSignalPrismClient(fake.baseUrl).clusters()).rejects.toThrow("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)");
   });
 
   it("says so when SignalPrism is not running", async () => {

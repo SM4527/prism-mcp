@@ -92,7 +92,17 @@ describe("prism_ticker_overview", () => {
     const { text, structured, isError } = await callTool(client, TOOL, { ticker: "AAPL" });
     expect(isError).toBe(false);
     expect(structured).toMatchObject({ insider: null, sources: { folioprism: "answered", signalprism: "failed" } });
-    expect(text).toContain("SignalPrism unavailable: SignalPrism isn't running");
+    expect(text).toContain("Insider data failed: SignalPrism isn't running");
+  });
+
+  it("keeps the portfolio and says the insider data failed on a format mismatch", async () => {
+    await start();
+    signal.bodies["ticker-AAPL"] = '{"unexpected":true}';
+    const { text, structured, isError } = await callTool(client, TOOL, { ticker: "AAPL" });
+    expect(isError).toBe(false);
+    expect(structured).toMatchObject({ insider: null, sources: { folioprism: "answered", signalprism: "failed" } });
+    expect(text).toContain("Insider data failed: Could not read SignalPrism data (format mismatch; prism-mcp may need an update)");
+    expect(text).not.toMatch(/no insider|no signals/i);
   });
 
   it("keeps the insider section and adds a note when FolioPrism is unreachable", async () => {
@@ -120,7 +130,7 @@ describe("prism_ticker_overview", () => {
     const { text, isError } = await callTool(client, TOOL, { ticker: "AAPL" });
     expect(isError).toBe(true);
     expect(text).toContain("FolioPrism unavailable");
-    expect(text).toContain("SignalPrism unavailable");
+    expect(text).toContain("Insider data failed");
   });
 });
 
@@ -166,12 +176,12 @@ describe("prism_ticker_overview round trips", () => {
     expect(text).toContain("1 round trip (not a buy), 0 plan buys, 0 clusters.");
   });
 
-  it("prints each score with its meaning and top factors, and no maximum", async () => {
+  it("prints each score with its meaning and the full breakdown, and no maximum", async () => {
     await start();
     const { text } = await callTool(client, TOOL, { ticker: "ACMR" });
-    expect(text).toContain("score 8 (higher = stronger; top factors: cluster, +60% holdings, first buy in 12 months)");
-    expect(text).toContain("score 8 (higher = stronger; top factors: CFO, cluster, first buy in 12 months)");
-    expect(text).not.toMatch(/filed late\)|out of|max/);
+    expect(text).toContain("score 8 (higher = stronger; DIRECTOR +1, +60% holdings +2, first buy in 12 months +2, cluster +3)");
+    expect(text).toContain("score 8 (higher = stronger; CFO +3, +10% holdings +1, first buy in 12 months +2, cluster +3, filed late -1)");
+    expect(text).not.toMatch(/out of|max|top factors/);
   });
 
   it("uses singular and plural counts", async () => {

@@ -47,7 +47,7 @@ export function insiderSection(r: TickerResponse): { data: InsiderSection; text:
   };
   const head = `Insiders (SignalPrism, ${asOfLine(r.as_of)}): ${plural(r.signals.length, "signal")} since ${r.since}, ${plural(roundTrips, "round trip")} (not ${roundTrips === 1 ? "a buy" : "buys"}), ${plural(r.plan_count, "plan buy")}, ${plural(r.clusters.length, "cluster")}.`;
   const more = r.signals.length > latest.length ? [`Showing the latest ${latest.length} of ${r.signals.length}.`] : [];
-  return { data, text: [head, ...latest.map((s) => signalText(s, true)), ...more, ...r.clusters.map(clusterText)] };
+  return { data, text: [head, ...latest.map((s) => signalText(s, true)), ...more, ...r.clusters.map((c) => clusterText(c, r.signals))] };
 }
 
 /** The `valuation` section and its text line, or null when no signal carries an enrichment. */

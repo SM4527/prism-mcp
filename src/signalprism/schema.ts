@@ -82,6 +82,8 @@ export const SignalsResponse = z.strictObject({
     held_only: z.boolean(),
     watched_only: z.boolean(),
     include_plan: z.boolean(),
+    /** Added in SignalPrism 0.3.2; optional so an older SignalPrism still parses. */
+    include_round_trips: z.boolean().optional(),
   }),
   count: z.number().int(),
   truncated: z.boolean(),
@@ -171,7 +173,8 @@ function parser<T>(schema: z.ZodType<T>): (raw: unknown) => T {
     const result = schema.safeParse(raw);
     if (result.success) return result.data;
     const path = result.error.issues[0].path.join(".") || "(root)";
-    throw new PrismAppError(`SignalPrism returned data in an unexpected shape at ${path}`);
+    console.error(`SignalPrism: unexpected shape at ${path}`);
+    throw new PrismAppError("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)");
   };
 }
 

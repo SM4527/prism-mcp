@@ -5,6 +5,7 @@ import type { AppConfig } from "../config.js";
 import { getJson } from "../http.js";
 import { isToolEnabled, registerTool, type ToolContext } from "./register.js";
 import { toolResult } from "./result.js";
+import { plural } from "./signalprism/shared.js";
 
 const SAMPLE_PORTS: Record<string, string> = { folioprism: "8420", signalprism: "8500" };
 export const HEALTH_TIMEOUT_MS = 2000;
@@ -26,6 +27,7 @@ const AppStatus = z.object({
   tools: z.array(z.string()),
   lastPoll: z.string().nullable().optional(),
   pausedUntil: z.string().nullable().optional(),
+  parseErrors: z.number().int().optional(),
 });
 
 const StatusOutput = {
@@ -47,11 +49,11 @@ async function isHealthy(app: string, baseUrl: string): Promise<boolean> {
 }
 
 /** SignalPrism has no health route; its status answers instead and adds the last poll and pause. */
-async function signalPrismPoll(ctx: ToolContext): Promise<Pick<AppStatus, "reachable" | "lastPoll" | "pausedUntil">> {
+async function signalPrismPoll(ctx: ToolContext): Promise<Pick<AppStatus, "reachable" | "lastPoll" | "pausedUntil" | "parseErrors">> {
   try {
     const status = await ctx.signalprism.status();
     const poll = status.last_poll;
-    return { reachable: true, lastPoll: poll ? (poll.finished_at ?? poll.started_at) : null, pausedUntil: status.paused_until };
+    return { reachable: true, lastPoll: poll ? (poll.finished_at ?? poll.started_at) : null, pausedUntil: status.paused_until, parseErrors: status.parse_errors };
   } catch {
     return { reachable: false };
   }
@@ -77,7 +79,8 @@ async function appStatus(ctx: ToolContext, app: string, appConfig: AppConfig): P
 function pollText(status: AppStatus): string {
   if (status.lastPoll === undefined) return "";
   const paused = status.pausedUntil ? `, polling paused until ${status.pausedUntil}` : ", not paused";
-  return `\n${status.app} last poll: ${status.lastPoll ?? "none yet"}${paused}`;
+  const errors = status.parseErrors ? `\n${status.app} reports ${plural(status.parseErrors, "parse error")} reading SEC filings.` : "";
+  return `\n${status.app} last poll: ${status.lastPoll ?? "none yet"}${paused}${errors}`;
 }
 
 function describe(status: AppStatus): string {
