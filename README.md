@@ -7,7 +7,7 @@
 
 A read-only MCP server (stdio) that lets an AI assistant—or scheduled tools like [PrismBrief](https://github.com/SM4527/prismbrief)—query your own Prism apps: [FolioPrism](https://github.com/SM4527/folioprism) (portfolio analysis) and [SignalPrism](https://github.com/SM4527/signalprism) (insider purchases from SEC Form 4 filings). It runs on your machine (on the host, not in Docker) and only talks to loopback addresses. It never writes portfolio or SEC data; the only side effect is that `folioprism_drift` (a GET to FolioPrism's `/api/drift`) makes FolioPrism update its stored, derived drift status.
 
-<img src="docs/screenshots/overview-acmr.png" alt="LM Studio answering "What do I know about ACMR?" with one prism_ticker_overview call" width="640">
+<img src="docs/screenshots/overview-acmr.png" alt="LM Studio answering: What do I know about ACMR? with one prism_ticker_overview call" width="640">
 
 *One question, one tool call: holdings, insider buys, cluster and valuation for a ticker. Sample data.*
 
@@ -45,7 +45,7 @@ flowchart LR
 | `signalprism_ticker` | One ticker: insider purchases over 12 months, clusters and valuation for a named stock | `ticker` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
-<img src="docs/screenshots/prism-status.png" alt="prism_status answering "Is everything up to date?"" width="640">
+<img src="docs/screenshots/prism-status.png" alt="prism_status answering: Check the status of my Prism apps." width="640">
 
 *`prism_status`: which apps are up, which stack, which tools.*
 
