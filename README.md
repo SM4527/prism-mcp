@@ -27,6 +27,14 @@ flowchart LR
     MCP --> PB["PrismBrief CLI"]
 ```
 
+### Related apps
+
+| App | Role |
+|---|---|
+| [FolioPrism](https://github.com/SM4527/folioprism) | Supplies holdings, look-through exposure and drift status |
+| [SignalPrism](https://github.com/SM4527/signalprism) | Supplies scored SEC Form 4 insider purchases, clusters and valuation snapshots |
+| [PrismBrief](https://github.com/SM4527/prismbrief) | Calls prism-mcp tools over stdio to build a scheduled weekly Markdown brief and a daily watchdog |
+
 **Tech stack.** Node 24+, TypeScript 6, the v1 MCP TypeScript SDK (`@modelcontextprotocol/sdk`, stdio transport), zod, decimal.js and Vitest.
 
 ## Prerequisites
@@ -316,6 +324,7 @@ The SignalPrism sample stack has no linked holdings (`held_via` is `null`), so `
 ```sh
 npm test
 npm run lint
+npm run privacy-scan
 ```
 
 Demo recording steps: `docs/demo-checklist.md`.
