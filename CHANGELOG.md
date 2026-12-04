@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Docs: README screenshots (LM Studio with Qwen3 4B, sample stacks only) in `docs/screenshots/`, a ticker overview section, and the example output updated to the 0.5.2 wording.
+- Docs: README screenshots (LM Studio with Qwen3 4B, sample stacks only) in `docs/screenshots/`, a ticker overview section, and the example output updated to the 0.5.2 wording. README restructured: version requirements table (FolioPrism 1.4.0+, SignalPrism 0.3.0+ and 0.3.2+), config defaults and copy commands for macOS, Linux and PowerShell, duplicate lines removed.
 
 ## 0.5.2
 
