@@ -53,14 +53,15 @@ describe("registerTool", () => {
   });
 
   it("lists every tool when the tools map is empty", async () => {
-    expect((await toolNames({})).sort()).toEqual(["prism_status", ...APP_TOOLS.folioprism].sort());
+    expect((await toolNames({})).sort()).toEqual(["prism_status", "prism_ticker_overview", ...APP_TOOLS.folioprism].sort());
   });
 
   it("does not list a tool set to false", async () => {
     const names = await toolNames({ tools: { folioprism_top_stocks: false, folioprism_summary: true } });
     expect(names).not.toContain("folioprism_top_stocks");
     expect(names).toContain("folioprism_summary");
-    expect(names).toHaveLength(APP_TOOLS.folioprism.length);
+    expect(names).toContain("prism_ticker_overview");
+    expect(names).toHaveLength(APP_TOOLS.folioprism.length + 1);
   });
 
   it("lists only prism_status when the app is disabled", async () => {

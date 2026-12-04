@@ -15,7 +15,7 @@ describe("MCP protocol", () => {
     await client.close();
   });
 
-  it("lists all 8 tools when FolioPrism is enabled, each read-only with an output schema", async () => {
+  it("lists all 9 tools when FolioPrism is enabled, each read-only with an output schema", async () => {
     const client = await connectClient({ apps: { folioprism: { baseUrl: BASE_URL } } });
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([
@@ -27,6 +27,7 @@ describe("MCP protocol", () => {
       "folioprism_summary",
       "folioprism_top_stocks",
       "prism_status",
+      "prism_ticker_overview",
     ]);
     for (const tool of tools) {
       expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);

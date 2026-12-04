@@ -7,8 +7,11 @@ import type { CallLog } from "../log.js";
 import { dropDollarKeys } from "../privacy.js";
 import type { SignalPrismClient } from "../signalprism/client.js";
 
-/** Apps whose dollar fields are public data, such as SEC insider purchase values, so they stay at "percent". */
-const PUBLIC_DOLLAR_APPS = new Set(["signalprism"]);
+/**
+ * Apps whose dollar fields are public data, such as SEC insider purchase values, so they stay at "percent".
+ * "overview" mixes both apps; its handler adds FolioPrism dollars only at detail "full".
+ */
+const PUBLIC_DOLLAR_APPS = new Set(["signalprism", "overview"]);
 
 /** Everything a tool handler may use. The detail level comes only from `config`. */
 export interface ToolContext {

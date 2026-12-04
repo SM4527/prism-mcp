@@ -1,6 +1,7 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { APP_TOOLS } from "../src/apps.js";
+import { plural, sharesText } from "../src/tools/signalprism/shared.js";
 import { readFileSync } from "node:fs";
 import {
   callTool,
@@ -105,6 +106,24 @@ describe("signalprism_ticker", () => {
     const { isError, text } = await callTool(client, "signalprism_ticker", { ticker: "ZZZZ" });
     expect(isError).toBe(true);
     expect(text).toContain("SignalPrism returned HTTP 404");
+  });
+});
+
+describe("count and share text", () => {
+  it("pluralizes counts", () => {
+    expect([0, 1, 2].map((n) => plural(n, "cluster"))).toEqual(["0 clusters", "1 cluster", "2 clusters"]);
+  });
+
+  it("formats share counts with thousands separators", () => {
+    expect(sharesText("1")).toBe("1 share");
+    expect(sharesText("50000")).toBe("50,000 shares");
+    expect(sharesText("1234567.5")).toBe("1,234,567.5 shares");
+  });
+
+  it("says 1 cluster and 1 day in the cluster and ticker headings", async () => {
+    const clusters = JSON.parse(readFileSync("fixtures/signalprism/clusters.json", "utf8"));
+    fake.bodies.clusters = JSON.stringify({ ...clusters, filters: { days: 1 }, clusters: clusters.clusters.slice(0, 1) });
+    expect((await callTool(client, "signalprism_clusters", { days: 1 })).text).toContain("1 cluster ended in the last 1 day.");
   });
 });
 

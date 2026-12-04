@@ -17,6 +17,19 @@ export const TEXT_ROWS = 20;
 
 const USD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
+/** A count with its noun, such as "1 signal" or "3 signals". */
+export function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+const SHARES = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+
+/** A decimal share-count string with thousands separators and its noun, such as "50,000 shares". */
+export function sharesText(value: string): string {
+  const n = Number(value);
+  return `${SHARES.format(n)} share${n === 1 ? "" : "s"}`;
+}
+
 /** A decimal dollar string as text such as "$12,000". */
 export function dollars(value: string): string {
   return USD.format(Number(value));
@@ -114,14 +127,18 @@ export function signalText(s: SignalItem): string {
   const badges = s.badges.length > 0 ? ` [${s.badges.join(", ")}]` : "";
   const who = s.insiders.join(" and ");
   const valuation = valuationLine(s);
-  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${ownSharesText(s.ticker)}; ${who}, ${roleText(s.role)}, bought ${dollars(s.value_usd)}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
+  const did = s.round_trip
+    ? `ROUND TRIP, not a buy: ${dollars(s.value_usd)} traded and ${s.sold_same_day_shares ? sharesText(s.sold_same_day_shares) : "the same shares"} sold the same day`
+    : `bought ${dollars(s.value_usd)}`;
+  const own = s.round_trip ? `insider trades of ${s.ticker ?? "this issuer"}'s own shares` : ownSharesText(s.ticker);
+  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${own}; ${who}, ${roleText(s.role)}, ${did}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
   return valuation ? `${line}\n  ${valuation}` : line;
 }
 
 /** One cluster as a line of text. */
 export function clusterText(c: ClusterItem): string {
   const members = c.members.map((m) => `${m.insider} (${roleText(m.role)}, ${dollars(m.value_usd)})`).join("; ");
-  return `${c.ticker ?? "no ticker"} (${c.company ?? "unknown"}): ${c.insider_count} insiders bought ${c.ticker ?? "this issuer"}'s own shares for ${dollars(c.total_value_usd)} from ${c.window_start} to ${c.window_end}${heldText(c.held_via)}: ${members}`;
+  return `${c.ticker ?? "no ticker"} (${c.company ?? "unknown"}): ${plural(c.insider_count, "insider")} bought ${c.ticker ?? "this issuer"}'s own shares for ${dollars(c.total_value_usd)} from ${c.window_start} to ${c.window_end}${heldText(c.held_via)}: ${members}`;
 }
 
 /** The first `TEXT_ROWS` lines, plus a note when more exist. */

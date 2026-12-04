@@ -3,7 +3,7 @@ import * as z from "zod";
 import { ClustersResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { asOfLine, clusterText, listLines, SIGNAL_NOTICE } from "./shared.js";
+import { asOfLine, clusterText, listLines, plural, SIGNAL_NOTICE } from "./shared.js";
 
 /** Register `signalprism_clusters`. */
 export function registerClusters(server: McpServer, ctx: ToolContext): void {
@@ -24,7 +24,7 @@ export function registerClusters(server: McpServer, ctx: ToolContext): void {
     },
     async ({ days }) => {
       const response = await ctx.signalprism.clusters(days);
-      const head = `${response.clusters.length} clusters ended in the last ${response.filters.days} days.`;
+      const head = `${plural(response.clusters.length, "cluster")} ended in the last ${plural(response.filters.days, "day")}.`;
       const rows = listLines(response.clusters.map(clusterText), "clusters");
       return toolResult([asOfLine(response.as_of), head, ...rows].join("\n"), response);
     },

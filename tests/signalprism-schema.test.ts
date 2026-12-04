@@ -12,8 +12,17 @@ describe("SignalPrism schema", () => {
     ["signals-with-plan", parseSignals],
     ["clusters", parseClusters],
     ["ticker-GSBD", parseTicker],
+    ["ticker-HLCM", parseTicker],
+    ["ticker-ACMR", parseTicker],
+    ["ticker-AAPL", parseTicker],
   ] as const)("parses the %s fixture", (name, parse) => {
     expect(() => parse(fixture(name))).not.toThrow();
+  });
+
+  it("keeps the 0.3.2 round-trip fields", () => {
+    const r = parseTicker(fixture("ticker-HLCM"));
+    expect(r.round_trip_count).toBe(1);
+    expect(r.signals[0]).toMatchObject({ round_trip: true, sold_same_day_shares: "50000" });
   });
 
   it("accepts a role SignalPrism may add later", () => {

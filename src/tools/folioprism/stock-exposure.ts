@@ -2,10 +2,9 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import * as z from "zod";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { amountText, DATA_NOTICE, exposureText, isFull, PctOutput, TOP_50_NOTE } from "./shared.js";
+import { TickerInput } from "../ticker-input.js";
+import { amountText, DATA_NOTICE, DIRECT_HOLDING, exposureText, isFull, PctOutput, TOP_50_NOTE } from "./shared.js";
 import { toRow } from "./top-stocks.js";
-
-const DIRECT_HOLDING = "Direct Holding";
 
 const Fund =z.object({ ticker: z.string(), name: z.string(), portfolioPct: PctOutput, valueUsd: z.number().optional() });
 const Output = {
@@ -27,9 +26,9 @@ export function registerStockExposure(server: McpServer, ctx: ToolContext): void
     {
       title: "FolioPrism stock exposure",
       description:
-        "How much of the portfolio is in one stock, in total and through each fund, from the Top 50 stock intersection. " +
+        "How much of the portfolio is in one stock, in total and through each fund, from the Top 50 stock intersection. For any single-ticker question, use prism_ticker_overview first. " +
         DATA_NOTICE,
-      inputSchema: { ticker: z.string().min(1).describe("Stock ticker, any case.") },
+      inputSchema: { ticker: TickerInput },
       outputSchema: Output,
     },
     async ({ ticker }) => {

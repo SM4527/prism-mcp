@@ -6,6 +6,7 @@ import { createFolioPrismClient } from "./folioprism/client.js";
 import { type CallLog, createCallLog } from "./log.js";
 import { type ClientOptions, createSignalPrismClient } from "./signalprism/client.js";
 import { registerFolioPrismTools } from "./tools/folioprism/index.js";
+import { registerTickerOverview } from "./tools/overview/ticker-overview.js";
 import { registerSignalPrismTools } from "./tools/signalprism/index.js";
 import type { ToolContext } from "./tools/register.js";
 import { registerStatus } from "./tools/status.js";
@@ -31,5 +32,6 @@ export function createServer(config: Config, options: ServerOptions = {}): McpSe
   registerStatus(server, ctx);
   registerFolioPrismTools(server, ctx);
   registerSignalPrismTools(server, ctx);
+  registerTickerOverview(server, ctx);
   return server;
 }
