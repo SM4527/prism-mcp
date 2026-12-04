@@ -1,0 +1,256 @@
+{
+ "as_of": "2026-12-03 22:02 ET",
+ "filters": {
+  "days": 400,
+  "min_score": 0,
+  "role": null,
+  "held_only": false,
+  "watched_only": true,
+  "include_plan": false
+ },
+ "count": 4,
+ "truncated": false,
+ "signals": [
+  {
+   "ticker": "ZZAA",
+   "company": "ZENITH AEROSPACE LTD",
+   "insiders": [
+    "Okoye Dana"
+   ],
+   "role": "CEO",
+   "title_raw": "Chief Executive Officer",
+   "shares": "800",
+   "value_usd": "12000",
+   "avg_price": "15",
+   "pct_increase": "16",
+   "new_position": false,
+   "txn_date": "2026-12-02",
+   "filed_at": "2026-12-03",
+   "form_type": "4",
+   "score": 6,
+   "score_parts": [
+    {
+     "label": "CEO",
+     "points": 3
+    },
+    {
+     "label": "+16% holdings",
+     "points": 1
+    },
+    {
+     "label": "first buy in 12 months",
+     "points": 2
+    }
+   ],
+   "badges": [],
+   "rule_match": true,
+   "held_via": null,
+   "sec_url": "https://www.sec.gov/Archives/edgar/data/9000009/999999999926000014/9999999999-26-000014-index.htm",
+   "enrichment": {
+    "status": "ok",
+    "as_of": "2026-12-04 07:00 ET",
+    "close": "15",
+    "close_date": "2026-12-02",
+    "dma200": "15.3417",
+    "pct_vs_dma": "-2.2273",
+    "high_52w": "16.32",
+    "low_52w": "14.13",
+    "pos_52w": "39.726",
+    "eps_ttm": "1.25",
+    "eps_basis": "diluted",
+    "eps_q4_derived": false,
+    "pe_ttm": "12",
+    "pe_at_insider_price": "12",
+    "bvps": "6.5455",
+    "pb": "2.2917",
+    "equity_includes_nci": false,
+    "fundamentals_period_end": "2026-09-30",
+    "price_source": "tiingo",
+    "null_reasons": {}
+   }
+  },
+  {
+   "ticker": "ZZFD",
+   "company": "ZEPHYR INCOME FUND",
+   "insiders": [
+    "Varga Lena"
+   ],
+   "role": "CEO",
+   "title_raw": "Chief Executive Officer",
+   "shares": "800",
+   "value_usd": "12000",
+   "avg_price": "15",
+   "pct_increase": "16",
+   "new_position": false,
+   "txn_date": "2026-12-02",
+   "filed_at": "2026-12-03",
+   "form_type": "4",
+   "score": 6,
+   "score_parts": [
+    {
+     "label": "CEO",
+     "points": 3
+    },
+    {
+     "label": "+16% holdings",
+     "points": 1
+    },
+    {
+     "label": "first buy in 12 months",
+     "points": 2
+    }
+   ],
+   "badges": [],
+   "rule_match": true,
+   "held_via": null,
+   "sec_url": "https://www.sec.gov/Archives/edgar/data/9000009/999999999926000014/9999999999-26-000014-index.htm",
+   "enrichment": {
+    "status": "partial",
+    "as_of": "2026-12-04 07:00 ET",
+    "close": "20",
+    "close_date": "2026-12-02",
+    "dma200": "19.5",
+    "pct_vs_dma": "2.5641",
+    "high_52w": "21",
+    "low_52w": "18",
+    "pos_52w": "66.6667",
+    "eps_ttm": null,
+    "eps_basis": null,
+    "eps_q4_derived": null,
+    "pe_ttm": null,
+    "pe_at_insider_price": null,
+    "bvps": null,
+    "pb": null,
+    "equity_includes_nci": null,
+    "fundamentals_period_end": null,
+    "price_source": "tiingo",
+    "null_reasons": {
+     "eps_ttm": "no_fundamentals",
+     "pe_ttm": "no_fundamentals",
+     "pe_at_insider_price": "no_fundamentals",
+     "bvps": "no_fundamentals",
+     "pb": "no_fundamentals"
+    }
+   }
+  },
+  {
+   "ticker": "ZZER",
+   "company": "ZORYA ERROR HOLDINGS",
+   "insiders": [
+    "Tanaka Yuki"
+   ],
+   "role": "CEO",
+   "title_raw": "Chief Executive Officer",
+   "shares": "800",
+   "value_usd": "12000",
+   "avg_price": "15",
+   "pct_increase": "16",
+   "new_position": false,
+   "txn_date": "2026-12-02",
+   "filed_at": "2026-12-03",
+   "form_type": "4",
+   "score": 6,
+   "score_parts": [
+    {
+     "label": "CEO",
+     "points": 3
+    },
+    {
+     "label": "+16% holdings",
+     "points": 1
+    },
+    {
+     "label": "first buy in 12 months",
+     "points": 2
+    }
+   ],
+   "badges": [],
+   "rule_match": true,
+   "held_via": null,
+   "sec_url": "https://www.sec.gov/Archives/edgar/data/9000009/999999999926000014/9999999999-26-000014-index.htm",
+   "enrichment": {
+    "close": null,
+    "close_date": null,
+    "dma200": null,
+    "pct_vs_dma": null,
+    "high_52w": null,
+    "low_52w": null,
+    "pos_52w": null,
+    "eps_ttm": null,
+    "eps_basis": null,
+    "eps_q4_derived": null,
+    "pe_ttm": null,
+    "pe_at_insider_price": null,
+    "bvps": null,
+    "pb": null,
+    "equity_includes_nci": null,
+    "fundamentals_period_end": null,
+    "price_source": null,
+    "status": "error",
+    "as_of": "2026-12-04 07:00 ET",
+    "null_reasons": {
+     "close": "provider_error",
+     "pe_ttm": "provider_error"
+    }
+   }
+  },
+  {
+   "ticker": "ZZLN, ZZLN-B",
+   "company": "ZALLEN DUAL CLASS CORP",
+   "insiders": [
+    "Brandt Omar"
+   ],
+   "role": "CEO",
+   "title_raw": "Chief Executive Officer",
+   "shares": "800",
+   "value_usd": "12000",
+   "avg_price": "15",
+   "pct_increase": "16",
+   "new_position": false,
+   "txn_date": "2026-12-02",
+   "filed_at": "2026-12-03",
+   "form_type": "4",
+   "score": 6,
+   "score_parts": [
+    {
+     "label": "CEO",
+     "points": 3
+    },
+    {
+     "label": "+16% holdings",
+     "points": 1
+    },
+    {
+     "label": "first buy in 12 months",
+     "points": 2
+    }
+   ],
+   "badges": [],
+   "rule_match": true,
+   "held_via": null,
+   "sec_url": "https://www.sec.gov/Archives/edgar/data/9000009/999999999926000014/9999999999-26-000014-index.htm",
+   "enrichment": {
+    "status": "ok",
+    "as_of": "2026-12-04 07:00 ET",
+    "close": "15",
+    "close_date": "2026-12-02",
+    "dma200": "15.3417",
+    "pct_vs_dma": "-2.2273",
+    "high_52w": "16.32",
+    "low_52w": "14.13",
+    "pos_52w": "39.726",
+    "eps_ttm": "1.25",
+    "eps_basis": "diluted",
+    "eps_q4_derived": false,
+    "pe_ttm": "12",
+    "pe_at_insider_price": "12",
+    "bvps": "6.5455",
+    "pb": "2.2917",
+    "equity_includes_nci": false,
+    "fundamentals_period_end": "2026-09-30",
+    "price_source": "tiingo",
+    "null_reasons": {}
+   }
+  }
+ ]
+}

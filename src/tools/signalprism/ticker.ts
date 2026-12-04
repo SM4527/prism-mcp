@@ -3,7 +3,7 @@ import * as z from "zod";
 import { TickerResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { asOfLine, clusterText, listLines, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
+import { asOfLine, clusterText, HOLDINGS_NOTICE, listLines, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
 
 /** Register `signalprism_ticker`. */
 export function registerTicker(server: McpServer, ctx: ToolContext): void {
@@ -16,6 +16,8 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
       title: "SignalPrism one ticker",
       description:
         "One stock's insider purchases over the last 12 months, including plan buys flagged by a plan badge, and its clusters. " +
+        HOLDINGS_NOTICE +
+        " " +
         VALUATION_NOTICE +
         " " +
         SIGNAL_NOTICE,

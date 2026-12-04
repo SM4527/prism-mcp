@@ -180,6 +180,8 @@ describe("SignalPrism 0.3.0 enrichment", () => {
     const { tools } = await client.listTools();
     for (const name of ["signalprism_recent", "signalprism_ticker"]) {
       const description = tools.find((t) => t.name === name)?.description ?? "";
+      expect(description).toContain("holdings +X%");
+      expect(description).toContain("not a stock price return");
       expect(description).toContain("P/E now");
       expect(description).toContain("filed within the price window");
       expect(description).toContain("Shown, not scored; not investment advice");

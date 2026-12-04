@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { parseSignals } from "../src/signalprism/schema.js";
+import { describe, expect, it, vi } from "vitest";
+import { parseSignals, parseTicker } from "../src/signalprism/schema.js";
 import { signalText, valuationText } from "../src/tools/signalprism/shared.js";
 
 const signals = parseSignals(JSON.parse(readFileSync("tests/fixtures/signalprism-v0.3.0/signals.json", "utf8"))).signals;
@@ -29,5 +29,58 @@ describe("valuation text", () => {
     const e = { status: "ok", pe_ttm: "10.05", pct_vs_dma: "-2.2273" };
     expect(valuationText(e)).toBe("P/E 10.1 now · -2.2% vs 200-DMA");
     expect(valuationText({ status: "ok", pct_vs_dma: "-0.04" })).toBe("0.0% vs 200-DMA");
+  });
+});
+
+const synthetic = () => JSON.parse(readFileSync("tests/fixtures/signalprism-synthetic/signals.json", "utf8"));
+
+describe("open-ended and missing enrichment values", () => {
+  it("parses a live price source, a fund without fundamentals, a failed enrichment and a multi-ticker company", () => {
+    const parsed = parseSignals(synthetic()).signals;
+    expect(parsed.map((s) => s.ticker)).toEqual(["ZZAA", "ZZFD", "ZZER", "ZZLN, ZZLN-B"]);
+    expect(parsed[0].enrichment?.price_source).toBe("tiingo");
+    expect(parsed[1].enrichment?.equity_includes_nci).toBeNull();
+    expect(parsed[2].enrichment?.status).toBe("error");
+  });
+
+  it("shows only the price half for a fund and no line for a failed enrichment", () => {
+    const [, fund, failed] = parseSignals(synthetic()).signals;
+    expect(valuationText(fund.enrichment)).toBe("+2.6% vs 200-DMA");
+    expect(signalText(failed)).not.toContain("\n");
+  });
+
+  it("sets an enrichment of the wrong shape to null, keeps the signal and warns with the path only", () => {
+    const raw = synthetic();
+    raw.signals[0].enrichment.close = 12345;
+    const warn = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const parsed = parseSignals(raw).signals;
+    expect(parsed).toHaveLength(4);
+    expect(parsed[0].enrichment).toBeNull();
+    expect(parsed[1].enrichment).not.toBeNull();
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn.mock.calls[0][0]).toBe("SignalPrism signals: enrichment set to null, unexpected shape at signals.0.enrichment.close");
+    warn.mockRestore();
+  });
+
+  it("does the same for the ticker response", () => {
+    const raw = { ...JSON.parse(readFileSync("tests/fixtures/signalprism-v0.3.0/ticker-GSBD.json", "utf8")) };
+    raw.signals[0].enrichment.status = 5;
+    const warn = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    expect(parseTicker(raw).signals[0].enrichment).toBeNull();
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
+
+  it("still fails the call when a non-enrichment field is wrong", () => {
+    const raw = synthetic();
+    raw.signals[0].score = "high";
+    expect(() => parseSignals(raw)).toThrow(/signals\.0\.score/);
+  });
+});
+
+describe("holdings label", () => {
+  it("labels the percentage as holdings, not a return", () => {
+    expect(signalText({ ...full, new_position: false, pct_increase: "16" })).toContain("holdings +16.0%");
+    expect(signalText({ ...full, new_position: true })).toContain("New position");
   });
 });

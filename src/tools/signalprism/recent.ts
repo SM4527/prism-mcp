@@ -3,7 +3,7 @@ import * as z from "zod";
 import { ROLES, SignalsResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { asOfLine, listLines, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
+import { asOfLine, HOLDINGS_NOTICE, listLines, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
 
 /** Register `signalprism_recent`. */
 export function registerRecent(server: McpServer, ctx: ToolContext): void {
@@ -16,6 +16,8 @@ export function registerRecent(server: McpServer, ctx: ToolContext): void {
       title: "SignalPrism recent insider purchases",
       description:
         "Recent open-market insider purchases from SEC Form 4 filings, scored, newest first. Plan buys (10b5-1, ESPP, DRIP, 401(k)) are left out unless includePlan is true. held_via says whether the user holds the stock now, never amounts. " +
+        HOLDINGS_NOTICE +
+        " " +
         VALUATION_NOTICE +
         " " +
         SIGNAL_NOTICE,

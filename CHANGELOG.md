@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3
+
+- Fix: `signalprism_recent` and `signalprism_ticker` failed against a real SignalPrism 0.3.0 because `enrichment.price_source` and `enrichment.equity_includes_nci` can be null (no price, or a fund). Every enrichment field except `status` now accepts null; open-ended strings stay plain strings.
+- A signal whose enrichment still does not parse gets `enrichment: null` and stays in the answer; one warning on stderr names the failing path, never a value. Other fields still fail the call.
+- The percentage in the text answer reads `holdings +16.0%` or `New position`, and the tool descriptions say it is the insider's holdings increase, not a stock return.
+- Tests use synthetic fixtures (live price source, a fund without fundamentals, a failed enrichment, a multi-ticker company).
+- `tmp-*.json` is git-ignored for local captures.
+
 ## 0.4.2
 
 - SignalPrism 0.3.0 support: each signal from `signalprism_recent` and `signalprism_ticker` can carry an `enrichment` valuation snapshot (P/E now, P/E at the insider's price, percent vs the 200-day average, P/B), or null. Passed through unchanged with decimal strings kept as strings; before this, any 0.3.0 signal failed to parse.

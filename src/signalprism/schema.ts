@@ -13,33 +13,37 @@ export const ROLES = ["CEO", "CFO", "COO", "PRESIDENT", "OTHER_OFFICER", "DIRECT
 const heldVia = z.enum(["direct", "funds"]).nullable();
 
 const decimal = z.string().nullable().optional();
+const text = z.string().nullable().optional();
+const flag = z.boolean().nullable().optional();
 
 /**
  * Valuation snapshot added in SignalPrism 0.3.0. Values are decimal strings, kept as strings. A value
  * SignalPrism could not compute is null with the reason in `null_reasons`. Without a price (signal filed
- * outside the price window) the price half and `pe_ttm`/`pb` are null. Loose, so a future field never breaks parsing.
+ * outside the price window) the price half and `pe_ttm`/`pb` are null. Open-ended fields are plain strings
+ * and everything but `status` may be null (a fund has no fundamentals, a missing price has no source).
+ * Loose, so a future field never breaks parsing.
  */
 export const Enrichment = z.looseObject({
   status: z.string(),
-  as_of: z.string().optional(),
+  as_of: text,
   close: decimal,
-  close_date: z.string().nullable().optional(),
+  close_date: text,
   dma200: decimal,
   pct_vs_dma: decimal,
   high_52w: decimal,
   low_52w: decimal,
   pos_52w: decimal,
   eps_ttm: decimal,
-  eps_basis: z.string().nullable().optional(),
-  eps_q4_derived: z.boolean().optional(),
+  eps_basis: text,
+  eps_q4_derived: flag,
   pe_ttm: decimal,
   pe_at_insider_price: decimal,
   bvps: decimal,
   pb: decimal,
-  equity_includes_nci: z.boolean().optional(),
-  fundamentals_period_end: z.string().nullable().optional(),
-  price_source: z.string().optional(),
-  null_reasons: z.record(z.string(), z.string()).optional(),
+  equity_includes_nci: flag,
+  fundamentals_period_end: text,
+  price_source: text,
+  null_reasons: z.record(z.string(), z.string().nullable()).nullable().optional(),
 });
 
 export const SignalItem = z.strictObject({
@@ -166,7 +170,27 @@ function parser<T>(schema: z.ZodType<T>): (raw: unknown) => T {
   };
 }
 
-export const parseSignals = parser(SignalsResponse);
+/**
+ * Set a signal's enrichment to null when it does not parse, so one odd valuation never fails the call.
+ * Logs the failing path only, never a value.
+ */
+function dropBadEnrichment(raw: unknown, where: string): unknown {
+  const signals = (raw as { signals?: { enrichment?: unknown }[] } | null)?.signals;
+  if (!Array.isArray(signals)) return raw;
+  signals.forEach((signal, i) => {
+    const result = Enrichment.nullable().optional().safeParse(signal?.enrichment);
+    if (result.success) return;
+    const path = ["signals", i, "enrichment", ...result.error.issues[0].path].join(".");
+    console.error(`SignalPrism ${where}: enrichment set to null, unexpected shape at ${path}`);
+    signal.enrichment = null;
+  });
+  return raw;
+}
+
+const parseSignalsStrict = parser(SignalsResponse);
+const parseTickerStrict = parser(TickerResponse);
+
+export const parseSignals = (raw: unknown) => parseSignalsStrict(dropBadEnrichment(raw, "signals"));
 export const parseClusters = parser(ClustersResponse);
-export const parseTicker = parser(TickerResponse);
+export const parseTicker = (raw: unknown) => parseTickerStrict(dropBadEnrichment(raw, "ticker"));
 export const parseStatus = parser(StatusResponse);

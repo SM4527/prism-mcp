@@ -6,3 +6,6 @@ config.local.json
 logs/
 *.log
 .notes/
+
+# Local captures of personal responses; never commit
+tmp-*.json
