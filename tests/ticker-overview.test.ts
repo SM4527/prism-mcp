@@ -104,6 +104,15 @@ describe("prism_ticker_overview", () => {
     expect(text).toContain("FolioPrism unavailable");
   });
 
+  it("says SignalPrism does not track an unwatched ticker, without HTTP wording", async () => {
+    await start();
+    const { text, structured, isError } = await callTool(client, TOOL, { ticker: "zzzz" });
+    expect(isError).toBe(false);
+    expect(structured).toMatchObject({ insider: null, sources: { folioprism: "answered", signalprism: "not_tracked" } });
+    expect(text).toContain("SignalPrism does not track ZZZZ (not in holdings or watchlist)");
+    expect(text).not.toMatch(/HTTP|unavailable/);
+  });
+
   it("is an error naming both apps when neither answers", async () => {
     await start();
     await stopFakeFolioPrism(folio);
@@ -150,11 +159,19 @@ describe("prism_ticker_overview round trips", () => {
     expect(insider.round_trip_count).toBe(1);
     expect(insider.latest_signals).toEqual([expect.objectContaining({ round_trip: true, sold_same_day_shares: "50000" })]);
     const line = text.split("\n").find((l) => l.includes(", filed ")) ?? "";
-    expect(line).toContain("ROUND TRIP, not a buy");
-    expect(line).not.toMatch(/bought|insider buys/);
-    expect(line).toContain("50,000 shares sold the same day");
+    expect(line).toContain("ROUND TRIP, not a buy: bought 50,000 shares ($410,000) and sold 50,000 shares the same day");
+    expect(line).not.toMatch(/insider buys|holdings|New position/);
+    expect(line).toContain("score 0 (higher = stronger; round-trip penalty -3)");
     expect(text).toContain("1 signal since");
     expect(text).toContain("1 round trip (not a buy), 0 plan buys, 0 clusters.");
+  });
+
+  it("prints each score with its meaning and top factors, and no maximum", async () => {
+    await start();
+    const { text } = await callTool(client, TOOL, { ticker: "ACMR" });
+    expect(text).toContain("score 8 (higher = stronger; top factors: cluster, +60% holdings, first buy in 12 months)");
+    expect(text).toContain("score 8 (higher = stronger; top factors: CFO, cluster, first buy in 12 months)");
+    expect(text).not.toMatch(/filed late\)|out of|max/);
   });
 
   it("uses singular and plural counts", async () => {

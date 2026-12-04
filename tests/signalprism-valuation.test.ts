@@ -9,12 +9,12 @@ const partial = signals.find((s) => s.enrichment?.status === "partial")!;
 
 describe("valuation text", () => {
   it("shows every part for a full enrichment, rounded from the decimal strings", () => {
-    expect(valuationText(full.enrichment)).toBe("P/E 14.0 now · 13.2 at buy · +3.9% vs 200-DMA · P/B 2.8");
-    expect(signalText(full).split("\n")[1]).toBe("  P/E 14.0 now · 13.2 at buy · +3.9% vs 200-DMA · P/B 2.8");
+    expect(valuationText(full.enrichment)).toBe("P/E 14.0 (13.2 at filing); price 3.9% above its 200-day average; P/B 2.8");
+    expect(signalText(full).split("\n")[1]).toBe("  P/E 14.0 (13.2 at filing); price 3.9% above its 200-day average; P/B 2.8");
   });
 
   it("shows only the parts that exist when the price half is missing", () => {
-    expect(valuationText(partial.enrichment)).toMatch(/^P\/E \d+\.\d at buy$/);
+    expect(valuationText(partial.enrichment)).toMatch(/^P\/E \d+\.\d at filing$/);
     expect(signalText(partial).split("\n")).toHaveLength(2);
   });
 
@@ -27,8 +27,8 @@ describe("valuation text", () => {
 
   it("rounds exactly and prints negatives and zero cleanly", () => {
     const e = { status: "ok", pe_ttm: "10.05", pct_vs_dma: "-2.2273" };
-    expect(valuationText(e)).toBe("P/E 10.1 now · -2.2% vs 200-DMA");
-    expect(valuationText({ status: "ok", pct_vs_dma: "-0.04" })).toBe("0.0% vs 200-DMA");
+    expect(valuationText(e)).toBe("P/E 10.1; price 2.2% below its 200-day average");
+    expect(valuationText({ status: "ok", pct_vs_dma: "-0.04" })).toBe("price at its 200-day average");
   });
 });
 
@@ -45,7 +45,7 @@ describe("open-ended and missing enrichment values", () => {
 
   it("shows only the price half for a fund and a reason for a failed enrichment", () => {
     const [, fund, failed] = parseSignals(synthetic()).signals;
-    expect(valuationText(fund.enrichment)).toBe("+2.6% vs 200-DMA");
+    expect(valuationText(fund.enrichment)).toBe("price 2.6% above its 200-day average");
     expect(signalText(failed).split("\n")[1]).toBe("  Valuation: not computed — lookup timed out");
   });
 
@@ -82,8 +82,8 @@ describe("negative EPS", () => {
   const [negative] = parseSignals(JSON.parse(readFileSync("tests/fixtures/signalprism-synthetic/negative-eps.json", "utf8"))).signals;
 
   it("says P/E is not meaningful and keeps the other parts", () => {
-    expect(valuationText(negative.enrichment)).toBe("P/E n/m (negative EPS) · -2.2% vs 200-DMA · P/B 2.3");
-    expect(signalText(negative).split("\n")[1]).toBe("  P/E n/m (negative EPS) · -2.2% vs 200-DMA · P/B 2.3");
+    expect(valuationText(negative.enrichment)).toBe("P/E n/m (negative EPS); price 2.2% below its 200-day average; P/B 2.3");
+    expect(signalText(negative).split("\n")[1]).toBe("  P/E n/m (negative EPS); price 2.2% below its 200-day average; P/B 2.3");
   });
 
   it("also applies on zero EPS or on the reason alone", () => {
@@ -94,12 +94,12 @@ describe("negative EPS", () => {
 
   it("adds nothing when P/E is missing for another reason", () => {
     const e = { ...negative.enrichment!, eps_ttm: "1.25", null_reasons: { pe_ttm: "backfill_no_price" } };
-    expect(valuationText(e)).toBe("-2.2% vs 200-DMA · P/B 2.3");
+    expect(valuationText(e)).toBe("price 2.2% below its 200-day average; P/B 2.3");
   });
 
   it("does not replace a P/E that exists", () => {
     const e = { ...negative.enrichment!, eps_ttm: "1.25", pe_at_insider_price: "12", null_reasons: {} };
-    expect(valuationText(e)).toBe("P/E 12.0 at buy · -2.2% vs 200-DMA · P/B 2.3");
+    expect(valuationText(e)).toBe("P/E 12.0 at filing; price 2.2% below its 200-day average; P/B 2.3");
   });
 });
 
@@ -150,7 +150,7 @@ describe("valuation line when nothing was computed", () => {
   });
 
   it("keeps the existing line when values exist", () => {
-    expect(second(full)).toBe("  P/E 14.0 now · 13.2 at buy · +3.9% vs 200-DMA · P/B 2.8");
+    expect(second(full)).toBe("  P/E 14.0 (13.2 at filing); price 3.9% above its 200-day average; P/B 2.8");
   });
 });
 

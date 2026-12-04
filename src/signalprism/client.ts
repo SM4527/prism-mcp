@@ -54,10 +54,10 @@ export function createSignalPrismClient(
 ): SignalPrismClient {
   const cache = new Map<string, { at: number; value: Promise<unknown> }>();
 
-  function get<T>(path: string, parse: (raw: unknown) => T): Promise<T> {
+  function get<T>(path: string, parse: (raw: unknown) => T, notFound?: string): Promise<T> {
     const hit = cache.get(path);
     if (hit && now() - hit.at < ttlMs) return hit.value as Promise<T>;
-    const value = getJson(baseUrl, path, { app: APP, timeoutMs }).then(parse);
+    const value = getJson(baseUrl, path, { app: APP, timeoutMs, notFound }).then(parse);
     value.catch(() => cache.delete(path));
     cache.set(path, { at: now(), value });
     return value;
@@ -70,6 +70,7 @@ export function createSignalPrismClient(
         : get("/api/mcp/status", parseStatus),
     signals: (query) => get(withQuery("/api/mcp/signals", { ...query }), parseSignals),
     clusters: (days) => get(withQuery("/api/mcp/clusters", { days }), parseClusters),
-    ticker: (symbol) => get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker),
+    ticker: (symbol) =>
+      get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker, `SignalPrism does not track ${symbol} (not in holdings or watchlist)`),
   };
 }

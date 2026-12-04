@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.1
+
+Text fixes from testing with a 4B local model (no data or schema changes, except the new `not_tracked` source value).
+
+- Round-trip signals read `ROUND TRIP, not a buy: bought 50,000 shares ($410,000) and sold 50,000 shares the same day`, with no holdings increase or new-position wording, and their score shows only the round-trip penalty (`score 0 (higher = stronger; round-trip penalty -3)`).
+- Scores in `prism_ticker_overview` and `signalprism_ticker` carry their meaning and top factors, for example `score 8 (higher = stronger; top factors: cluster, +60% holdings, first buy in 12 months)`. No maximum is printed because SignalPrism defines none. `signalprism_recent` keeps the plain score.
+- Valuation lines label every value: `P/E 14.0 (13.2 at filing); price 3.9% above its 200-day average; P/B 2.8` (`below` for a negative value, `at` when it rounds to zero), joined by semicolons.
+- A ticker SignalPrism does not watch (HTTP 404) now says `SignalPrism does not track ZZZZ (not in holdings or watchlist)`, in `signalprism_ticker` and in the overview, where `sources.signalprism` is `not_tracked` and the portfolio section still answers.
+- Singular and plural counts (`1 signal`, `1 cluster`, `1 day`) and thousands separators in share counts.
+
 ## 0.5.0
 
 - New tool `prism_ticker_overview(ticker)`: one call for "what do I know about TICKER?". It calls FolioPrism and SignalPrism in parallel and returns `portfolio` (held directly, held through funds, percent of the portfolio), `insider` (latest 5 signals, clusters, counts), `valuation` (newest signal's valuation snapshot) and `sources`. Listed when at least one app is enabled. Small models no longer have to choose between `folioprism_stock_exposure` and `signalprism_ticker`.

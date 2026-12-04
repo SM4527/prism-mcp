@@ -56,16 +56,28 @@ function epsNotMeaningful(e: NonNullable<SignalItem["enrichment"]>): boolean {
   return (e.eps_ttm != null && new Decimal(e.eps_ttm).lte(0)) || reasons.includes("eps_not_meaningful");
 }
 
-/** The valuation snapshot as one line of the parts that exist, or null when there are none. */
+/** "P/E 14.0 (13.2 at filing)", with only the parts that exist; n/m when EPS is not positive. */
+function peText(e: NonNullable<SignalItem["enrichment"]>): string | null {
+  const now = e.pe_ttm ? oneDecimal(e.pe_ttm) : null;
+  const atFiling = e.pe_at_insider_price ? oneDecimal(e.pe_at_insider_price) : null;
+  if (now) return `P/E ${now}${atFiling ? ` (${atFiling} at filing)` : ""}`;
+  if (atFiling) return `P/E ${atFiling} at filing`;
+  return epsNotMeaningful(e) ? "P/E n/m (negative EPS)" : null;
+}
+
+/** "price 3.9% above its 200-day average", "below" for a negative value, "at" when it rounds to zero. */
+function dmaText(value: string): string {
+  const d = new Decimal(value);
+  const size = oneDecimal(d.abs().toString());
+  if (size === "0.0") return "price at its 200-day average";
+  return `price ${size}% ${d.gt(0) ? "above" : "below"} its 200-day average`;
+}
+
+/** The valuation snapshot as one line of labeled parts that exist, or null when there are none. */
 export function valuationText(e: SignalItem["enrichment"]): string | null {
   if (!e) return null;
-  const pe = [e.pe_ttm ? `${oneDecimal(e.pe_ttm)} now` : null, e.pe_at_insider_price ? `${oneDecimal(e.pe_at_insider_price)} at buy` : null].filter(Boolean);
-  const parts = [
-    pe.length > 0 ? `P/E ${pe.join(" · ")}` : epsNotMeaningful(e) ? "P/E n/m (negative EPS)" : null,
-    e.pct_vs_dma ? `${new Decimal(e.pct_vs_dma).gt(0) ? "+" : ""}${oneDecimal(e.pct_vs_dma)}% vs 200-DMA` : null,
-    e.pb ? `P/B ${oneDecimal(e.pb)}` : null,
-  ].filter(Boolean);
-  return parts.length > 0 ? parts.join(" · ") : null;
+  const parts = [peText(e), e.pct_vs_dma ? dmaText(e.pct_vs_dma) : null, e.pb ? `P/B ${oneDecimal(e.pb)}` : null].filter(Boolean);
+  return parts.length > 0 ? parts.join("; ") : null;
 }
 
 /** SignalPrism null_reasons codes as words. */
@@ -121,17 +133,41 @@ export function valuationLine(s: SignalItem): string | null {
   return reasons.length > 0 ? `Valuation: not computed — ${reasons.join("; ")}` : "Valuation: not computed";
 }
 
-/** One signal as a line of text, followed by an indented valuation line when there is one. */
-export function signalText(s: SignalItem): string {
+const TOP_FACTORS = 3;
+
+/**
+ * The score with its meaning and the labels of the parts that added the most points. No maximum:
+ * SignalPrism defines none. A round trip shows only its penalty, since size and increase factors do not apply.
+ */
+export function scoreText(s: SignalItem): string {
+  const meaning = "higher = stronger";
+  if (s.round_trip) {
+    const penalty = s.score_parts.find((p) => p.points < 0 && /round.?trip/i.test(p.label));
+    return `score ${s.score} (${meaning}${penalty ? `; round-trip penalty ${penalty.points}` : ""})`;
+  }
+  const top = s.score_parts
+    .filter((p) => p.points > 0)
+    .sort((a, b) => b.points - a.points)
+    .slice(0, TOP_FACTORS)
+    .map((p) => p.label);
+  return `score ${s.score} (${meaning}${top.length > 0 ? `; top factors: ${top.join(", ")}` : ""})`;
+}
+
+/**
+ * One signal as a line of text, followed by an indented valuation line when there is one.
+ * With `explainScore` the score comes with its meaning and top factors.
+ */
+export function signalText(s: SignalItem, explainScore = false): string {
   const pct = s.new_position ? "New position" : s.pct_increase === null ? "holdings change unknown" : `holdings +${oneDecimal(s.pct_increase)}%`;
   const badges = s.badges.length > 0 ? ` [${s.badges.join(", ")}]` : "";
   const who = s.insiders.join(" and ");
   const valuation = valuationLine(s);
+  const sold = s.sold_same_day_shares ? sharesText(s.sold_same_day_shares) : "the same shares";
   const did = s.round_trip
-    ? `ROUND TRIP, not a buy: ${dollars(s.value_usd)} traded and ${s.sold_same_day_shares ? sharesText(s.sold_same_day_shares) : "the same shares"} sold the same day`
-    : `bought ${dollars(s.value_usd)}`;
+    ? `ROUND TRIP, not a buy: bought ${sharesText(s.shares)} (${dollars(s.value_usd)}) and sold ${sold} the same day`
+    : `bought ${dollars(s.value_usd)}, ${pct}`;
   const own = s.round_trip ? `insider trades of ${s.ticker ?? "this issuer"}'s own shares` : ownSharesText(s.ticker);
-  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${own}; ${who}, ${roleText(s.role)}, ${did}, ${pct}, on ${s.txn_date}, filed ${s.filed_at}, score ${s.score}${badges}${heldText(s.held_via)}`;
+  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${own}; ${who}, ${roleText(s.role)}, ${did}, on ${s.txn_date}, filed ${s.filed_at}, ${explainScore ? scoreText(s) : `score ${s.score}`}${badges}${heldText(s.held_via)}`;
   return valuation ? `${line}\n  ${valuation}` : line;
 }
 

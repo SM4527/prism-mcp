@@ -41,7 +41,7 @@ export function registerRecent(server: McpServer, ctx: ToolContext): void {
       const { filters, count, truncated } = response;
       const head = `${plural(count, "signal")} filed in the last ${plural(filters.days, "day")}, minimum score ${filters.min_score}${filters.watched_only ? "" : ", including removed companies"}${filters.include_plan ? ", plan buys included" : ""}.`;
       const cap = truncated ? ["Result hit the 200-row cap; older or lower rows may be missing."] : [];
-      const rows = listLines(response.signals.map(signalText), "signals");
+      const rows = listLines(response.signals.map((s) => signalText(s)), "signals");
       return toolResult([asOfLine(response.as_of), head, ...cap, ...rows].join("\n"), response);
     },
   );
