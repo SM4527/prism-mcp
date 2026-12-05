@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { PrismAppError } from "../http.js";
+import { FormatMismatchError } from "../http.js";
 
 /**
  * Response contract of SignalPrism's /api/mcp/*, mirrored from SignalPrism. Money is US dollars
@@ -99,7 +99,14 @@ export const ClusterItem = z.strictObject({
   total_value_usd: z.string(),
   held_via: heldVia,
   members: z.array(
-    z.strictObject({ insider: z.string(), role: z.string(), value_usd: z.string(), txn_date: z.string() }),
+    z.strictObject({
+      insider: z.string(),
+      role: z.string(),
+      value_usd: z.string(),
+      txn_date: z.string(),
+      /** Added in SignalPrism 0.3.3; absent before. */
+      shares: z.string().optional(),
+    }),
   ),
 });
 
@@ -174,7 +181,7 @@ function parser<T>(schema: z.ZodType<T>): (raw: unknown) => T {
     if (result.success) return result.data;
     const path = result.error.issues[0].path.join(".") || "(root)";
     console.error(`SignalPrism: unexpected shape at ${path}`);
-    throw new PrismAppError("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)");
+    throw new FormatMismatchError("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)");
   };
 }
 

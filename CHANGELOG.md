@@ -1,8 +1,13 @@
 # Changelog
 
-## [Unreleased]
+## 0.5.3
 
-- Docs: README screenshots (LM Studio with Qwen3 4B, sample stacks only) in `docs/screenshots/`, a ticker overview section, and the example output updated to the 0.5.2 wording. README restructured: version requirements table (FolioPrism 1.4.0+, SignalPrism 0.3.0+ and 0.3.2+), config defaults and copy commands for macOS, Linux and PowerShell, duplicate lines removed.
+Fixes the cluster tools against SignalPrism 0.3.3, which added `shares` to each cluster member and was rejected by the strict schema (`signalprism_clusters`, `signalprism_ticker` and the insider part of `prism_ticker_overview` failed with a format mismatch).
+
+- Schema: cluster member `shares` is optional, so SignalPrism 0.3.0 to 0.3.2 still parse. The contract test now parses fresh 0.3.3 responses in `tests/fixtures/signalprism-v0.3.3/` as well as the 0.3.2 ones.
+- Text: `signalprism_clusters` prints shares per member (`CEO Rivera Dana: 3,500 shares, $35,450`) with SignalPrism 0.3.3+, and dollars only with older versions. The ticker and overview paths use the member's own shares first and fall back to the matching signal.
+- `prism_status` reports a SignalPrism response that does not match the schema as `format mismatch` (new `formatMismatch`), not as `not reachable`.
+- Docs: README screenshots (LM Studio with Qwen3 4B, sample stacks only) in `docs/screenshots/`, a ticker overview section, and the example output updated to the 0.5.2 wording. README restructured: version requirements table (FolioPrism 1.4.0+, SignalPrism 0.3.0+, 0.3.2+ and 0.3.3+), config defaults and copy commands for macOS, Linux and PowerShell, duplicate lines removed.
 
 ## 0.5.2
 

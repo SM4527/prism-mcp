@@ -173,6 +173,16 @@ describe("whose shares and which role", () => {
     expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("insiders bought FMN's own shares for $1,000");
     expect(clusterText(cluster as Parameters<typeof clusterText>[0])).toContain("officer A: $500");
   });
+
+  it("prints a cluster member's own shares, and prefers them over the matching signal", () => {
+    const member = { insider: "A", role: "CEO", value_usd: "500", txn_date: "2026-11-09", shares: "3500" };
+    const cluster = { ticker: "FMN", company: "X", insider_count: 2, total_value_usd: "1000", window_start: "a", window_end: "b", held_via: null, members: [member] };
+    const matching = { ...full, insiders: ["A"], txn_date: "2026-11-09", shares: "999" };
+    const as = (c: unknown) => c as Parameters<typeof clusterText>[0];
+    expect(clusterText(as(cluster))).toContain("CEO A: 3,500 shares, $500");
+    expect(clusterText(as(cluster), [matching])).toContain("CEO A: 3,500 shares, $500");
+    expect(clusterText(as({ ...cluster, members: [{ ...member, shares: undefined }] }), [matching])).toContain("CEO A: 999 shares, $500");
+  });
 });
 
 describe("every SignalPrism reason code", () => {

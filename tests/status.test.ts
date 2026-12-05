@@ -147,6 +147,16 @@ describe("prism_status for SignalPrism", () => {
     expect(result.text).toContain("signalprism last poll: none yet, polling paused until 2026-11-27 12:00 ET");
   });
 
+  it("reports a response that does not match the schema as format mismatch, not as unreachable", async () => {
+    fakeSignal = await startFakeSignalPrism();
+    const fixture = JSON.parse(readFileSync("fixtures/signalprism/status.json", "utf8"));
+    fakeSignal.bodies.status = JSON.stringify({ ...fixture, new_field: 1 });
+    const result = await statusOf({ signalprism: { enabled: true, baseUrl: fakeSignal.baseUrl } });
+    expect(row(result, "signalprism")).toMatchObject({ reachable: true, formatMismatch: true });
+    expect(result.text).toContain("signalprism: format mismatch");
+    expect(result.text).not.toContain("not reachable");
+  });
+
   it("reports a closed port as not reachable", async () => {
     const stopped = await startFakeSignalPrism();
     await stopFakeSignalPrism(stopped);
