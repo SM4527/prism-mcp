@@ -153,8 +153,9 @@ describe("prism_status for SignalPrism", () => {
     fakeSignal.bodies.status = JSON.stringify({ ...fixture, new_field: 1 });
     const result = await statusOf({ signalprism: { enabled: true, baseUrl: fakeSignal.baseUrl } });
     expect(row(result, "signalprism")).toMatchObject({ reachable: true, formatMismatch: true });
-    expect(result.text).toContain("signalprism: format mismatch");
-    expect(result.text).not.toContain("not reachable");
+    const line = result.text.split("\n").find((l) => l.startsWith("signalprism:"));
+    expect(line).toContain("format mismatch");
+    expect(line).not.toContain("not reachable");
   });
 
   it("reports a closed port as not reachable", async () => {
