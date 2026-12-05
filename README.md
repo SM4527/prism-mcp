@@ -206,6 +206,10 @@ The server refuses any base URL that is not `127.0.0.1`, `localhost` or `[::1]`,
 
 *A holding, shown as percent of the portfolio, with no insider signals.*
 
+Since v0.6.0, stocks beyond the Top 50 show their real percentage and rank (FolioPrism 1.5.0+).
+
+<img src="docs/screenshots/overview-cat.png" alt="prism_ticker_overview for CAT, a stock held beyond the Top 50 via funds" width="640">
+
 <details>
 <summary>More overview examples</summary>
 
