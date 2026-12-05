@@ -36,3 +36,22 @@ TypeScript strict, Node 24, official MCP TypeScript SDK (v1 `@modelcontextprotoc
 ## Code style
 
 Simple, incremental, short modules, no overengineering or defensive programming, no emojis, concise README. Work one milestone at a time; done means tests pass and the privacy scan is clean.
+
+## FolioPrism exposure lookup (accept, then use)
+
+Plan: `.notes/EXPOSURE_PLAN.md` section 5.
+
+- **Accept (v0.5.4, shared with the returns feature):** SignalPrism status schema accepts optional `folioprismExposure`. Add a strict zod schema for `GET /api/exposure` (exact shape in plan section 3) with a hand-written fixture. No behaviour change. Keep a test that the current fixtures still validate.
+- **Use (v0.6.0, after FolioPrism 1.5.0 and SignalPrism v0.4.0):** `folioprism_stock_exposure` and `prism_ticker_overview` call `/api/exposure?ticker=X`. On 404, fall back to the Top 50 path and its "outside the top 50" wording. Beyond the Top 50: "0.08% of portfolio (rank 214), via VTI 0.08%". Not held with coverage below 100: "Not found in your holdings (look-through coverage 96%)".
+- GET only; add `/api/exposure` to the FolioPrism client's allowed paths. Tool inputs unchanged (one `ticker`); no new tool.
+- Errors return `isError` (5xx, bad response); 404 is the fallback signal, not an error.
+- Recapture fixtures from the sample stacks only; refresh `.notes/contract`.
+
+## SignalPrism returns (accepted in v0.5.4, shown in v0.7.0)
+
+- **v0.5.4 (shared with the exposure feature, before FolioPrism 1.5.0 and both SignalPrism releases):** signal schemas accept an optional, nullable `returns` object and the status schema an optional `returns` object, with the exact shape in SignalPrism's plan section 8 (copy it into `.notes/contract`). Display nothing yet. Add a hand-edited fixture with `returns` and keep a test that the current fixture (no `returns`) still validates.
+- **v0.7.0 (after SignalPrism v0.5.0 is tagged):** recapture fixtures from the SignalPrism sample stack only. `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` add one short line per signal when `returns` exists, e.g. `30d: +6.1% vs SPY +1.9% (+4.2 pp) · 90d: not yet (Nov 12)`.
+- Every reason code gets plain words (`pending` → "not yet, matures <date>"; `not_found` → "no price data for this ticker"; `out_of_range` → "filed too long ago to price"; `no_bars_after` → "stock stopped trading"; `round_trip`/`plan_purchase` are not eligible and show nothing).
+- Tool descriptions say these are past price returns from the first close after filing, dividends excluded, not predictions.
+- Errors still return `isError`; a missing `returns` is not an error.
+- Refresh `.notes/contract` after the change. Claude Code never pushes or tags; the user does.
