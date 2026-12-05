@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+
+Stocks you hold only through funds now get their real percent, even beyond the Top 50. Needs FolioPrism 1.5.0; on older FolioPrism (404 from `/api/exposure`) the tools keep the "outside the Top 50" answer and show no failure note.
+
+- `folioprism_stock_exposure` and `prism_ticker_overview` call `GET /api/exposure` for a ticker that is not in the Top 50, e.g. "CAT is 0.31% of the portfolio (rank 52), via VTI 0.19%, FXAIX 0.12%". Top 50 stocks are answered as before, with no extra call.
+- Not held with look-through coverage below 100: "Not found in your holdings (look-through coverage 99%)". A held fund keeps the Top 50 wording, since it is not a stock.
+- Output adds optional `rank` and `coveragePct` (`rank` and `coverage_pct` in the overview). Beyond the Top 50 there are no dollar amounts at any detail level.
+- A 5xx or a bad response from `/api/exposure` is an error (a "FolioPrism unavailable" note in the overview).
+- Fixtures: sample-stack captures of `/api/exposure` (`exposure-sample.json`) and SignalPrism 0.4.0 `status.json`.
+
 ## 0.5.4
 
 Accepts new optional fields ahead of FolioPrism 1.5.0 and SignalPrism 0.4.0 and 0.5.0, whose strict-schema additions would otherwise fail with a format mismatch. No behaviour change: nothing new is shown or called.

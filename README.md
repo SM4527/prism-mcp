@@ -49,6 +49,7 @@ flowchart LR
 | SignalPrism | 0.3.0+ | The valuation snapshot (`enrichment`) on each signal |
 | SignalPrism | 0.3.2+ | Round-trip fields: `round_trip`, `sold_same_day_shares`, `round_trip_count` |
 | SignalPrism | 0.3.3+ | Cluster share counts: `shares` on each cluster member |
+| FolioPrism | 1.5.0+ | `/api/exposure`: percent and rank for stocks beyond the Top 50 (needs prism-mcp 0.6.0+ to be used) |
 
 Older versions still work without the fields they lack. SignalPrism 0.4.0+ and FolioPrism 1.5.0+ need prism-mcp 0.5.4+; an older prism-mcp reports "format mismatch".
 
@@ -184,7 +185,7 @@ The server refuses any base URL that is not `127.0.0.1`, `localhost` or `[::1]`,
 | `folioprism_summary` | Holdings with weights, top-10 look-through concentration, stale or unpriced tickers | `mergeShareClasses` |
 | `folioprism_prism_view` | Whole-portfolio vs benchmark (not for a single ticker): allocation, style box, sectors, regions, valuation, fees, bonds | `section` (all sections when omitted) |
 | `folioprism_top_stocks` | Largest look-through stock exposures and which funds contribute | `limit` (1-50) |
-| `folioprism_stock_exposure` | How much of the portfolio is in one stock, in total and through each fund | `ticker` |
+| `folioprism_stock_exposure` | How much of the portfolio is in one stock, in total and through each fund; beyond the Top 50 with FolioPrism 1.5.0+ | `ticker` |
 | `folioprism_fund_overlap` | Stocks two held funds both own, with each fund's weight | `fundA`, `fundB`, `limit` |
 | `folioprism_data_quality` | Freshness and completeness of FolioPrism's data | — |
 | `folioprism_drift` | Whether your portfolio is inside your own targets and limits (needs FolioPrism 1.4.0) | — |

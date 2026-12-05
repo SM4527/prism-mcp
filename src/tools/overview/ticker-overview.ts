@@ -48,6 +48,13 @@ function note(app: string, p: Part<unknown>): string[] {
   return [app === "SignalPrism" ? `Insider data failed: ${p.message}` : `${app} unavailable: ${p.message}`];
 }
 
+/** The analysis, plus `/api/exposure` for a ticker outside the Top 50 (null for Top 50 stocks and FolioPrism older than 1.5.0). */
+async function folioprismLookup(ctx: ToolContext, symbol: string) {
+  const analysis = await ctx.folioprism.analysis(false);
+  const inTop50 = analysis.intersection.rows.some((r) => r.ticker.toUpperCase() === symbol);
+  return { analysis, exposure: inTop50 ? null : await ctx.folioprism.exposure(symbol) };
+}
+
 /** Register `prism_ticker_overview` when at least one app is on. */
 export function registerTickerOverview(server: McpServer, ctx: ToolContext): void {
   const { folioprism: folioConfig, signalprism: signalConfig } = ctx.config.apps;
@@ -61,14 +68,14 @@ export function registerTickerOverview(server: McpServer, ctx: ToolContext): voi
     async ({ ticker }): Promise<CallToolResult> => {
       const symbol = ticker.toUpperCase();
       const [folio, signal] = await Promise.all([
-        part(folioConfig.enabled, () => ctx.folioprism.analysis(false)),
+        part(folioConfig.enabled, () => folioprismLookup(ctx, symbol)),
         part(signalConfig.enabled, () => ctx.signalprism.ticker(symbol)),
       ]);
       const notes = [...note("FolioPrism", folio), ...note("SignalPrism", signal)];
       if (folio.source !== "answered" && signal.source !== "answered") {
         return { isError: true, content: [{ type: "text", text: `No data for ${symbol}. ${notes.join(" ")}` }] };
       }
-      const portfolio = folio.source === "answered" ? portfolioSection(folio.value, symbol, isFull(ctx)) : null;
+      const portfolio = folio.source === "answered" ? portfolioSection(folio.value.analysis, symbol, isFull(ctx), folio.value.exposure) : null;
       const insider = signal.source === "answered" ? insiderSection(signal.value) : null;
       const valuation = signal.source === "answered" ? valuationSection(signal.value) : null;
       const text = [

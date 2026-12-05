@@ -5,6 +5,7 @@ import {
   callTool,
   connectClient,
   connectToBoth,
+  exposureSample,
   type FakeFolioPrism,
   type FakeSignalPrism,
   stopFakeFolioPrism,
@@ -158,6 +159,75 @@ describe("prism_ticker_overview detail level", () => {
     await start();
     const { structured } = await callTool(client, TOOL, { ticker: "ACMR" });
     expect(JSON.stringify(section(structured, "insider"))).toContain("value_usd");
+  });
+});
+
+describe("prism_ticker_overview beyond the Top 50 (FolioPrism 1.5.0)", () => {
+  const exposureRequests = () => folio.requests.filter((r) => r.url.startsWith("/api/exposure"));
+  async function startWithExposure(options: Parameters<typeof connectToBoth>[0] = {}) {
+    await start(options);
+    folio.exposureStatus = 200;
+    folio.exposureBody = exposureSample;
+  }
+
+  it("gives the real percent, rank and funds for the sample capture's CAT", async () => {
+    await startWithExposure();
+    const { text, structured, isError } = await callTool(client, TOOL, { ticker: "CAT" });
+    expect(isError).toBe(false);
+    expect(text).toContain("Portfolio: CAT is 0.31% of the portfolio (rank 52), via VTI 0.19%, FXAIX 0.12%.");
+    expect(section(structured, "portfolio")).toEqual({
+      in_top_50: false,
+      held_direct: false,
+      held_via_funds: [{ ticker: "VTI", portfolioPct: 0.1894 }, { ticker: "FXAIX", portfolioPct: 0.1163 }],
+      exposure_pct: 0.3057,
+      rank: 52,
+      coverage_pct: 99.8109,
+    });
+    expect(structured.sources).toMatchObject({ folioprism: "answered" });
+  });
+
+  it("adds no dollar amounts at full detail", async () => {
+    await startWithExposure({ detail: "full" });
+    const { text, structured } = await callTool(client, TOOL, { ticker: "CAT" });
+    expect(JSON.stringify(section(structured, "portfolio"))).not.toMatch(/usd/i);
+    expect(text.split("\n").find((l) => l.startsWith("Portfolio:"))).not.toContain("$");
+  });
+
+  it("says a ticker is not found, with the coverage", async () => {
+    await startWithExposure();
+    const { text, structured } = await callTool(client, TOOL, { ticker: "ZZZZ" });
+    expect(text).toContain("Portfolio: Not found in your holdings (look-through coverage 99%).");
+    expect(section(structured, "portfolio")).toMatchObject({ in_top_50: false, held_direct: false, exposure_pct: null, coverage_pct: 99.8109 });
+  });
+
+  it("does not call /api/exposure for a Top 50 stock", async () => {
+    await startWithExposure();
+    await callTool(client, TOOL, { ticker: "AAPL" });
+    expect(exposureRequests()).toHaveLength(0);
+  });
+
+  it("falls back to the Top 50 wording on a 404 without any failure note", async () => {
+    await start();
+    const { text, structured, isError } = await callTool(client, TOOL, { ticker: "CAT" });
+    expect(isError).toBe(false);
+    expect(exposureRequests()).toHaveLength(1);
+    expect(structured.sources).toMatchObject({ folioprism: "answered" });
+    expect(section(structured, "portfolio")).toMatchObject({ in_top_50: false, exposure_pct: null });
+    expect(text).toContain("not in the Top 50 look-through and is not a holding");
+    expect(text).not.toMatch(/unavailable|failed|1\.5\.0/);
+  });
+
+  it("counts a 5xx and a bad shape as FolioPrism failing", async () => {
+    await startWithExposure();
+    folio.exposureStatus = 500;
+    const failed = await callTool(client, TOOL, { ticker: "ACMR" });
+    expect(failed.isError).toBe(false);
+    expect(failed.structured).toMatchObject({ portfolio: null, sources: { folioprism: "failed" } });
+    expect(failed.text).toContain("FolioPrism unavailable: FolioPrism returned HTTP 500");
+    folio.exposureStatus = 200;
+    folio.exposureBody = '{"results":[]}';
+    const bad = await callTool(client, TOOL, { ticker: "ACMR" });
+    expect(bad.structured).toMatchObject({ portfolio: null, sources: { folioprism: "failed" } });
   });
 });
 

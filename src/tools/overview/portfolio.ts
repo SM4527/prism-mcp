@@ -1,9 +1,11 @@
 import * as z from "zod";
+import type { TickerExposure } from "../../folioprism/client.js";
 import type { Analysis } from "../../folioprism/schema.js";
+import { readLookup } from "../folioprism/exposure-lookup.js";
 import { amountText, DIRECT_HOLDING, exposureText, PctOutput, TOP_50_NOTE } from "../folioprism/shared.js";
 import { toRow } from "../folioprism/top-stocks.js";
 
-const Fund = z.object({ ticker: z.string(), name: z.string(), portfolioPct: PctOutput, valueUsd: z.number().optional() });
+const Fund = z.object({ ticker: z.string(), name: z.string().optional(), portfolioPct: PctOutput, valueUsd: z.number().optional() });
 
 /** The `portfolio` section. Dollar fields appear only when the config detail is full. */
 export const PortfolioSection = z.object({
@@ -12,11 +14,21 @@ export const PortfolioSection = z.object({
   held_via_funds: z.array(Fund),
   exposure_pct: PctOutput.nullable(),
   value_usd: z.number().optional(),
+  rank: z.number().int().optional(),
+  coverage_pct: z.number().nullable().optional(),
 });
 export type PortfolioSection = z.infer<typeof PortfolioSection>;
 
-/** The ticker's exposure from the Top 50 intersection, or its holding from the coverage list when it is smaller. */
-export function portfolioSection(analysis: Analysis, symbol: string, full: boolean): { data: PortfolioSection; text: string } {
+/**
+ * The ticker's exposure from the Top 50 intersection; beyond it, from `/api/exposure` when FolioPrism
+ * answered (null on older FolioPrism), else its holding from the coverage list.
+ */
+export function portfolioSection(
+  analysis: Analysis,
+  symbol: string,
+  full: boolean,
+  exposure: TickerExposure | null,
+): { data: PortfolioSection; text: string } {
   const row = analysis.intersection.rows.find((r) => r.ticker.toUpperCase() === symbol);
   if (row) {
     const { funds, ...stock } = toRow(row, full);
@@ -36,6 +48,18 @@ export function portfolioSection(analysis: Analysis, symbol: string, full: boole
     return { data, text: `Portfolio: ${symbol} is ${amountText(stock)} of the portfolio (${parts.join("; ")}).` };
   }
   const item = analysis.intersection.coverage.items.find((i) => i.ticker.toUpperCase() === symbol);
+  const lookup = exposure && readLookup(exposure);
+  if (lookup && (lookup.held || !item)) {
+    const data = {
+      in_top_50: false,
+      held_direct: lookup.heldDirect,
+      held_via_funds: lookup.viaFunds.filter((f) => f.name === undefined),
+      exposure_pct: lookup.portfolioPct,
+      ...(lookup.rank !== null && { rank: lookup.rank }),
+      coverage_pct: lookup.coveragePct,
+    };
+    return { data, text: `Portfolio: ${lookup.held ? `${symbol} is ` : ""}${lookup.text}.` };
+  }
   const data = { in_top_50: false, held_direct: item !== undefined, held_via_funds: [], exposure_pct: null };
   const text = item
     ? `Portfolio: ${symbol} is ${item.source === "direct" ? "a stock" : "a fund"} you hold directly, outside the Top 50 look-through, so its percent is not shown.`

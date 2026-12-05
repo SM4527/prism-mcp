@@ -1,7 +1,7 @@
 import * as z from "zod";
 import { PrismAppError } from "../http.js";
 
-/** FolioPrism's /api/exposure (v1.5.0). Percentages only, as decimal strings. Not called yet. */
+/** FolioPrism's /api/exposure (v1.5.0). Percentages only, as decimal strings. */
 
 const Result = z.strictObject({
   ticker: z.string(),

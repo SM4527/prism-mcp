@@ -28,6 +28,9 @@ export function fixtureWith(change: (analysis: any) => void): string {
   return JSON.stringify(analysis);
 }
 
+/** The exposure capture from the sample stack: AAPL (Top 50), CAT (beyond it), ZZZZ (not held). */
+export const exposureSample = readFileSync("tests/fixtures/folioprism-exposure/exposure-sample.json", "utf8");
+
 export type FakeMode = "ok" | "http500" | "malformed" | "badJson" | "slow";
 
 export interface FakeFolioPrism {
@@ -38,6 +41,9 @@ export interface FakeFolioPrism {
   body: string;
   driftBody: string;
   driftStatus: number;
+  /** Default 404, as on FolioPrism older than 1.5.0. */
+  exposureStatus: number;
+  exposureBody: string;
 }
 
 const SLOW_MS = 1000;
@@ -51,6 +57,7 @@ function respond(fake: FakeFolioPrism, req: IncomingMessage, res: ServerResponse
   if (req.method !== "GET") return send(405, '{"error":"method not allowed"}');
   if (path === "/api/health") return send(200, '{"ok":true}');
   if (path === "/api/drift") return send(fake.driftStatus, fake.driftBody);
+  if (path === "/api/exposure") return send(fake.exposureStatus, fake.exposureBody);
   if (path !== "/api/analysis") return send(404, '{"error":"not found"}');
   if (fake.mode === "http500") return send(500, '{"error":"boom"}');
   if (fake.mode === "malformed") return send(200, '{"summary":{"name":42}}');
@@ -71,6 +78,8 @@ export async function startFakeFolioPrism(mode: FakeMode = "ok"): Promise<FakeFo
     body: analysisFixture,
     driftBody: driftFixture,
     driftStatus: 200,
+    exposureStatus: 404,
+    exposureBody: '{"error":"not found"}',
     server: createHttpServer((req, res) => {
       fake.requests.push({ method: req.method ?? "", url: req.url ?? "" });
       respond(fake, req, res);

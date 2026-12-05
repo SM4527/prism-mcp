@@ -1,7 +1,7 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { TOP_50_NOTE } from "../src/tools/folioprism/shared.js";
-import { callTool, connectToFake, type FakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
+import { callTool, connectToFake, exposureSample, type FakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
 
 let client: Client;
 let fake: FakeFolioPrism;
@@ -25,9 +25,71 @@ describe("folioprism_stock_exposure", () => {
     expect(text).not.toContain(TOP_50_NOTE);
   });
 
-  it("reports a ticker outside the Top 50", async () => {
+  it("reports a ticker outside the Top 50 on FolioPrism older than 1.5.0", async () => {
     const result = await callTool(client, "folioprism_stock_exposure", { ticker: "ZZZZ" });
     expect(result).toMatchObject({ isError: false, structured: { found: false, ticker: "ZZZZ" } });
     expect(result.text).toBe(`ZZZZ is outside the Top 50 stock intersection. ${TOP_50_NOTE}`);
+  });
+});
+
+describe("folioprism_stock_exposure beyond the Top 50 (FolioPrism 1.5.0)", () => {
+  beforeEach(() => {
+    fake.exposureStatus = 200;
+    fake.exposureBody = exposureSample;
+    fake.requests.length = 0;
+  });
+  afterEach(() => {
+    fake.exposureStatus = 404;
+  });
+  const exposureRequests = () => fake.requests.filter((r) => r.url.startsWith("/api/exposure"));
+
+  it("gives the real percent, rank and funds for the sample capture's CAT", async () => {
+    const { text, structured, isError } = await callTool(client, "folioprism_stock_exposure", { ticker: "cat" });
+    expect(isError).toBe(false);
+    expect(text).toContain("CAT is 0.31% of the portfolio (rank 52), via VTI 0.19%, FXAIX 0.12%.");
+    expect(text).not.toContain("$");
+    expect(structured).toMatchObject({
+      found: true,
+      ticker: "CAT",
+      portfolioPct: 0.3057,
+      rank: 52,
+      coveragePct: 99.8109,
+      viaFunds: [{ ticker: "VTI", portfolioPct: 0.1894 }, { ticker: "FXAIX", portfolioPct: 0.1163 }],
+    });
+    expect(exposureRequests()).toEqual([{ method: "GET", url: "/api/exposure?ticker=cat&mergeShareClasses=0" }]);
+  });
+
+  it("says a ticker is not found, with the coverage, when coverage is below 100", async () => {
+    const { text, structured } = await callTool(client, "folioprism_stock_exposure", { ticker: "ZZZZ" });
+    expect(text).toBe("ZZZZ: Not found in your holdings (look-through coverage 99%).");
+    expect(structured).toEqual({ found: false, ticker: "ZZZZ", coveragePct: 99.8109 });
+  });
+
+  it("says not held when coverage is complete", async () => {
+    fake.exposureBody = JSON.stringify({ ...JSON.parse(exposureSample), coveragePct: "100.0000" });
+    const { text } = await callTool(client, "folioprism_stock_exposure", { ticker: "ZZZZ" });
+    expect(text).toBe("ZZZZ: Not held.");
+  });
+
+  it("leaves a Top 50 stock to the analysis without calling /api/exposure", async () => {
+    await callTool(client, "folioprism_stock_exposure", { ticker: "AAPL" });
+    expect(exposureRequests()).toHaveLength(0);
+  });
+
+  it("keeps the Top 50 wording for a held fund, which is not a stock", async () => {
+    const notHeld = { ticker: "VTI", held: false, totalPct: "0.0000", directPct: "0.0000", viaFunds: [], inTop50: false, rank: null, mergedWith: [] };
+    fake.exposureBody = JSON.stringify({ ...JSON.parse(exposureSample), results: [notHeld] });
+    const { text } = await callTool(client, "folioprism_stock_exposure", { ticker: "VTI" });
+    expect(text).toBe(`VTI is outside the Top 50 stock intersection. ${TOP_50_NOTE}`);
+  });
+
+  it("is an error on a 5xx and on a bad response", async () => {
+    fake.exposureStatus = 500;
+    const failed = await callTool(client, "folioprism_stock_exposure", { ticker: "CAT" });
+    expect(failed).toMatchObject({ isError: true });
+    expect(failed.text).toContain("HTTP 500");
+    fake.exposureStatus = 200;
+    fake.exposureBody = '{"results":[]}';
+    expect((await callTool(client, "folioprism_stock_exposure", { ticker: "CAT" })).isError).toBe(true);
   });
 });

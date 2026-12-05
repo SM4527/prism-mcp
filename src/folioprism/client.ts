@@ -1,5 +1,6 @@
-import { getJson } from "../http.js";
+import { getJson, NotFoundError, PrismAppError } from "../http.js";
 import { type Drift, parseDrift } from "./drift-schema.js";
+import { type ExposureResult, parseExposure } from "./exposure-schema.js";
 import { type Analysis, parseAnalysis } from "./schema.js";
 
 const APP = "FolioPrism";
@@ -11,13 +12,22 @@ export interface ClientOptions {
   now?: () => number;
 }
 
+export interface TickerExposure {
+  result: ExposureResult;
+  /** Equity look-through coverage, 0-100 as a decimal string; null when no stocks are held. */
+  coveragePct: string | null;
+}
+
 export interface FolioPrismClient {
   analysis(mergeShareClasses: boolean): Promise<Analysis>;
   /** Never cached: each call updates FolioPrism's stored drift status. */
   drift(): Promise<Drift>;
+  /** One ticker's look-through exposure with the portfolio's coverage, or null when FolioPrism is older than 1.5.0 (404). */
+  exposure(ticker: string): Promise<TickerExposure | null>;
 }
 
 const DRIFT_NEEDS_NEWER = "folioprism_drift needs FolioPrism 1.4.0 or newer";
+const EXPOSURE_NEEDS_NEWER = "FolioPrism is older than 1.5.0";
 
 /** A GET-only FolioPrism client that caches each analysis URL for `ttlMs`. */
 export function createFolioPrismClient(
@@ -38,6 +48,18 @@ export function createFolioPrismClient(
     },
     async drift() {
       return parseDrift(await getJson(baseUrl, "/api/drift", { app: APP, timeoutMs, notFound: DRIFT_NEEDS_NEWER }));
+    },
+    async exposure(ticker) {
+      const path = `/api/exposure?ticker=${encodeURIComponent(ticker)}&mergeShareClasses=0`;
+      try {
+        const doc = parseExposure(await getJson(baseUrl, path, { app: APP, timeoutMs, notFound: EXPOSURE_NEEDS_NEWER }));
+        const result = doc.results.find((r) => r.ticker.toUpperCase() === ticker.toUpperCase());
+        if (!result) throw new PrismAppError("FolioPrism returned data in an unexpected shape at results");
+        return { result, coveragePct: doc.coveragePct };
+      } catch (error) {
+        if (error instanceof NotFoundError) return null;
+        throw error;
+      }
     },
   };
 }

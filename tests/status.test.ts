@@ -138,10 +138,10 @@ describe("prism_status for SignalPrism", () => {
     expect((await statusOf(config)).text).not.toContain("parse error");
   });
 
-  it("reports no poll yet from the status fixture and shows a pause", async () => {
+  it("reports no poll yet and shows a pause", async () => {
     fakeSignal = await startFakeSignalPrism();
     const fixture = JSON.parse(readFileSync("fixtures/signalprism/status.json", "utf8"));
-    fakeSignal.bodies.status = JSON.stringify({ ...fixture, paused_until: "2026-11-27 12:00 ET" });
+    fakeSignal.bodies.status = JSON.stringify({ ...fixture, last_poll: null, last_success_at: null, paused_until: "2026-11-27 12:00 ET" });
     const result = await statusOf({ signalprism: { enabled: true, baseUrl: fakeSignal.baseUrl } });
     expect(row(result, "signalprism")).toMatchObject({ lastPoll: null, pausedUntil: "2026-11-27 12:00 ET" });
     expect(result.text).toContain("signalprism last poll: none yet, polling paused until 2026-11-27 12:00 ET");

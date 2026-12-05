@@ -39,7 +39,7 @@ describe("signalprism_status", () => {
   });
 
   it("reports the captured sample status with no poll yet", async () => {
-    await connect();
+    await connect({ last_poll: null, last_success_at: null });
     const { text, structured, isError } = await callTool(client, "signalprism_status");
     expect(isError).toBe(false);
     expect(structured).toEqual({

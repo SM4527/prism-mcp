@@ -11,6 +11,13 @@ describe("parseExposure", () => {
     expect(results[1]).toMatchObject({ held: true, inTop50: false, viaFunds: [{ fund: "VTI", pct: "0.0800" }] });
   });
 
+  it("parses the sample-stack capture", () => {
+    const raw = JSON.parse(readFileSync("tests/fixtures/folioprism-exposure/exposure-sample.json", "utf8"));
+    const { results, mergeShareClasses } = parseExposure(raw);
+    expect(mergeShareClasses).toBe(false);
+    expect(results.map((r) => [r.ticker, r.inTop50, r.held])).toEqual([["AAPL", true, true], ["CAT", false, true], ["ZZZZ", false, false]]);
+  });
+
   it("accepts a null coverage and price time", () => {
     const raw = { ...fixture(), coveragePct: null, priceTime: null, results: [] };
     expect(parseExposure(raw).coveragePct).toBeNull();

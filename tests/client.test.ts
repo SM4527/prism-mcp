@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ANALYSIS_TIMEOUT_MS, createFolioPrismClient } from "../src/folioprism/client.js";
 import { HEALTH_TIMEOUT_MS } from "../src/tools/status.js";
-import { type FakeFolioPrism, type FakeMode, startFakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
+import { exposureSample, type FakeFolioPrism, type FakeMode, startFakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
 
 let fake: FakeFolioPrism | undefined;
 
@@ -70,6 +70,26 @@ describe("FolioPrism client", () => {
     await expect((await clientFor("malformed")).analysis(false)).rejects.toThrow(
       "FolioPrism returned data in an unexpected shape at summary.name",
     );
+  });
+
+  it("asks /api/exposure for one ticker with a GET and returns its result and the coverage", async () => {
+    const client = await clientFor();
+    fake!.exposureStatus = 200;
+    fake!.exposureBody = exposureSample;
+    const found = await client.exposure("cat");
+    expect(fake?.requests).toEqual([{ method: "GET", url: "/api/exposure?ticker=cat&mergeShareClasses=0" }]);
+    expect(found?.coveragePct).toBe("99.8109");
+    expect(found?.result).toMatchObject({ ticker: "CAT", held: true, inTop50: false });
+  });
+
+  it("returns null on a 404 (FolioPrism older than 1.5.0) and throws on a 5xx or a bad shape", async () => {
+    const client = await clientFor();
+    await expect(client.exposure("CAT")).resolves.toBeNull();
+    fake!.exposureStatus = 500;
+    await expect(client.exposure("CAT")).rejects.toThrow("HTTP 500");
+    fake!.exposureStatus = 200;
+    fake!.exposureBody = '{"results":[]}';
+    await expect(client.exposure("CAT")).rejects.toThrow("unexpected shape");
   });
 
   it("has no write method anywhere under src/", () => {
