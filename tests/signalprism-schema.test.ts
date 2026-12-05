@@ -31,6 +31,45 @@ describe("SignalPrism schema", () => {
     expect(parseSignals(raw).signals[0].role).toBe("FUTURE_ROLE");
   });
 
+  it("accepts returns on a signal, null returns, and no returns", () => {
+    const [withReturns, nullReturns, none] = parseSignals(fixture("signals-with-returns")).signals;
+    expect(withReturns.returns?.horizons).toHaveLength(2);
+    expect(nullReturns.returns).toBeNull();
+    expect(none.returns).toBeUndefined();
+  });
+
+  it("accepts returns on the ticker response", () => {
+    const raw = fixture("ticker-ACMR") as { signals: { returns?: unknown }[] };
+    raw.signals[0].returns = (fixture("signals-with-returns") as { signals: { returns: unknown }[] }).signals[0].returns;
+    expect(parseTicker(raw).signals[0].returns?.benchmark).toBe("SPY");
+  });
+
+  it("accepts an unknown reason code, another basis and benchmark, and no horizons", () => {
+    const raw = fixture("signals-with-returns") as { signals: { returns: Record<string, unknown> & { horizons: Record<string, unknown>[] } }[] };
+    const returns = raw.signals[0].returns;
+    returns.basis = "total_return";
+    returns.benchmark = "QQQ";
+    returns.horizons[1] = { ...returns.horizons[1], status: "unavailable", reason: "some_future_reason" };
+    expect(parseSignals(raw).signals[0].returns?.horizons[1].reason).toBe("some_future_reason");
+    returns.horizons = [];
+    expect(parseSignals(raw).signals[0].returns?.horizons).toEqual([]);
+  });
+
+  it("rejects an unknown returns status", () => {
+    const raw = fixture("signals-with-returns") as { signals: { returns: { horizons: { status: string }[] } }[] };
+    raw.signals[0].returns.horizons[0].status = "maybe";
+    expect(() => parseSignals(raw)).toThrow("format mismatch");
+  });
+
+  it("accepts the new status fields and rejects wrong ones", () => {
+    const status = parseStatus(fixture("status-with-new-fields"));
+    expect(status.folioprismExposure).toBe("available");
+    expect(status.returns).toMatchObject({ ok30: 12, ok90: 4 });
+    expect(parseStatus(fixture("status")).returns).toBeUndefined();
+    expect(() => parseStatus({ ...(fixture("status") as object), folioprismExposure: "soon" })).toThrow("format mismatch");
+    expect(() => parseStatus({ ...(fixture("status") as object), returns: { lastFillAt: null, ok30: 1 } })).toThrow("format mismatch");
+  });
+
   it("rejects a wrong shape with the failing path", () => {
     const raw = fixture("signals") as { signals: { score: unknown }[] };
     raw.signals[0].score = "high";

@@ -46,6 +46,28 @@ export const Enrichment = z.looseObject({
   null_reasons: z.record(z.string(), z.string().nullable()).nullable().optional(),
 });
 
+/**
+ * Past price returns after a filing, added in SignalPrism 0.5.0. Percentages are decimal strings. Basis,
+ * benchmark and reason are plain strings so a later change in SignalPrism never breaks parsing.
+ */
+export const ReturnsHorizon = z.strictObject({
+  days: z.number().int(),
+  status: z.enum(["pending", "ok", "unavailable"]),
+  reason: z.string().nullable(),
+  targetDate: z.string(),
+  priceDate: z.string().nullable(),
+  returnPct: z.string().nullable(),
+  benchmarkReturnPct: z.string().nullable(),
+  excessPp: z.string().nullable(),
+});
+
+export const Returns = z.strictObject({
+  basis: z.string(),
+  benchmark: z.string(),
+  baseDate: z.string(),
+  horizons: z.array(ReturnsHorizon),
+});
+
 export const SignalItem = z.strictObject({
   ticker: z.string().nullable(),
   company: z.string().nullable(),
@@ -71,6 +93,8 @@ export const SignalItem = z.strictObject({
   sec_url: z.string(),
   /** Absent before SignalPrism 0.3.0; null when SignalPrism has no valuation for the signal. */
   enrichment: Enrichment.nullable().optional(),
+  /** Added in SignalPrism 0.5.0; null when the signal is not eligible. Accepted, not shown yet. */
+  returns: Returns.nullable().optional(),
 });
 
 export const SignalsResponse = z.strictObject({
@@ -146,6 +170,18 @@ export const StatusResponse = z.strictObject({
   parse_errors: z.number().int(),
   /** Added in SignalPrism after 0.2.0; optional so an older SignalPrism still parses. */
   last_success_at: z.string().nullable().optional(),
+  /** Added in SignalPrism 0.4.0; accepted, not shown yet. */
+  folioprismExposure: z.enum(["available", "unavailable", "not_configured"]).optional(),
+  /** Added in SignalPrism 0.5.0; accepted, not shown yet. */
+  returns: z
+    .strictObject({
+      lastFillAt: z.string().nullable(),
+      ok30: z.number().int(),
+      ok90: z.number().int(),
+      pending: z.number().int(),
+      unavailable: z.number().int(),
+    })
+    .optional(),
 });
 
 const isoTime = z.iso.datetime({ offset: true });

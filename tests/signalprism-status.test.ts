@@ -56,6 +56,14 @@ describe("signalprism_status", () => {
     expect(text).toBe(`SignalPrism (sample): no good poll recorded, ${fixture.parse_errors} parse errors, ${fixture.companies_watched} companies.`);
   });
 
+  it("accepts the new status fields and shows nothing for them", async () => {
+    await connect(JSON.stringify(JSON.parse(readFileSync("fixtures/signalprism/status-with-new-fields.json", "utf8"))));
+    const { text, structured, isError } = await callTool(client, "signalprism_status");
+    expect(isError).toBe(false);
+    expect(structured.lastError).toBeNull();
+    expect(text).not.toMatch(/exposure|returns/i);
+  });
+
   it("answers healthy in one short line, and the output matches the exported schema", async () => {
     await connect({ companies_watched: 18, parse_errors: 0, last_poll: poll, last_success_at: poll.finished_at });
     const { text, structured } = await callTool(client, "signalprism_status");

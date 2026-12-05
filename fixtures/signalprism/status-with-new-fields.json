@@ -1,0 +1,16 @@
+{
+  "as_of": "2026-11-28 19:55 ET",
+  "stack": "sample",
+  "companies_watched": 27,
+  "last_poll": null,
+  "paused_until": null,
+  "parse_errors": 2,
+  "folioprismExposure": "available",
+  "returns": {
+    "lastFillAt": "2026-11-28 05:31 ET",
+    "ok30": 12,
+    "ok90": 4,
+    "pending": 20,
+    "unavailable": 3
+  }
+}

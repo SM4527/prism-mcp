@@ -50,7 +50,7 @@ flowchart LR
 | SignalPrism | 0.3.2+ | Round-trip fields: `round_trip`, `sold_same_day_shares`, `round_trip_count` |
 | SignalPrism | 0.3.3+ | Cluster share counts: `shares` on each cluster member |
 
-Older versions still work without the fields they lack.
+Older versions still work without the fields they lack. SignalPrism 0.4.0+ and FolioPrism 1.5.0+ need prism-mcp 0.5.4+; an older prism-mcp reports "format mismatch".
 
 ## Run
 

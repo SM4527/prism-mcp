@@ -1,0 +1,52 @@
+{
+  "asOf": "2026-12-05T14:02:11Z",
+  "priceTime": "2026-12-04T21:00:00Z",
+  "coveragePct": "96.4100",
+  "mergeShareClasses": true,
+  "results": [
+    {
+      "ticker": "AAPL",
+      "held": true,
+      "totalPct": "6.2310",
+      "directPct": "1.0000",
+      "viaFunds": [
+        {
+          "fund": "VTI",
+          "pct": "4.1100"
+        },
+        {
+          "fund": "VOO",
+          "pct": "1.1210"
+        }
+      ],
+      "inTop50": true,
+      "rank": 1,
+      "mergedWith": []
+    },
+    {
+      "ticker": "ACMR",
+      "held": true,
+      "totalPct": "0.0800",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "VTI",
+          "pct": "0.0800"
+        }
+      ],
+      "inTop50": false,
+      "rank": 214,
+      "mergedWith": []
+    },
+    {
+      "ticker": "ZZZZ",
+      "held": false,
+      "totalPct": "0.0000",
+      "directPct": "0.0000",
+      "viaFunds": [],
+      "inTop50": false,
+      "rank": null,
+      "mergedWith": []
+    }
+  ]
+}

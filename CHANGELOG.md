@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.4
+
+Accepts new optional fields ahead of FolioPrism 1.5.0 and SignalPrism 0.4.0 and 0.5.0, whose strict-schema additions would otherwise fail with a format mismatch. No behaviour change: nothing new is shown or called.
+
+- SignalPrism: status accepts `folioprismExposure` and `returns` counts; each signal (and so the ticker response) accepts an optional, nullable `returns` object. Basis, benchmark and reason codes are plain strings.
+- FolioPrism: a strict schema for `/api/exposure` (`parseExposure`), not called yet.
+- Fixtures: `signals-with-returns` and `status-with-new-fields` (hand-edited), and a hand-written exposure response. Current fixtures without the new fields still validate.
+
 ## 0.5.3
 
 Fixes the cluster tools against SignalPrism 0.3.3, which added `shares` to each cluster member and was rejected by the strict schema (`signalprism_clusters`, `signalprism_ticker` and the insider part of `prism_ticker_overview` failed with a format mismatch).
