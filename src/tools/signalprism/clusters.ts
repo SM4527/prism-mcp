@@ -3,7 +3,7 @@ import * as z from "zod";
 import { ClustersResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { asOfLine, clusterText, listLines, plural, SIGNAL_NOTICE } from "./shared.js";
+import { asOfLine, clusterText, listLines, plural, SCORE_NOTICE, SIGNAL_NOTICE } from "./shared.js";
 
 /** Register `signalprism_clusters`. */
 export function registerClusters(server: McpServer, ctx: ToolContext): void {
@@ -16,6 +16,8 @@ export function registerClusters(server: McpServer, ctx: ToolContext): void {
       title: "SignalPrism insider buying clusters",
       description:
         "Clusters across all watched companies: two or more insiders, at least one an officer, buying the same stock close together. Lists each member's purchase. " +
+        SCORE_NOTICE +
+        " " +
         SIGNAL_NOTICE,
       inputSchema: {
         days: z.number().int().positive().optional().describe("Window ended within this many days; SignalPrism sets the default."),

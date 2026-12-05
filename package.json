@@ -1,6 +1,6 @@
 {
   "name": "prism-mcp",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Read-only MCP server that answers questions about your own Prism apps, starting with FolioPrism and SignalPrism.",
   "license": "MIT",
   "type": "module",

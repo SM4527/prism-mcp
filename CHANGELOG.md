@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- Tool descriptions of `signalprism_recent`, `signalprism_ticker`, `signalprism_clusters` and `prism_ticker_overview` say that scores are a sum of points with no fixed maximum and must never be described as out of 10.
+
 ## 0.6.0
 
 Stocks you hold only through funds now get their real percent, even beyond the Top 50. Needs FolioPrism 1.5.0; on older FolioPrism (404 from `/api/exposure`) the tools keep the "outside the Top 50" answer and show no failure note.
