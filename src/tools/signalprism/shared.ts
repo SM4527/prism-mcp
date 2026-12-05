@@ -166,14 +166,15 @@ export function signalText(s: SignalItem, explainScore = false): string {
 }
 
 /**
- * One cluster as a line of text. Each member reads "CEO Rivera Dana: 3,500 shares, $35,450"; shares come from
- * the matching signal (same insider and date) in `signals`, since cluster members carry only dollars.
+ * One cluster as a line of text. Each member reads "CEO Rivera Dana: 3,500 shares, $35,450". Shares are the
+ * member's own (SignalPrism 0.3.3+); for older SignalPrism they come from the matching signal (same insider
+ * and date) in `signals`, else only dollars are shown.
  */
 export function clusterText(c: ClusterItem, signals: SignalItem[] = []): string {
   const members = c.members
     .map((m) => {
-      const bought = signals.find((s) => s.insiders.includes(m.insider) && s.txn_date === m.txn_date);
-      const shares = bought ? `${sharesText(bought.shares)}, ` : "";
+      const count = m.shares ?? signals.find((s) => s.insiders.includes(m.insider) && s.txn_date === m.txn_date)?.shares;
+      const shares = count ? `${sharesText(count)}, ` : "";
       return `${roleText(m.role)} ${m.insider}: ${shares}${dollars(m.value_usd)}`;
     })
     .join("; ");

@@ -48,6 +48,7 @@ flowchart LR
 | FolioPrism | 1.4.0+ | `folioprism_drift`; `folioprism_data_quality` also reports look-through coverage and omits it on older versions |
 | SignalPrism | 0.3.0+ | The valuation snapshot (`enrichment`) on each signal |
 | SignalPrism | 0.3.2+ | Round-trip fields: `round_trip`, `sold_same_day_shares`, `round_trip_count` |
+| SignalPrism | 0.3.3+ | Cluster share counts: `shares` on each cluster member |
 
 Older versions still work without the fields they lack.
 

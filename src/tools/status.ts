@@ -2,7 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import * as z from "zod";
 import { APP_TOOLS } from "../apps.js";
 import type { AppConfig } from "../config.js";
-import { getJson } from "../http.js";
+import { FormatMismatchError, getJson } from "../http.js";
 import { isToolEnabled, registerTool, type ToolContext } from "./register.js";
 import { toolResult } from "./result.js";
 import { plural } from "./signalprism/shared.js";
@@ -24,6 +24,8 @@ const AppStatus = z.object({
   baseUrl: z.string(),
   stack: z.enum(["sample", "personal"]),
   reachable: z.boolean(),
+  /** True when the app answered but its response did not match what this server expects. */
+  formatMismatch: z.boolean().optional(),
   tools: z.array(z.string()),
   lastPoll: z.string().nullable().optional(),
   pausedUntil: z.string().nullable().optional(),
@@ -49,13 +51,13 @@ async function isHealthy(app: string, baseUrl: string): Promise<boolean> {
 }
 
 /** SignalPrism has no health route; its status answers instead and adds the last poll and pause. */
-async function signalPrismPoll(ctx: ToolContext): Promise<Pick<AppStatus, "reachable" | "lastPoll" | "pausedUntil" | "parseErrors">> {
+async function signalPrismPoll(ctx: ToolContext): Promise<Pick<AppStatus, "reachable" | "formatMismatch" | "lastPoll" | "pausedUntil" | "parseErrors">> {
   try {
     const status = await ctx.signalprism.status();
     const poll = status.last_poll;
     return { reachable: true, lastPoll: poll ? (poll.finished_at ?? poll.started_at) : null, pausedUntil: status.paused_until, parseErrors: status.parse_errors };
-  } catch {
-    return { reachable: false };
+  } catch (error) {
+    return error instanceof FormatMismatchError ? { reachable: true, formatMismatch: true } : { reachable: false };
   }
 }
 
@@ -84,7 +86,7 @@ function pollText(status: AppStatus): string {
 }
 
 function describe(status: AppStatus): string {
-  const state = !status.enabled ? "disabled" : status.reachable ? "reachable" : "not reachable";
+  const state = !status.enabled ? "disabled" : status.formatMismatch ? "format mismatch (prism-mcp may need an update)" : status.reachable ? "reachable" : "not reachable";
   const tools = status.tools.length > 0 ? status.tools.join(", ") : "none";
   return `${status.app}: ${state} at ${status.baseUrl} (${status.stack} stack)${pollText(status)}\n${status.app} tools: ${tools}`;
 }

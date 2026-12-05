@@ -11,6 +11,11 @@ export class PrismAppError extends Error {
   }
 }
 
+/** The app answered, but not in the shape this server expects. */
+export class FormatMismatchError extends PrismAppError {
+  name = "FormatMismatchError";
+}
+
 /** The app answered 404 and the caller supplied the message to show for it. */
 export class NotFoundError extends PrismAppError {
   name = "NotFoundError";

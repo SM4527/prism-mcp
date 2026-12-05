@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PrismAppError } from "../src/http.js";
+import { FormatMismatchError } from "../src/http.js";
 import { parseClusters, parseSignals, parseStatus, parseTicker } from "../src/signalprism/schema.js";
 
 const fixture = (name: string): unknown => JSON.parse(readFileSync(`fixtures/signalprism/${name}.json`, "utf8"));
@@ -34,7 +34,7 @@ describe("SignalPrism schema", () => {
   it("rejects a wrong shape with the failing path", () => {
     const raw = fixture("signals") as { signals: { score: unknown }[] };
     raw.signals[0].score = "high";
-    expect(() => parseSignals(raw)).toThrow(new PrismAppError("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)"));
+    expect(() => parseSignals(raw)).toThrow(new FormatMismatchError("Could not read SignalPrism data (format mismatch; prism-mcp may need an update)"));
   });
 
   it("rejects a field the contract does not have", () => {
