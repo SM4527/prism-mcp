@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- Output and input schemas no longer use `"type": [X, "null"]`; nullable fields are `anyOf` of the type and `null`. This clears the 39 MCP Inspector schema warnings. The wording of tool results is unchanged.
+- Demo mode: the status tools say SignalPrism's parse-error count comes from the captured sample instead of presenting it as a problem.
+- Docs: Try it names `AAPL` and `ACMR` for `prism_ticker_overview`; Windows `npx` troubleshooting for a half-installed `_npx` cache.
+
 ## 0.7.0
 
 - Demo mode: `--demo` answers every tool from bundled sample data (`demo/`, captured from the sample stacks) with no network and no other Prism app. Both apps on, detail percent; every answer starts with a DEMO DATA line, `prism_status` reports stack `demo`, and ages are measured from the capture time. `--demo` refuses to start with `--config` or `PRISM_MCP_CONFIG`.

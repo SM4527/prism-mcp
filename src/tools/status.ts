@@ -84,7 +84,8 @@ async function appStatus(ctx: ToolContext, app: string, appConfig: AppConfig): P
 function pollText(status: AppStatus): string {
   if (status.lastPoll === undefined) return "";
   const paused = status.pausedUntil ? `, polling paused until ${status.pausedUntil}` : ", not paused";
-  const errors = status.parseErrors ? `\n${status.app} reports ${plural(status.parseErrors, "parse error")} reading SEC filings.` : "";
+  const source = status.stack === "demo" ? " in the captured sample (not a problem with this demo)" : "";
+  const errors = status.parseErrors ? `\n${status.app} reports ${plural(status.parseErrors, "parse error")} reading SEC filings${source}.` : "";
   return `\n${status.app} last poll: ${status.lastPoll ?? "none yet"}${paused}${errors}`;
 }
 

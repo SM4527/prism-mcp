@@ -55,12 +55,13 @@ function failedOutput(reachable: boolean, lastError: string, checkedAt: string):
   };
 }
 
-function textOf(output: SignalPrismStatusOutput, now: number): string {
+function textOf(output: SignalPrismStatusOutput, now: number, demo: boolean): string {
   if (output.stack === null) return output.reachable ? "SignalPrism answered with an unexpected response." : `${output.lastError}.`;
   const good = output.lastSuccessfulPollAt
     ? `last good poll ${ago(now - Date.parse(output.lastSuccessfulPollAt))}`
     : "no good poll recorded";
-  const head = `SignalPrism (${output.stack}): ${good}, ${output.parseErrorsTotal} parse errors, ${output.companiesWatched} companies.`;
+  const parseErrors = demo ? `${output.parseErrorsTotal} parse errors in the captured sample` : `${output.parseErrorsTotal} parse errors`;
+  const head = `SignalPrism (${output.stack}): ${good}, ${parseErrors}, ${output.companiesWatched} companies.`;
   return output.lastError ? `${head}\nProblem: ${output.lastError}.` : head;
 }
 
@@ -95,7 +96,7 @@ export function registerStatus(server: McpServer, ctx: ToolContext): void {
     },
     async () => {
       const output = await check(ctx);
-      return toolResult(textOf(output, ctx.now()), output);
+      return toolResult(textOf(output, ctx.now(), ctx.config.demo === true), output);
     },
   );
 }

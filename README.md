@@ -23,7 +23,7 @@ Needs Node 24+. No other Prism app is needed: `--demo` answers from bundled samp
 npx @modelcontextprotocol/inspector npx -y @smnpm1/prism-mcp --demo
 ```
 
-In the Inspector, call `prism_status`, then `prism_ticker_overview` with `ACMR`. Every answer starts with a DEMO DATA line.
+In the Inspector, call `prism_status`, then `prism_ticker_overview` with `AAPL` (look-through exposure across funds) and with `ACMR` (insider buys, cluster, valuation). Every answer starts with a DEMO DATA line.
 
 To run against your own apps, see [docs/SETUP.md](docs/SETUP.md) (FolioPrism's sample stack, or a from-source build).
 
