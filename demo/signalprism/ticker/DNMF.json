@@ -1,0 +1,70 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "DNMF",
+  "company": "DUNMORE FOODS CO",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "DNMF",
+      "company": "DUNMORE FOODS CO",
+      "insiders": [
+        "Haddad Noor"
+      ],
+      "role": "CEO",
+      "title_raw": "President & CEO",
+      "shares": "600",
+      "value_usd": "30000",
+      "avg_price": "50",
+      "pct_increase": "7.0588",
+      "new_position": false,
+      "txn_date": "2026-10-20",
+      "filed_at": "2026-10-21",
+      "form_type": "4",
+      "score": 5,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        }
+      ],
+      "badges": [
+        "indirect"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000004/999999999926000006/9999999999-26-000006-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "46.5",
+        "close_date": "2026-12-02",
+        "dma200": "50.1515",
+        "pct_vs_dma": "-7.2809",
+        "high_52w": "63.04",
+        "low_52w": "46.5",
+        "pos_52w": "0.0000",
+        "eps_ttm": "1.79",
+        "eps_basis": "diluted",
+        "eps_q4_derived": false,
+        "pe_ttm": "25.9777",
+        "pe_at_insider_price": "27.9330",
+        "bvps": "5.7143",
+        "pb": "8.1375",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    }
+  ],
+  "clusters": []
+}

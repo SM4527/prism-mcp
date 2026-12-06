@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.725Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "KO",
+      "held": true,
+      "totalPct": "0.5074",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "SCHD",
+          "pct": "0.2907"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.1087"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1080"
+        }
+      ],
+      "inTop50": true,
+      "rank": 30,
+      "mergedWith": []
+    }
+  ]
+}

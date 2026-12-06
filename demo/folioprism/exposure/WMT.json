@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.039Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "WMT",
+      "held": true,
+      "totalPct": "1.0020",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.6647"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1917"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.1456"
+        }
+      ],
+      "inTop50": true,
+      "rank": 12,
+      "mergedWith": []
+    }
+  ]
+}

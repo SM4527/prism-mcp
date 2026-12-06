@@ -1,0 +1,110 @@
+{
+  "asOf": "2026-12-06T02:33:49.300Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "bandMode": "absolute",
+  "rules": [
+    {
+      "id": 7,
+      "type": "asset_class",
+      "label": "US stocks",
+      "status": "ok",
+      "reason": null,
+      "base": "portfolio",
+      "target": "87.0000",
+      "actual": "87.2000",
+      "lower": "82.0000",
+      "upper": "92.0000",
+      "recoveryMargin": "0.5000",
+      "marginClamped": false,
+      "recovering": false,
+      "subjects": []
+    },
+    {
+      "id": 8,
+      "type": "asset_class",
+      "label": "Bonds",
+      "status": "ok",
+      "reason": null,
+      "base": "portfolio",
+      "target": "10.0000",
+      "actual": "10.4000",
+      "lower": "6.0000",
+      "upper": "14.0000",
+      "recoveryMargin": "0.5000",
+      "marginClamped": false,
+      "recovering": false,
+      "subjects": []
+    },
+    {
+      "id": 9,
+      "type": "sector",
+      "label": "Technology",
+      "status": "ok",
+      "reason": null,
+      "base": "equity",
+      "target": "55.0000",
+      "actual": "48.8000",
+      "lower": null,
+      "upper": "55.0000",
+      "recoveryMargin": "0.5000",
+      "marginClamped": false,
+      "recovering": false,
+      "subjects": []
+    },
+    {
+      "id": 10,
+      "type": "sector",
+      "label": "Healthcare",
+      "status": "ok",
+      "reason": null,
+      "base": "equity",
+      "target": "15.0000",
+      "actual": "8.3000",
+      "lower": null,
+      "upper": "15.0000",
+      "recoveryMargin": "0.5000",
+      "marginClamped": false,
+      "recovering": false,
+      "subjects": []
+    },
+    {
+      "id": 11,
+      "type": "top10",
+      "label": "Top 10 stocks",
+      "status": "ok",
+      "reason": null,
+      "base": "portfolio",
+      "target": "45.0000",
+      "actual": "39.4245",
+      "lower": null,
+      "upper": "45.0000",
+      "recoveryMargin": "0.5000",
+      "marginClamped": false,
+      "recovering": false,
+      "subjects": []
+    },
+    {
+      "id": 12,
+      "type": "single_stock",
+      "label": "Single-stock cap",
+      "status": "breached",
+      "reason": null,
+      "base": "portfolio",
+      "target": "10.0000",
+      "actual": "11.1562",
+      "lower": null,
+      "upper": "10.0000",
+      "recoveryMargin": "0.5000",
+      "marginClamped": false,
+      "recovering": false,
+      "subjects": [
+        {
+          "ticker": "AAPL",
+          "pct": "11.1562",
+          "overCap": true
+        }
+      ]
+    }
+  ]
+}

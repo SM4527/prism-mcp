@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "HLFN",
+  "company": "HARBORLIGHT FINANCIAL INC",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "HLFN",
+      "company": "HARBORLIGHT FINANCIAL INC",
+      "insiders": [
+        "Lindqvist Eva"
+      ],
+      "role": "CEO",
+      "title_raw": "Chief Executive Officer",
+      "shares": "100",
+      "value_usd": "100000",
+      "avg_price": "1000",
+      "pct_increase": "20",
+      "new_position": false,
+      "txn_date": "2026-10-22",
+      "filed_at": "2026-10-23",
+      "form_type": "4",
+      "score": 7,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "$100K",
+          "points": 1
+        },
+        {
+          "label": "+20% holdings",
+          "points": 1
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        }
+      ],
+      "badges": [
+        "non-common"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000008/999999999926000013/9999999999-26-000013-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "968.97",
+        "close_date": "2026-12-02",
+        "dma200": "1037.1499",
+        "pct_vs_dma": "-6.5738",
+        "high_52w": "1133.31",
+        "low_52w": "941.01",
+        "pos_52w": "14.5398",
+        "eps_ttm": "34.6",
+        "eps_basis": "diluted",
+        "eps_q4_derived": true,
+        "pe_ttm": "28.0049",
+        "pe_at_insider_price": "28.9017",
+        "bvps": "6.4",
+        "pb": "151.4016",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    }
+  ],
+  "clusters": []
+}

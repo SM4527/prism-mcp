@@ -155,7 +155,7 @@ export const TickerResponse = z.strictObject({
 
 export const StatusResponse = z.strictObject({
   as_of: z.string(),
-  stack: z.enum(["sample", "personal"]),
+  stack: z.enum(["sample", "personal", "demo"]),
   companies_watched: z.number().int(),
   last_poll: z
     .strictObject({
@@ -192,7 +192,7 @@ const isoTime = z.iso.datetime({ offset: true });
  */
 export const SignalPrismStatusShape = {
   reachable: z.boolean(),
-  stack: z.enum(["sample", "personal"]).nullable(),
+  stack: z.enum(["sample", "personal", "demo"]).nullable(),
   lastPollAt: isoTime.nullable(),
   lastSuccessfulPollAt: isoTime.nullable(),
   parseErrorsTotal: z.number().int().nullable(),

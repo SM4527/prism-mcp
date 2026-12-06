@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:51.409Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "BMY",
+      "held": true,
+      "totalPct": "0.3207",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "SCHD",
+          "pct": "0.2321"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.0454"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0432"
+        }
+      ],
+      "inTop50": true,
+      "rank": 49,
+      "mergedWith": []
+    }
+  ]
+}

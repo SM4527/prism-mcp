@@ -1,0 +1,82 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "HLFD",
+  "company": "HARBORLIGHT FOODS INC",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "HLFD",
+      "company": "HARBORLIGHT FOODS INC",
+      "insiders": [
+        "Lindqvist Robin"
+      ],
+      "role": "CEO",
+      "title_raw": "President and Chief Executive Officer",
+      "shares": "20000",
+      "value_usd": "160000",
+      "avg_price": "8",
+      "pct_increase": "20",
+      "new_position": false,
+      "txn_date": "2026-11-10",
+      "filed_at": "2026-11-20",
+      "form_type": "4",
+      "score": 6,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "$160K",
+          "points": 1
+        },
+        {
+          "label": "+20% holdings",
+          "points": 1
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        },
+        {
+          "label": "filed late",
+          "points": -1
+        }
+      ],
+      "badges": [
+        "late"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000012/999999999926000016/9999999999-26-000016-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "8.07",
+        "close_date": "2026-12-02",
+        "dma200": "8.8632",
+        "pct_vs_dma": "-8.9494",
+        "high_52w": "10.69",
+        "low_52w": "7.88",
+        "pos_52w": "6.7616",
+        "eps_ttm": "0.9",
+        "eps_basis": "diluted",
+        "eps_q4_derived": false,
+        "pe_ttm": "8.9667",
+        "pe_at_insider_price": "8.8889",
+        "bvps": "6.7692",
+        "pb": "1.1922",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    }
+  ],
+  "clusters": []
+}

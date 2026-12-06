@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { type Config, PACKAGE_ROOT } from "./config.js";
+import { demoJson, demoNow } from "./demo.js";
 import { createFolioPrismClient } from "./folioprism/client.js";
+import { networkJson, setJsonSource } from "./http.js";
 import { type CallLog, createCallLog } from "./log.js";
 import { type ClientOptions, createSignalPrismClient } from "./signalprism/client.js";
 import { registerFolioPrismTools } from "./tools/folioprism/index.js";
@@ -21,11 +23,12 @@ export interface ServerOptions {
 
 /** Build the Prism MCP server with every tool the config leaves on. */
 export function createServer(config: Config, options: ServerOptions = {}): McpServer {
+  setJsonSource(config.demo ? demoJson : networkJson);
   const ctx: ToolContext = {
     config,
     folioprism: createFolioPrismClient(config.apps.folioprism.baseUrl),
     signalprism: createSignalPrismClient(config.apps.signalprism.baseUrl, options.signalprism),
-    now: options.now ?? Date.now,
+    now: options.now ?? (config.demo ? demoNow : Date.now),
     log: options.log ?? createCallLog(config.logDir),
   };
   const server = new McpServer({ name: "prism-mcp", version: PACKAGE_VERSION });

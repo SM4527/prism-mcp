@@ -7,6 +7,7 @@ import { isToolEnabled, registerTool, type ToolContext } from "./register.js";
 import { toolResult } from "./result.js";
 import { plural } from "./signalprism/shared.js";
 
+const DEMO_SOURCE = "bundled demo data";
 const SAMPLE_PORTS: Record<string, string> = { folioprism: "8420", signalprism: "8500" };
 export const HEALTH_TIMEOUT_MS = 2000;
 
@@ -22,7 +23,7 @@ const AppStatus = z.object({
   app: z.string(),
   enabled: z.boolean(),
   baseUrl: z.string(),
-  stack: z.enum(["sample", "personal"]),
+  stack: z.enum(["sample", "personal", "demo"]),
   reachable: z.boolean(),
   /** True when the app answered but its response did not match what this server expects. */
   formatMismatch: z.boolean().optional(),
@@ -33,6 +34,8 @@ const AppStatus = z.object({
 });
 
 const StatusOutput = {
+  /** True only in demo mode. */
+  demo: z.boolean().optional(),
   detail: z.enum(["percent", "full"]),
   detailNotice: z.string(),
   apps: z.array(AppStatus),
@@ -71,8 +74,8 @@ async function appStatus(ctx: ToolContext, app: string, appConfig: AppConfig): P
   return {
     app,
     enabled: appConfig.enabled,
-    baseUrl: appConfig.baseUrl,
-    stack: new URL(appConfig.baseUrl).port === SAMPLE_PORTS[app] ? "sample" : "personal",
+    baseUrl: config.demo ? DEMO_SOURCE : appConfig.baseUrl,
+    stack: config.demo ? "demo" : new URL(appConfig.baseUrl).port === SAMPLE_PORTS[app] ? "sample" : "personal",
     ...live,
     tools: APP_TOOLS[app].filter((name) => isToolEnabled(config, app, name)),
   };
@@ -88,7 +91,8 @@ function pollText(status: AppStatus): string {
 function describe(status: AppStatus): string {
   const state = !status.enabled ? "disabled" : status.formatMismatch ? "format mismatch (prism-mcp may need an update)" : status.reachable ? "reachable" : "not reachable";
   const tools = status.tools.length > 0 ? status.tools.join(", ") : "none";
-  return `${status.app}: ${state} at ${status.baseUrl} (${status.stack} stack)${pollText(status)}\n${status.app} tools: ${tools}`;
+  const where = status.stack === "demo" ? `(${DEMO_SOURCE})` : `at ${status.baseUrl} (${status.stack} stack)`;
+  return `${status.app}: ${state} ${where}${pollText(status)}\n${status.app} tools: ${tools}`;
 }
 
 /** Register `prism_status`: configured apps, reachability, stack, enabled tools and detail level. */
@@ -110,7 +114,7 @@ export function registerStatus(server: McpServer, ctx: ToolContext): void {
       const entries = Object.entries(config.apps);
       const apps = await Promise.all(entries.map(([name, app]) => appStatus(ctx, name, app)));
       const detailNotice = DETAIL_TEXT[config.detail];
-      const output = { detail: config.detail, detailNotice, apps, notice: CLOUD_NOTICE };
+      const output = { ...(config.demo && { demo: true }), detail: config.detail, detailNotice, apps, notice: CLOUD_NOTICE };
       return toolResult([...apps.map(describe), detailNotice, CLOUD_NOTICE].join("\n"), output);
     },
   );

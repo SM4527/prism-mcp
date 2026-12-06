@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-06T02:33:50.464Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "PEP",
+      "held": true,
+      "totalPct": "0.5942",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "SCHD",
+          "pct": "0.2542"
+        },
+        {
+          "fund": "QQQ",
+          "pct": "0.2078"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.0715"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0607"
+        }
+      ],
+      "inTop50": true,
+      "rank": 25,
+      "mergedWith": []
+    }
+  ]
+}

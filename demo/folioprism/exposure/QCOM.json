@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-06T02:33:50.867Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "QCOM",
+      "held": true,
+      "totalPct": "0.4883",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.1801"
+        },
+        {
+          "fund": "SCHD",
+          "pct": "0.1761"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.0752"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0569"
+        }
+      ],
+      "inTop50": true,
+      "rank": 34,
+      "mergedWith": []
+    }
+  ]
+}

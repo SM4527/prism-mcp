@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-06T02:33:51.221Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "ADP",
+      "held": true,
+      "totalPct": "0.3956",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "SCHD",
+          "pct": "0.1945"
+        },
+        {
+          "fund": "QQQ",
+          "pct": "0.1303"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0362"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.0346"
+        }
+      ],
+      "inTop50": true,
+      "rank": 43,
+      "mergedWith": []
+    }
+  ]
+}

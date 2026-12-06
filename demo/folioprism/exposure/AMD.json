@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.022Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "AMD",
+      "held": true,
+      "totalPct": "1.5376",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.9287"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.3658"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.2431"
+        }
+      ],
+      "inTop50": true,
+      "rank": 11,
+      "mergedWith": []
+    }
+  ]
+}

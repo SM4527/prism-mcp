@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-06T02:33:50.179Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "TXN",
+      "held": true,
+      "totalPct": "0.6848",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.2866"
+        },
+        {
+          "fund": "SCHD",
+          "pct": "0.2183"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1047"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0752"
+        }
+      ],
+      "inTop50": true,
+      "rank": 17,
+      "mergedWith": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.624Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "CVX",
+      "held": true,
+      "totalPct": "0.5239",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "SCHD",
+          "pct": "0.2806"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.1222"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1211"
+        }
+      ],
+      "inTop50": true,
+      "rank": 28,
+      "mergedWith": []
+    }
+  ]
+}

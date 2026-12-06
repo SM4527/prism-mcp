@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:49.779Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "NVDA",
+      "held": true,
+      "totalPct": "4.8841",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "VTI",
+          "pct": "1.7763"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "1.6936"
+        },
+        {
+          "fund": "QQQ",
+          "pct": "1.4142"
+        }
+      ],
+      "inTop50": true,
+      "rank": 3,
+      "mergedWith": []
+    }
+  ]
+}

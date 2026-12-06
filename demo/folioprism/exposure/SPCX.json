@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-12-06T02:33:50.148Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "SPCX",
+      "held": true,
+      "totalPct": "0.6996",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.6607"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.0389"
+        }
+      ],
+      "inTop50": true,
+      "rank": 16,
+      "mergedWith": []
+    }
+  ]
+}

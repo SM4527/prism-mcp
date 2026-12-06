@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-12-06T02:33:50.210Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "LLY",
+      "held": true,
+      "totalPct": "0.6823",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "VTI",
+          "pct": "0.3925"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.2898"
+        }
+      ],
+      "inTop50": true,
+      "rank": 18,
+      "mergedWith": []
+    }
+  ]
+}

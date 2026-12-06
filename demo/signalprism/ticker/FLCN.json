@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "FLCN",
+  "company": "FALCONRIDGE LOGISTICS INC",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "FLCN",
+      "company": "FALCONRIDGE LOGISTICS INC",
+      "insiders": [
+        "Moreau Alex"
+      ],
+      "role": "CEO",
+      "title_raw": "Chief Executive Officer",
+      "shares": "400",
+      "value_usd": "12000",
+      "avg_price": "30",
+      "pct_increase": "10",
+      "new_position": false,
+      "txn_date": "2026-10-27",
+      "filed_at": "2026-11-02",
+      "form_type": "4/A",
+      "score": 5,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "+10% holdings",
+          "points": 1
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        },
+        {
+          "label": "filed late",
+          "points": -1
+        }
+      ],
+      "badges": [
+        "late"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000006/999999999926000011/9999999999-26-000011-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "32.93",
+        "close_date": "2026-12-02",
+        "dma200": "30.7636",
+        "pct_vs_dma": "7.0423",
+        "high_52w": "36.33",
+        "low_52w": "27.89",
+        "pos_52w": "59.7156",
+        "eps_ttm": "2.06",
+        "eps_basis": "diluted",
+        "eps_q4_derived": false,
+        "pe_ttm": "15.9854",
+        "pe_at_insider_price": "14.5631",
+        "bvps": "6.2222",
+        "pb": "5.2923",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    }
+  ],
+  "clusters": []
+}

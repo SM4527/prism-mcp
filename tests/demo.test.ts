@@ -1,0 +1,127 @@
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadConfig } from "../src/config.js";
+import { DEMO_LABEL, demoJson } from "../src/demo.js";
+import { NotFoundError, PrismAppError } from "../src/http.js";
+import { createServer } from "../src/server.js";
+import { callTool, tempLogDir } from "./helpers.js";
+
+const OPTIONS = { app: "Test", timeoutMs: 1000 };
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", () => {
+    throw new Error("network used in demo mode");
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+async function demoClient(): Promise<Client> {
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  const config = { ...loadConfig({}, ["--demo"]), logDir: tempLogDir() };
+  await createServer(config).connect(serverTransport);
+  const client = new Client({ name: "test-client", version: "0.0.0" });
+  await client.connect(clientTransport);
+  return client;
+}
+
+const CALLS: [string, Record<string, unknown>][] = [
+  ["prism_status", {}],
+  ["prism_ticker_overview", { ticker: "ACMR" }],
+  ["folioprism_summary", {}],
+  ["folioprism_prism_view", {}],
+  ["folioprism_top_stocks", {}],
+  ["folioprism_stock_exposure", { ticker: "CAT" }],
+  ["folioprism_fund_overlap", { fundA: "VTI", fundB: "FXAIX" }],
+  ["folioprism_data_quality", {}],
+  ["folioprism_drift", {}],
+  ["signalprism_recent", {}],
+  ["signalprism_clusters", {}],
+  ["signalprism_ticker", { ticker: "ACMR" }],
+  ["signalprism_status", {}],
+];
+
+describe("demo mode", () => {
+  it("answers every tool without the network and labels each answer once", async () => {
+    const client = await demoClient();
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name).sort()).toEqual(CALLS.map(([name]) => name).sort());
+    for (const [name, args] of CALLS) {
+      const result = await callTool(client, name, args);
+      expect(result.isError, `${name}: ${result.text}`).toBe(false);
+      expect(result.text.startsWith(`${DEMO_LABEL}\n`), name).toBe(true);
+      expect(result.text.split(DEMO_LABEL)).toHaveLength(2);
+    }
+  });
+
+  it("shows no URLs in prism_status", async () => {
+    const status = await callTool(await demoClient(), "prism_status");
+    expect(status.text).toContain("(bundled demo data)");
+    expect(status.text).not.toContain("127.0.0.1");
+    expect(JSON.stringify(status.structured)).not.toContain("127.0.0.1");
+  });
+
+  it("gives the same answers when the system clock moves forward 90 days", async () => {
+    const answers = async () => {
+      const client = await demoClient();
+      return Promise.all(CALLS.map(([name, args]) => callTool(client, name, args)));
+    };
+    const before = await answers();
+    vi.useFakeTimers({ now: Date.now() + 90 * 86_400_000, toFake: ["Date"] });
+    const after = await answers();
+    vi.useRealTimers();
+    expect(after).toEqual(before);
+    expect(JSON.stringify(before)).toContain("ago");
+  });
+
+  it("reports the demo stack on prism_status only", async () => {
+    const client = await demoClient();
+    const status = await callTool(client, "prism_status");
+    expect(status.structured.demo).toBe(true);
+    expect(status.structured.detail).toBe("percent");
+    expect((status.structured.apps as { stack: string; enabled: boolean }[]).map((a) => [a.stack, a.enabled])).toEqual([
+      ["demo", true],
+      ["demo", true],
+    ]);
+    expect((await callTool(client, "signalprism_status")).structured.stack).toBe("demo");
+    expect((await callTool(client, "signalprism_recent")).structured.demo).toBeUndefined();
+  });
+
+  it("refuses --demo with --config or PRISM_MCP_CONFIG", () => {
+    expect(() => loadConfig({}, ["--demo", "--config", "config.example.json"])).toThrow(/--demo can't be combined/);
+    expect(() => loadConfig({ PRISM_MCP_CONFIG: "config.example.json" }, ["--demo"])).toThrow(/--demo can't be combined/);
+  });
+
+  it("filters the signals superset by days, minScore, role, plan and round trips", async () => {
+    const count = async (query: string) => ((await demoJson("", `/api/mcp/signals${query}`, OPTIONS)) as { count: number }).count;
+    expect(await count("")).toBe(7);
+    expect(await count("?days=7")).toBe(1);
+    expect(await count("?days=400")).toBe(14);
+    expect(await count("?days=400&includePlan=true")).toBe(16);
+    expect(await count("?days=400&includeRoundTrips=true")).toBe(15);
+    expect(await count("?days=400&minScore=8")).toBe(3);
+    expect(await count("?days=400&role=CFO")).toBe(2);
+    expect(await count("?heldOnly=true")).toBe(0);
+  });
+
+  it("measures days from the capture date, not today", async () => {
+    vi.useFakeTimers({ now: new Date("2031-01-01") });
+    const doc = (await demoJson("", "/api/mcp/signals", OPTIONS)) as { count: number };
+    vi.useRealTimers();
+    expect(doc.count).toBe(7);
+  });
+
+  it("answers an untracked ticker the way SignalPrism does and an unheld one the way FolioPrism does", async () => {
+    await expect(demoJson("", "/api/mcp/ticker/ZZZZ", { ...OPTIONS, notFound: "not tracked" })).rejects.toThrow(NotFoundError);
+    await expect(demoJson("", "/api/mcp/ticker/ZZZZ", OPTIONS)).rejects.toThrow("Test returned HTTP 404");
+    const doc = (await demoJson("", "/api/exposure?ticker=QQQQ&mergeShareClasses=0", OPTIONS)) as { results: { ticker: string; held: boolean }[] };
+    expect(doc.results[0]).toMatchObject({ ticker: "QQQQ", held: false });
+  });
+
+  it("throws for a path it does not map", async () => {
+    await expect(demoJson("", "/api/portfolio", OPTIONS)).rejects.toThrow(new PrismAppError("not in demo data: /api/portfolio"));
+  });
+});
