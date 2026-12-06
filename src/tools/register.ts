@@ -67,7 +67,7 @@ export function registerTool<I extends ZodRawShapeCompat, O extends ZodRawShapeC
   const run = async (args: ShapeOutput<I>): Promise<CallToolResult> => {
     const start = performance.now();
     const entry = (ok: boolean, size: number) => ({
-      time: new Date(ctx.now()).toISOString(),
+      time: new Date(ctx.config.demo ? Date.now() : ctx.now()).toISOString(),
       tool: name,
       args: args as Record<string, unknown>,
       resultBytes: size,

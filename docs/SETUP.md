@@ -20,6 +20,10 @@ Older versions still work without the fields they lack. SignalPrism 0.4.0+ and F
 
 ## Run
 
+From npm, nothing to install: `npx -y @smnpm1/prism-mcp --demo` (bundled sample data) or `npx -y @smnpm1/prism-mcp --config <abs path>`.
+
+From source:
+
 ```sh
 npm install
 npm run build
@@ -80,7 +84,7 @@ Tested on Windows on ARM (Snapdragon X, 16 GB RAM). The steps are the same on ma
 
 1. Install [LM Studio](https://lmstudio.ai) and Node 24. On Windows on ARM use the ARM64 builds of both (Windows on Snapdragon is supported; see Qualcomm's [LM Studio tutorial for Windows on Snapdragon](https://www.qualcomm.com/developer/blog/2025/02/how-to-run-deepseek-windows-snapdragon-tutorial-lmstudio)); `node -p process.arch` should print `arm64`.
 2. Download a 4B model with tool-use support, for example a Qwen3 4B build. Check for the tool-use badge. Small models can be unreliable at tool calls; Gemma 3 4B may struggle.
-3. Run `npm run build` and create your config outside the repo (see Configure).
+3. Create your config outside the repo (see Configure). For a source build also run `npm run build`.
 4. In the right sidebar open the Program tab (labeled Integration in newer versions), then Install, then Edit mcp.json (`%USERPROFILE%\.lmstudio\mcp.json`). Add one of:
 
    ```json
