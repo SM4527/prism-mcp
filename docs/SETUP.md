@@ -20,7 +20,7 @@ Older versions still work without the fields they lack. SignalPrism 0.4.0+ and F
 
 ## Run
 
-From npm, nothing to install: `npx -y @smnpm1/prism-mcp --demo` (bundled sample data) or `npx -y @smnpm1/prism-mcp --config <abs path>`.
+From npm, nothing to install: `npx -y @smnpm1/prism-mcp --demo` (bundled sample data; try `prism_ticker_overview` with `AAPL` for look-through exposure across funds and with `ACMR` for insider buys, cluster and valuation) or `npx -y @smnpm1/prism-mcp --config <abs path>`.
 
 From source:
 
@@ -131,5 +131,6 @@ Tested on Windows on ARM (Snapdragon X): Claude Desktop ran as native ARM64 and 
 - Ask the assistant to call `prism_status` first. It shows the stack, detail level, enabled tools and whether each app is reachable.
 - Confirm FolioPrism (`127.0.0.1:8420` for the sample stack) and SignalPrism (`127.0.0.1:8500`) are running and listening on loopback.
 - Apps in Docker Engine inside WSL2, server and client on Windows: Windows reaches the apps' `127.0.0.1` ports through WSL's localhost forwarding. If a port is unreachable from Windows after sleep or restart, set `networkingMode=mirrored` under `[wsl2]` in `%USERPROFILE%\.wslconfig` and run `wsl --shutdown`.
+- Windows, `npx` says `'prism-mcp' is not recognized`: delete `%LOCALAPPDATA%\npm-cache\_npx` and run again. It is a leftover half-installed copy from an interrupted first run.
 - Check `~/.prism-mcp/logs/calls.jsonl` (or your `logDir`) to see which tools were called, with what arguments, and whether they succeeded.
 - Small local models occasionally pick the wrong tool. Naming the source helps: "show the SignalPrism valuation for FMN" rather than "show valuation for FMN", or "show my portfolio valuation" for the FolioPrism view.

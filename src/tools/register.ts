@@ -6,6 +6,7 @@ import type { FolioPrismClient } from "../folioprism/client.js";
 import type { CallLog } from "../log.js";
 import { DEMO_LABEL } from "../demo.js";
 import { dropDollarKeys } from "../privacy.js";
+import { makeSchemasPortable } from "./portable-schema.js";
 import type { SignalPrismClient } from "../signalprism/client.js";
 
 /**
@@ -86,4 +87,5 @@ export function registerTool<I extends ZodRawShapeCompat, O extends ZodRawShapeC
   // The SDK's callback type is conditional on I, which TypeScript can't resolve for a generic shape.
   const callback = run as unknown as ToolCallback<I>;
   server.registerTool(name, { ...definition, annotations: { readOnlyHint: true } }, callback);
+  makeSchemasPortable(server);
 }
