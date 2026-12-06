@@ -2,7 +2,8 @@
 
 [![ci](https://img.shields.io/github/actions/workflow/status/SM4527/prism-mcp/ci.yml?branch=main&label=ci&logo=github)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
-[![release](https://img.shields.io/github/v/release/SM4527/prism-mcp?color=orange)](https://github.com/SM4527/prism-mcp/releases)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.SM4527%2Fprism--mcp-blue)](https://registry.modelcontextprotocol.io/?q=io.github.SM4527%2Fprism-mcp)
+[![npm](https://img.shields.io/npm/v/@smnpm1/prism-mcp?logo=npm&color=red)](https://www.npmjs.com/package/@smnpm1/prism-mcp)
 [![M8ven Score](https://m8ven.ai/badge/mcp/sm4527-prism-mcp-eqsac8?v=d4ab3c6b950a513f10dabb3f40c98701)](https://m8ven.ai/mcp/sm4527-prism-mcp-eqsac8?s=readme)
 
 **Ask an AI assistant about your own portfolio and insider buys. With a local model, nothing leaves your machine.**
