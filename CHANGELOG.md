@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- Tool schemas write free-form objects as `additionalProperties: true` instead of an empty schema. This clears the last MCP Inspector schema-portability warning on `prism_ticker_overview`, `signalprism_ticker` and `signalprism_recent`.
+
 ## 0.7.1
 
 - Output and input schemas no longer use `"type": [X, "null"]`; nullable fields are `anyOf` of the type and `null`. This clears the 39 MCP Inspector schema warnings. The wording of tool results is unchanged.
