@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- Registry metadata: `mcpName` in package.json and a `server.json` for the official MCP Registry. No code changes.
+
 ## 0.7.2
 
 - Tool schemas write free-form objects as `additionalProperties: true` instead of an empty schema. This clears the last MCP Inspector schema-portability warning on `prism_ticker_overview`, `signalprism_ticker` and `signalprism_recent`.
