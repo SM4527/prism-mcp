@@ -15,7 +15,28 @@ function typeArrays(node: unknown, path = ""): string[] {
   );
 }
 
+/** Paths of every `additionalProperties` that is an empty object. */
+function emptyAdditional(node: unknown, path = ""): string[] {
+  if (Array.isArray(node)) return node.flatMap((item, i) => emptyAdditional(item, `${path}[${i}]`));
+  if (typeof node !== "object" || node === null) return [];
+  return Object.entries(node).flatMap(([key, value]) =>
+    key === "additionalProperties" && typeof value === "object" && value !== null && Object.keys(value).length === 0
+      ? [`${path}.additionalProperties`]
+      : emptyAdditional(value, `${path}.${key}`),
+  );
+}
+
 describe("portable schemas", () => {
+  it("rewrites an empty additionalProperties schema to true", () => {
+    expect(portableSchema({ type: "object", additionalProperties: {} })).toEqual({ type: "object", additionalProperties: true });
+  });
+
+  it("combines both rewrites on one node", () => {
+    expect(portableSchema({ type: ["object", "null"], additionalProperties: {} })).toEqual({
+      anyOf: [{ type: "object", additionalProperties: true }, { type: "null" }],
+    });
+  });
+
   it("rewrites a nullable type array and keeps other keywords on the typed branch", () => {
     const schema = { type: "object", properties: { a: { type: ["string", "null"], maxLength: 5 } } };
     expect(portableSchema(schema)).toEqual({
@@ -35,6 +56,8 @@ describe("portable schemas", () => {
     for (const tool of tools) {
       expect(typeArrays(tool.inputSchema), `${tool.name} input`).toEqual([]);
       expect(typeArrays(tool.outputSchema), `${tool.name} output`).toEqual([]);
+      expect(emptyAdditional(tool.inputSchema), `${tool.name} input`).toEqual([]);
+      expect(emptyAdditional(tool.outputSchema), `${tool.name} output`).toEqual([]);
     }
   });
 });
