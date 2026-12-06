@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Demo mode: `--demo` answers every tool from bundled sample data (`demo/`, captured from the sample stacks) with no network and no other Prism app. Both apps on, detail percent; every answer starts with a DEMO DATA line, `prism_status` reports stack `demo`, and ages are measured from the capture time. `--demo` refuses to start with `--config` or `PRISM_MCP_CONFIG`.
+- npm package `@smnpm1/prism-mcp`: `npx -y @smnpm1/prism-mcp --demo`. `prepare` no longer fails outside a git checkout.
+
 ## 0.6.1
 
 - Tool descriptions of `signalprism_recent`, `signalprism_ticker`, `signalprism_clusters` and `prism_ticker_overview` say that scores are a sum of points with no fixed maximum and must never be described as out of 10.

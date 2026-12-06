@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.837Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "NFLX",
+      "held": true,
+      "totalPct": "0.4915",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.2673"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1161"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.1081"
+        }
+      ],
+      "inTop50": true,
+      "rank": 33,
+      "mergedWith": []
+    }
+  ]
+}

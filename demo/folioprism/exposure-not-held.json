@@ -1,0 +1,18 @@
+{
+  "asOf": "2026-12-06T02:33:51.503Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "ZZZZ",
+      "held": false,
+      "totalPct": "0.0000",
+      "directPct": "0.0000",
+      "viaFunds": [],
+      "inTop50": false,
+      "rank": null,
+      "mergedWith": []
+    }
+  ]
+}

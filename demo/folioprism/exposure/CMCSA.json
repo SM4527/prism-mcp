@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-06T02:33:51.389Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "CMCSA",
+      "held": true,
+      "totalPct": "0.3210",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "SCHD",
+          "pct": "0.1613"
+        },
+        {
+          "fund": "QQQ",
+          "pct": "0.0959"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.0338"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0300"
+        }
+      ],
+      "inTop50": true,
+      "rank": 48,
+      "mergedWith": []
+    }
+  ]
+}

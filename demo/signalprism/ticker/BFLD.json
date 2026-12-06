@@ -1,0 +1,72 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "BFLD",
+  "company": "BLUEFIELD ENERGY INC",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "BFLD",
+      "company": "BLUEFIELD ENERGY INC",
+      "insiders": [
+        "Tanaka Lee"
+      ],
+      "role": "CFO",
+      "title_raw": "Principal Financial Officer",
+      "shares": "2000",
+      "value_usd": "51000",
+      "avg_price": "25.5",
+      "pct_increase": null,
+      "new_position": true,
+      "txn_date": "2026-10-13",
+      "filed_at": "2026-10-14",
+      "form_type": "4",
+      "score": 7,
+      "score_parts": [
+        {
+          "label": "CFO",
+          "points": 3
+        },
+        {
+          "label": "new position",
+          "points": 2
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        }
+      ],
+      "badges": [],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": true,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000002/999999999926000004/9999999999-26-000004-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "23.92",
+        "close_date": "2026-12-02",
+        "dma200": "27.0163",
+        "pct_vs_dma": "-11.4607",
+        "high_52w": "29.81",
+        "low_52w": "23.92",
+        "pos_52w": "0.0000",
+        "eps_ttm": "1.33",
+        "eps_basis": "diluted",
+        "eps_q4_derived": false,
+        "pe_ttm": "17.9850",
+        "pe_at_insider_price": "19.1729",
+        "bvps": "4.8",
+        "pb": "4.9833",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    }
+  ],
+  "clusters": []
+}

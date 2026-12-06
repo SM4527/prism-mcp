@@ -35,8 +35,8 @@ function connectionError(error: unknown, url: URL, { app, timeoutMs }: GetOption
   return new PrismAppError(`${app} isn't running on ${url.host}`, true);
 }
 
-/** GET a JSON document from a Prism app. This client never sends any other method. */
-export async function getJson(baseUrl: string, path: string, options: GetOptions): Promise<unknown> {
+/** GET a JSON document from a Prism app over the network. This client never sends any other method. */
+export async function networkJson(baseUrl: string, path: string, options: GetOptions): Promise<unknown> {
   const url = new URL(path, baseUrl);
   let response: Response;
   try {
@@ -54,3 +54,15 @@ export async function getJson(baseUrl: string, path: string, options: GetOptions
       : new PrismAppError(`${options.app} returned invalid JSON`);
   }
 }
+
+export type JsonSource = typeof networkJson;
+
+let source: JsonSource = networkJson;
+
+/** Choose where every request is answered from; the server does this once at start-up. */
+export function setJsonSource(next: JsonSource): void {
+  source = next;
+}
+
+/** GET a JSON document from a Prism app, from the network or, in demo mode, from bundled captures. */
+export const getJson: JsonSource = (baseUrl, path, options) => source(baseUrl, path, options);

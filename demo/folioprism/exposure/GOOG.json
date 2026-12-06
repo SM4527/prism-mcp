@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:49.900Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "GOOG",
+      "held": true,
+      "totalPct": "1.7392",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "VTI",
+          "pct": "0.6372"
+        },
+        {
+          "fund": "QQQ",
+          "pct": "0.5999"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.5021"
+        }
+      ],
+      "inTop50": true,
+      "rank": 7,
+      "mergedWith": []
+    }
+  ]
+}

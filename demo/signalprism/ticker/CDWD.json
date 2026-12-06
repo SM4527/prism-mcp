@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "CDWD",
+  "company": "CEDARWOOD SOFTWARE INC",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "CDWD",
+      "company": "CEDARWOOD SOFTWARE INC",
+      "insiders": [
+        "Northwind Management LLC",
+        "Northwind Capital Partners LP"
+      ],
+      "role": "HOLDER_10PCT",
+      "title_raw": null,
+      "shares": "10000",
+      "value_usd": "50000",
+      "avg_price": "5",
+      "pct_increase": "2",
+      "new_position": false,
+      "txn_date": "2026-09-22",
+      "filed_at": "2026-09-23",
+      "form_type": "4",
+      "score": 2,
+      "score_parts": [
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        }
+      ],
+      "badges": [
+        "indirect"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000003/999999999926000005/9999999999-26-000005-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "4.76",
+        "close_date": "2026-12-02",
+        "dma200": "5.3052",
+        "pct_vs_dma": "-10.2759",
+        "high_52w": "6.19",
+        "low_52w": "4.56",
+        "pos_52w": "12.2699",
+        "eps_ttm": "0.24",
+        "eps_basis": "diluted",
+        "eps_q4_derived": true,
+        "pe_ttm": "19.8333",
+        "pe_at_insider_price": "20.8333",
+        "bvps": "5.3333",
+        "pb": "0.8925",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    }
+  ],
+  "clusters": []
+}

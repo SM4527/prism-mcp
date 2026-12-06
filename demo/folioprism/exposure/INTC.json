@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.240Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "INTC",
+      "held": true,
+      "totalPct": "0.6651",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.3083"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.2168"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.1400"
+        }
+      ],
+      "inTop50": true,
+      "rank": 19,
+      "mergedWith": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.069Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "COST",
+      "held": true,
+      "totalPct": "0.8148",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.5219"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1603"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.1326"
+        }
+      ],
+      "inTop50": true,
+      "rank": 13,
+      "mergedWith": []
+    }
+  ]
+}

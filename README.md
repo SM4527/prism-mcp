@@ -17,16 +17,15 @@ All screenshots in this README come from the sample stacks, with Qwen3 4B in LM 
 
 ## Try it
 
-Needs Node 24+ and FolioPrism's sample stack running (`./scripts/start.sh` in a [FolioPrism](https://github.com/SM4527/folioprism) clone, then it's on `127.0.0.1:8420`).
+Needs Node 24+. No other Prism app is needed: `--demo` answers from bundled sample data.
 
 ```sh
-git clone https://github.com/SM4527/prism-mcp.git
-cd prism-mcp
-npm install && npm run build
-npx @modelcontextprotocol/inspector node dist/index.js
+npx @modelcontextprotocol/inspector npx -y @smnpm1/prism-mcp --demo
 ```
 
-In the Inspector, call `prism_status`: it shows which apps are reachable and which tools are on. No config file is needed for the sample stack.
+In the Inspector, call `prism_status`, then `prism_ticker_overview` with `ACMR`. Every answer starts with a DEMO DATA line.
+
+To run against your own apps, see [docs/SETUP.md](docs/SETUP.md) (FolioPrism's sample stack, or a from-source build).
 
 To use it from a chat app, add it to LM Studio (local, recommended for real data) or Claude Desktop: [docs/SETUP.md](docs/SETUP.md).
 

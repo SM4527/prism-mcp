@@ -34,7 +34,8 @@ const ConfigSchema = z.object({
   logDir: z.string().default("~/.prism-mcp/logs"),
 });
 
-export type Config = z.infer<typeof ConfigSchema>;
+/** `demo` is set only by `--demo`, never by a config file. */
+export type Config = z.infer<typeof ConfigSchema> & { demo?: boolean };
 export type AppConfig = z.infer<typeof AppSchema>;
 
 function refuse(reason: string): never {
@@ -92,12 +93,19 @@ function readConfigFile(path: string): unknown {
   }
 }
 
+/** Demo mode: both apps on, detail percent, answered from the bundled captures. */
+function demoConfig(): Config {
+  const apps = { folioprism: SAMPLE_FOLIOPRISM, signalprism: { ...SAMPLE_SIGNALPRISM, enabled: true } };
+  return { ...parseConfig({ apps }), demo: true };
+}
+
 /**
  * Load config from the file named by `--config <path>`, else PRISM_MCP_CONFIG,
- * or use the sample-stack defaults when neither is set.
+ * or use the sample-stack defaults when neither is set. `--demo` ignores both and refuses if either is given.
  */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] = process.argv.slice(2)): Config {
-  const { values } = parseArgs({ args: argv, options: { config: { type: "string" } } });
+  const { values } = parseArgs({ args: argv, options: { config: { type: "string" }, demo: { type: "boolean" } } });
   const path = values.config ?? env.PRISM_MCP_CONFIG;
+  if (values.demo) return path === undefined ? demoConfig() : refuse("--demo can't be combined with --config or PRISM_MCP_CONFIG.");
   return parseConfig(path === undefined ? {} : readConfigFile(path));
 }

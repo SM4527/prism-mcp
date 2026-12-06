@@ -1,0 +1,111 @@
+{
+  "as_of": "2026-12-05 21:33 ET",
+  "ticker": "EVMD",
+  "company": "EVERGREEN MEDICAL INC",
+  "held_via": null,
+  "since": "2025-12-05",
+  "plan_count": 1,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "EVMD",
+      "company": "EVERGREEN MEDICAL INC",
+      "insiders": [
+        "Brandt Kim"
+      ],
+      "role": "CEO",
+      "title_raw": "Chief Executive Officer",
+      "shares": "1000",
+      "value_usd": "12500",
+      "avg_price": "12.5",
+      "pct_increase": "33.3333",
+      "new_position": false,
+      "txn_date": "2026-10-29",
+      "filed_at": "2026-10-30",
+      "form_type": "4",
+      "score": 3,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "+33.3% holdings",
+          "points": 2
+        },
+        {
+          "label": "10b5-1 suspected",
+          "points": -2
+        }
+      ],
+      "badges": [
+        "plan-suspected"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": true,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000005/999999999926000009/9999999999-26-000009-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "12.86",
+        "close_date": "2026-12-02",
+        "dma200": "11.7777",
+        "pct_vs_dma": "9.1894",
+        "high_52w": "13.01",
+        "low_52w": "10.81",
+        "pos_52w": "93.1818",
+        "eps_ttm": "1.17",
+        "eps_basis": "diluted",
+        "eps_q4_derived": true,
+        "pe_ttm": "10.9915",
+        "pe_at_insider_price": "10.6838",
+        "bvps": "6",
+        "pb": "2.1433",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      }
+    },
+    {
+      "ticker": "EVMD",
+      "company": "EVERGREEN MEDICAL INC",
+      "insiders": [
+        "Brandt Kim"
+      ],
+      "role": "CEO",
+      "title_raw": "Chief Executive Officer",
+      "shares": "1000",
+      "value_usd": "12000",
+      "avg_price": "12",
+      "pct_increase": "50",
+      "new_position": false,
+      "txn_date": "2026-10-28",
+      "filed_at": "2026-10-29",
+      "form_type": "4",
+      "score": 5,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "+50% holdings",
+          "points": 2
+        }
+      ],
+      "badges": [
+        "plan:10b5-1"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000005/999999999926000008/9999999999-26-000008-index.htm",
+      "enrichment": null
+    }
+  ],
+  "clusters": []
+}

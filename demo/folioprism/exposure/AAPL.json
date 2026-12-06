@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:49.708Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "AAPL",
+      "held": true,
+      "totalPct": "11.1562",
+      "directPct": "6.0417",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "1.9995"
+        },
+        {
+          "fund": "VTI",
+          "pct": "1.6411"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "1.4739"
+        }
+      ],
+      "inTop50": true,
+      "rank": 1,
+      "mergedWith": []
+    }
+  ]
+}

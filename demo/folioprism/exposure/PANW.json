@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-06T02:33:50.811Z",
+  "priceTime": "2026-12-05T01:02:43.000Z",
+  "coveragePct": "99.8109",
+  "mergeShareClasses": false,
+  "results": [
+    {
+      "ticker": "PANW",
+      "held": true,
+      "totalPct": "0.5029",
+      "directPct": "0.0000",
+      "viaFunds": [
+        {
+          "fund": "QQQ",
+          "pct": "0.2973"
+        },
+        {
+          "fund": "VTI",
+          "pct": "0.1075"
+        },
+        {
+          "fund": "FXAIX",
+          "pct": "0.0981"
+        }
+      ],
+      "inTop50": true,
+      "rank": 32,
+      "mergedWith": []
+    }
+  ]
+}
