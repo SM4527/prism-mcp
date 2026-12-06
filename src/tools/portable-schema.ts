@@ -3,15 +3,22 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 type Json = unknown;
 type ListHandler = (request: unknown, extra: unknown) => Promise<{ tools: Record<string, Json>[] }>;
 
-/** Rewrite one `"type": [X, "null"]` node as `anyOf`, keeping its other keywords on the X branch. */
+const isEmptyObject = (value: Json): boolean =>
+  typeof value === "object" && value !== null && !Array.isArray(value) && Object.keys(value).length === 0;
+
+/**
+ * Rewrite one node: `"type": [X, "null"]` becomes `anyOf`, keeping its other keywords on the X branch,
+ * and `additionalProperties: {}` becomes `true`.
+ */
 function rewriteNode(node: Record<string, Json>): Record<string, Json> {
-  const { type, ...rest } = node;
-  if (!Array.isArray(type) || type.length !== 2 || !type.includes("null")) return node;
+  const fixed = isEmptyObject(node.additionalProperties) ? { ...node, additionalProperties: true } : node;
+  const { type, ...rest } = fixed;
+  if (!Array.isArray(type) || type.length !== 2 || !type.includes("null")) return fixed;
   const other = type.find((t) => t !== "null");
   return { anyOf: [{ type: other, ...rest }, { type: "null" }] };
 }
 
-/** Rewrite every `"type": [X, "null"]` in a JSON Schema as `anyOf`, which more clients and validators accept. */
+/** Make a JSON Schema portable: nullable type arrays as `anyOf` and explicit `additionalProperties`, which more clients and validators accept. */
 export function portableSchema(schema: Json): Json {
   if (Array.isArray(schema)) return schema.map(portableSchema);
   if (typeof schema !== "object" || schema === null) return schema;
