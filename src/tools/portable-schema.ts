@@ -24,12 +24,22 @@ const patched = new WeakSet<McpServer>();
 /**
  * Make the schemas in `tools/list` portable. The SDK builds them on each list request, so wrap its handler once.
  * Call after the first tool is registered, which is when the SDK installs that handler.
+ *
+ * This reads the SDK's private `_requestHandlers` map. Written against @modelcontextprotocol/sdk 1.32.2;
+ * if a later SDK moves it, the server keeps serving with the SDK's own schemas and warns on stderr
+ * (stdout carries the protocol).
  */
 export function makeSchemasPortable(server: McpServer): void {
   if (patched.has(server)) return;
   patched.add(server);
-  const handlers = (server.server as unknown as { _requestHandlers: Map<string, ListHandler> })._requestHandlers;
-  const original = handlers.get("tools/list")!;
+  const handlers = (server.server as unknown as { _requestHandlers?: Map<string, ListHandler> })._requestHandlers;
+  const original = handlers instanceof Map ? handlers.get("tools/list") : undefined;
+  if (!handlers || !original) {
+    process.stderr.write(
+      "prism-mcp: warning: could not hook the SDK's tools/list handler; tool schemas keep nullable type arrays and some clients may warn. Report this with your SDK version.\n",
+    );
+    return;
+  }
   handlers.set("tools/list", async (request, extra) => {
     const result = await original(request, extra);
     const tools = result.tools.map((tool) => ({
