@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SM4527/prism-mcp",
+  "description": "Portfolio look-through and insider-buy signals from FolioPrism and SignalPrism. Demo mode on sample data.",
+  "repository": {
+    "url": "https://github.com/SM4527/prism-mcp",
+    "source": "github"
+  },
+  "version": "0.7.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@smnpm1/prism-mcp",
+      "version": "0.7.3",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
