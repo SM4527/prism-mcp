@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4
+
+- SignalPrism 0.5.0 sends `returns.baseDate` and `horizons[].targetDate` as `null` until the first close after the filing exists. These are now accepted; before, one such signal failed the whole `signalprism_recent` or `signalprism_ticker` response.
+
 ## 0.7.3
 
 - Registry metadata: `mcpName` in package.json and a `server.json` for the official MCP Registry. No code changes.

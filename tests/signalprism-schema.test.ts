@@ -55,6 +55,21 @@ describe("SignalPrism schema", () => {
     expect(parseSignals(raw).signals[0].returns?.horizons).toEqual([]);
   });
 
+  it("accepts null baseDate and null targetDate before the first close after filing", () => {
+    const raw = fixture("signals-with-returns") as { signals: { returns: { baseDate: string | null; horizons: { targetDate: string | null }[] } }[] };
+    raw.signals[0].returns.baseDate = null;
+    raw.signals[0].returns.horizons[1].targetDate = null;
+    const returns = parseSignals(raw).signals[0].returns;
+    expect(returns?.baseDate).toBeNull();
+    expect(returns?.horizons[1].targetDate).toBeNull();
+  });
+
+  it.each(["ticker-IRBR-sample", "ticker-GSBD-sample"])("parses the live capture %s with null dates", (name) => {
+    const returns = parseTicker(fixture(name)).signals[0].returns;
+    expect(returns?.baseDate).toBeNull();
+    expect(returns?.horizons.map((h) => h.targetDate)).toEqual([null, null]);
+  });
+
   it("rejects an unknown returns status", () => {
     const raw = fixture("signals-with-returns") as { signals: { returns: { horizons: { status: string }[] } }[] };
     raw.signals[0].returns.horizons[0].status = "maybe";
