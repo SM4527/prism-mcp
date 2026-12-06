@@ -48,13 +48,14 @@ export const Enrichment = z.looseObject({
 
 /**
  * Past price returns after a filing, added in SignalPrism 0.5.0. Percentages are decimal strings. Basis,
- * benchmark and reason are plain strings so a later change in SignalPrism never breaks parsing.
+ * benchmark and reason are plain strings so a later change in SignalPrism never breaks parsing. `baseDate` and
+ * `targetDate` are null until the first close after the filing exists.
  */
 export const ReturnsHorizon = z.strictObject({
   days: z.number().int(),
   status: z.enum(["pending", "ok", "unavailable"]),
   reason: z.string().nullable(),
-  targetDate: z.string(),
+  targetDate: z.string().nullable(),
   priceDate: z.string().nullable(),
   returnPct: z.string().nullable(),
   benchmarkReturnPct: z.string().nullable(),
@@ -64,7 +65,7 @@ export const ReturnsHorizon = z.strictObject({
 export const Returns = z.strictObject({
   basis: z.string(),
   benchmark: z.string(),
-  baseDate: z.string(),
+  baseDate: z.string().nullable(),
   horizons: z.array(ReturnsHorizon),
 });
 
