@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` show SignalPrism's past price returns, one line per signal: `Price return after filing: 30d +6.1% vs SPY +1.9% (+4.2 pp) · 90d not yet (2026-11-12)`. Pending horizons say when they mature (or that they wait for the first close after the filing); unavailable ones give the reason in words. A signal with no returns shows no line.
+- The three tool descriptions say these are past price returns versus SPY (split-adjusted, dividends excluded), not predictions, never scored, and not the same as holdings +X%.
+- Demo data refreshed with returns.
+
 ## 0.7.4
 
 - SignalPrism 0.5.0 sends `returns.baseDate` and `horizons[].targetDate` as `null` until the first close after the filing exists. These are now accepted; before, one such signal failed the whole `signalprism_recent` or `signalprism_ticker` response.

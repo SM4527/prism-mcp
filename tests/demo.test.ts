@@ -90,6 +90,20 @@ describe("demo mode", () => {
     expect((await callTool(client, "signalprism_recent")).structured.demo).toBeUndefined();
   });
 
+  it("shows a full ok/ok returns line for an aged signal and not-yet lines for recent ones", async () => {
+    const { text } = await callTool(await demoClient(), "signalprism_ticker", { ticker: "ACMR" });
+    const lines = text.split("\n").filter((l) => l.includes("Price return after filing:"));
+    expect(lines).toHaveLength(4);
+    expect(lines.filter((l) => /30d [+-]\d+\.\d% vs SPY [+-]?\d+\.\d% \([+-]?\d+\.\d pp\) · 90d [+-]\d+\.\d% vs SPY/.test(l))).toHaveLength(1);
+    expect(lines.filter((l) => /30d not yet \(\d{4}-\d\d-\d\d\) · 90d not yet \(\d{4}-\d\d-\d\d\)/.test(l))).toHaveLength(3);
+  });
+
+  it("shows returns lines in the overview and the recent list", async () => {
+    const client = await demoClient();
+    expect((await callTool(client, "prism_ticker_overview", { ticker: "ACMR" })).text).toContain("Price return after filing: 30d not yet (");
+    expect((await callTool(client, "signalprism_recent", { days: 400 })).text).toMatch(/Price return after filing: 30d [+-]\d/);
+  });
+
   it("refuses --demo with --config or PRISM_MCP_CONFIG", () => {
     expect(() => loadConfig({}, ["--demo", "--config", "config.example.json"])).toThrow(/--demo can't be combined/);
     expect(() => loadConfig({ PRISM_MCP_CONFIG: "config.example.json" }, ["--demo"])).toThrow(/--demo can't be combined/);
@@ -99,12 +113,12 @@ describe("demo mode", () => {
     const count = async (query: string) => ((await demoJson("", `/api/mcp/signals${query}`, OPTIONS)) as { count: number }).count;
     expect(await count("")).toBe(7);
     expect(await count("?days=7")).toBe(1);
-    expect(await count("?days=400")).toBe(14);
-    expect(await count("?days=400&includePlan=true")).toBe(16);
-    expect(await count("?days=400&includeRoundTrips=true")).toBe(15);
+    expect(await count("?days=400")).toBe(18);
+    expect(await count("?days=400&includePlan=true")).toBe(20);
+    expect(await count("?days=400&includeRoundTrips=true")).toBe(19);
     expect(await count("?days=400&minScore=8")).toBe(3);
     expect(await count("?days=400&role=CFO")).toBe(2);
-    expect(await count("?heldOnly=true")).toBe(0);
+    expect(await count("?heldOnly=true")).toBe(1);
   });
 
   it("measures days from the capture date, not today", async () => {

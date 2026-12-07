@@ -16,7 +16,7 @@
       "livePrice": "359.9",
       "priceKind": "PRICE",
       "asOf": "2026-12-04T21:00:00.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "4000000"
     },
@@ -27,7 +27,7 @@
       "livePrice": "254.05",
       "priceKind": "NAV",
       "asOf": "2026-12-05T01:02:43.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "3000000"
     },
@@ -38,7 +38,7 @@
       "livePrice": "654.41",
       "priceKind": "PRICE",
       "asOf": "2026-12-04T21:00:01.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "3272050"
     },
@@ -49,7 +49,7 @@
       "livePrice": "35.71",
       "priceKind": "PRICE",
       "asOf": "2026-12-04T21:00:00.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "1000000"
     },
@@ -60,7 +60,7 @@
       "livePrice": "70.91",
       "priceKind": "PRICE",
       "asOf": "2026-12-04T21:00:01.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "1500000"
     },
@@ -71,7 +71,7 @@
       "livePrice": "345.87",
       "priceKind": "PRICE",
       "asOf": "2026-12-04T21:00:01.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "864675"
     },
@@ -82,7 +82,7 @@
       "livePrice": "450",
       "priceKind": "PRICE",
       "asOf": "2026-12-04T21:00:01.000Z",
-      "source": "cache",
+      "source": "yahoo",
       "stale": false,
       "valueCents": "675000"
     }
