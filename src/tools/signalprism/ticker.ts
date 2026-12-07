@@ -3,7 +3,7 @@ import { TickerResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
 import { TickerInput } from "../ticker-input.js";
-import { asOfLine, clusterText, HOLDINGS_NOTICE, listLines, ownSharesText, plural, SCORE_NOTICE, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
+import { asOfLine, clusterText, HOLDINGS_NOTICE, listLines, ownSharesText, plural, RETURNS_NOTICE, SCORE_NOTICE, SIGNAL_NOTICE, signalText, VALUATION_NOTICE } from "./shared.js";
 
 /** Register `signalprism_ticker`. */
 export function registerTicker(server: McpServer, ctx: ToolContext): void {
@@ -19,6 +19,8 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
         HOLDINGS_NOTICE +
         " " +
         VALUATION_NOTICE +
+        " " +
+        RETURNS_NOTICE +
         " " +
         SCORE_NOTICE +
         " " +

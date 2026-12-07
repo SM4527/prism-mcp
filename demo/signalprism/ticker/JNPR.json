@@ -1,0 +1,99 @@
+{
+  "as_of": "2026-12-06 19:27 ET",
+  "ticker": "JNPR",
+  "company": "JUNIPER BIOSCIENCES INC",
+  "held_via": null,
+  "since": "2025-12-06",
+  "plan_count": 0,
+  "round_trip_count": 0,
+  "signals": [
+    {
+      "ticker": "JNPR",
+      "company": "JUNIPER BIOSCIENCES INC",
+      "insiders": [
+        "Marcus Ellery"
+      ],
+      "role": "COO",
+      "title_raw": "Chief Operating Officer",
+      "shares": "400",
+      "value_usd": "43200",
+      "avg_price": "108",
+      "pct_increase": "13.3333",
+      "new_position": false,
+      "txn_date": "2026-08-20",
+      "filed_at": "2026-08-21",
+      "form_type": "4",
+      "score": 5,
+      "score_parts": [
+        {
+          "label": "COO",
+          "points": 2
+        },
+        {
+          "label": "+13.3% holdings",
+          "points": 1
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        }
+      ],
+      "badges": [],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000010/999999999926000024/9999999999-26-000024-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-06 07:00 ET",
+        "close": "111.65",
+        "close_date": "2026-12-02",
+        "dma200": "100.7982",
+        "pct_vs_dma": "10.7659",
+        "high_52w": "115.69",
+        "low_52w": "87.33",
+        "pos_52w": "85.7546",
+        "eps_ttm": "5.58",
+        "eps_basis": "diluted",
+        "eps_q4_derived": true,
+        "pe_ttm": "20.0090",
+        "pe_at_insider_price": "19.3548",
+        "bvps": "6.6667",
+        "pb": "16.7474",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      },
+      "returns": {
+        "basis": "price_return_split_adjusted",
+        "benchmark": "SPY",
+        "baseDate": "2026-08-24",
+        "horizons": [
+          {
+            "days": 30,
+            "status": "ok",
+            "reason": null,
+            "targetDate": "2026-09-23",
+            "priceDate": "2026-09-23",
+            "returnPct": "-0.4911",
+            "benchmarkReturnPct": "-0.0328",
+            "excessPp": "-0.4583"
+          },
+          {
+            "days": 90,
+            "status": "ok",
+            "reason": null,
+            "targetDate": "2026-11-22",
+            "priceDate": "2026-11-20",
+            "returnPct": "4.5657",
+            "benchmarkReturnPct": "-1.7800",
+            "excessPp": "6.3457"
+          }
+        ]
+      }
+    }
+  ],
+  "clusters": []
+}

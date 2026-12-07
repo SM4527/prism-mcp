@@ -94,7 +94,7 @@ export const SignalItem = z.strictObject({
   sec_url: z.string(),
   /** Absent before SignalPrism 0.3.0; null when SignalPrism has no valuation for the signal. */
   enrichment: Enrichment.nullable().optional(),
-  /** Added in SignalPrism 0.5.0; null when the signal is not eligible. Accepted, not shown yet. */
+  /** Added in SignalPrism 0.5.0; null when the signal is not eligible. */
   returns: Returns.nullable().optional(),
 });
 

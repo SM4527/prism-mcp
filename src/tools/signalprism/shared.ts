@@ -15,6 +15,10 @@ export const HOLDINGS_NOTICE =
 export const VALUATION_NOTICE =
   "Each signal may carry an enrichment valuation snapshot: P/E now (pe_ttm), P/E at the insider's price, percent vs the 200-day average, and P/B. P/E now is only present for signals filed within the price window. Shown, not scored; not investment advice.";
 
+/** Describes the returns object on each signal; appended to the descriptions of the tools that return signals. */
+export const RETURNS_NOTICE =
+  "Each signal may carry the past price return after the filing, at 30 and 90 days versus SPY: split-adjusted, measured from the first close after filing, dividends excluded. These are past results, not predictions, and never scored. pp = percentage points: the stock's return minus SPY's. Not the same as holdings +X%.";
+
 /** Most rows listed in the text answer; the structured output keeps every row. */
 export const TEXT_ROWS = 20;
 
@@ -51,6 +55,44 @@ function heldText(heldVia: SignalItem["held_via"]): string {
 function oneDecimal(value: string): string {
   const d = new Decimal(value).toDecimalPlaces(1);
   return d.isZero() ? "0.0" : d.toFixed(1);
+}
+
+/** A decimal string rounded to one place with an explicit sign: "+6.1", "-2.3", "0.0" (never "-0.0"). */
+function signedOneDecimal(value: string): string {
+  const text = oneDecimal(value);
+  return text === "0.0" || text.startsWith("-") ? text : `+${text}`;
+}
+
+type Returns = NonNullable<SignalItem["returns"]>;
+type Horizon = Returns["horizons"][number];
+
+/** SignalPrism's reason codes for a horizon without a return, as words. */
+const RETURN_REASON_TEXT: Record<string, string> = {
+  no_price_ticker: "no price ticker",
+  not_found: "the price provider has no data for this ticker",
+  out_of_range: "filed more than 395 days ago, outside the price cache",
+  no_bars_after: "the stock stopped trading before this horizon",
+  missing_bar: "no price on a needed date (a trading halt, or listed after the filing)",
+};
+
+function horizonText(h: Horizon, benchmark: string): string {
+  if (h.status === "ok" && h.returnPct !== null && h.benchmarkReturnPct !== null && h.excessPp !== null) {
+    return `${h.days}d ${signedOneDecimal(h.returnPct)}% vs ${benchmark} ${signedOneDecimal(h.benchmarkReturnPct)}% (${signedOneDecimal(h.excessPp)} pp)`;
+  }
+  if (h.status === "pending") return `${h.days}d not yet (${h.targetDate ?? "waiting for the first close after the filing"})`;
+  const why = h.reason ? RETURN_REASON_TEXT[h.reason] : undefined;
+  return why ? `${h.days}d not available (${why})` : `${h.days}d not available`;
+}
+
+/**
+ * The past price return after the filing as one line, horizons shortest first, or null when the signal has none.
+ * Named so it is not confused with pct_increase, which is the insider's holdings change.
+ */
+export function returnsLine(s: SignalItem): string | null {
+  const r = s.returns;
+  if (!r || r.horizons.length === 0) return null;
+  const parts = [...r.horizons].sort((a, b) => a.days - b.days).map((h) => horizonText(h, r.benchmark));
+  return `Price return after filing: ${parts.join(" · ")}`;
 }
 
 /** True when trailing EPS is zero or negative, so P/E has no meaning. */
@@ -158,14 +200,14 @@ export function signalText(s: SignalItem, explainScore = false): string {
   const pct = s.new_position ? "New position" : s.pct_increase === null ? "holdings change unknown" : `holdings +${oneDecimal(s.pct_increase)}%`;
   const badges = s.badges.length > 0 ? ` [${s.badges.join(", ")}]` : "";
   const who = s.insiders.join(" and ");
-  const valuation = valuationLine(s);
+  const extra = [valuationLine(s), returnsLine(s)].filter(Boolean);
   const sold = s.sold_same_day_shares ? sharesText(s.sold_same_day_shares) : "the same shares";
   const did = s.round_trip
     ? `ROUND TRIP, not a buy: bought ${sharesText(s.shares)} (${dollars(s.value_usd)}) and sold ${sold} the same day`
     : `bought ${dollars(s.value_usd)}, ${pct}`;
   const own = s.round_trip ? `insider trades of ${s.ticker ?? "this issuer"}'s own shares` : ownSharesText(s.ticker);
   const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${own}; ${who}, ${roleText(s.role)}, ${did}, on ${s.txn_date}, filed ${s.filed_at}, ${explainScore ? scoreText(s) : `score ${s.score}`}${badges}${heldText(s.held_via)}`;
-  return valuation ? `${line}\n  ${valuation}` : line;
+  return [line, ...extra].join("\n  ");
 }
 
 /**
