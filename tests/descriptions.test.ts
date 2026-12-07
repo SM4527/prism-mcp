@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { connectClient } from "./helpers.js";
 
-const NOT_SINGLE_TICKER = "Not for a single ticker";
+const NOT_SINGLE_TICKER = "Not for single tickers";
 
 let client: Client;
 let descriptions: Record<string, string>;
@@ -30,7 +30,7 @@ describe("tool descriptions", () => {
   });
 
   it("front-load the routing words", () => {
-    expect(descriptions.folioprism_prism_view).toMatch(/^Whole-portfolio/);
+    expect(descriptions.folioprism_prism_view).toMatch(/^Compares the whole portfolio/);
     expect(descriptions.signalprism_ticker).toMatch(/^One ticker:/);
   });
 });

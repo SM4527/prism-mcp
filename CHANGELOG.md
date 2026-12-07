@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- Clearer tool descriptions: each FolioPrism tool says when to use it and which tool to use instead; no cross-app tool references. No schema or output changes.
+
 ## 0.8.0
 
 - `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` show SignalPrism's past price returns, one line per signal: `Price return after filing: 30d +6.1% vs SPY +1.9% (+4.2 pp) · 90d not yet (2026-11-12)`. Pending horizons say when they mature (or that they wait for the first close after the filing); unavailable ones give the reason in words. A signal with no returns shows no line.

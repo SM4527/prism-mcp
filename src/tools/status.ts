@@ -107,7 +107,7 @@ export function registerStatus(server: McpServer, ctx: ToolContext): void {
     {
       title: "Prism status",
       description:
-        "Shows which Prism apps are configured and reachable, whether each points at the sample or personal stack, which tools are enabled, and the detail level.",
+        "Shows which Prism apps are configured and reachable, whether each points at the sample or personal stack, which tools are enabled, and the detail level. If enabled, signalprism_status gives SignalPrism's polling health and folioprism_data_quality gives FolioPrism's data freshness.",
       inputSchema: {},
       outputSchema: StatusOutput,
     },
