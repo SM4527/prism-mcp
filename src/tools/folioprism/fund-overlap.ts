@@ -45,7 +45,7 @@ export function registerFundOverlap(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism fund overlap",
       description:
-        "Stocks from the Top 50 stock intersection that two held funds both own, with each fund's weight in that stock and the percent of the portfolio it adds. " +
+        "Stocks from the Top 50 stock intersection that two held funds both own, with each fund's weight in that stock and the percent of the portfolio it adds. Use to check whether two funds you hold duplicate each other. Needs fundA and fundB (tickers of held funds; a stock ticker is rejected) and an optional limit (1-50, default 10). " +
         DATA_NOTICE,
       inputSchema: {
         fundA: z.string().min(1),

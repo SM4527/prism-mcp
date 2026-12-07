@@ -89,7 +89,7 @@ export function registerSummary(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism summary",
       description:
-        "Portfolio name, benchmark, price time, each holding's weight in percent (null when unpriced; dollar values and the total only when the detail level is full), top-10 look-through stock concentration, and stale or unpriced tickers. " +
+        "Whole-portfolio snapshot: portfolio name, benchmark, price time, each holding's weight in percent (null when unpriced; dollar values and the total only when the detail level is full), top-10 look-through stock concentration, and stale or unpriced tickers. Use this first for \"what's in my portfolio?\". For the ranked list of biggest underlying stocks use folioprism_top_stocks; for one named stock use folioprism_stock_exposure; for a comparison against the benchmark use folioprism_prism_view. " +
         DATA_NOTICE,
       inputSchema: {
         mergeShareClasses: z.boolean().optional().describe(MERGE_SHARE_CLASSES_HELP),
