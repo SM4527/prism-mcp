@@ -6,6 +6,8 @@
 [![ci](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
 
+**No need to clone:** `npx -y @smnpm1/prism-mcp --demo` runs it on bundled sample data. To connect your own FolioPrism/SignalPrism, see [docs/SETUP.md](docs/SETUP.md) (or [llms-install.md](llms-install.md) for AI agents).
+
 **Ask an AI assistant about your own portfolio and insider buys. With a local model, nothing leaves your machine.**
 
 Prism MCP is a read-only MCP server that connects LM Studio, Claude Desktop or any MCP client to your self-hosted [FolioPrism](https://github.com/SM4527/folioprism) (portfolio look-through) and [SignalPrism](https://github.com/SM4527/signalprism) (SEC Form 4 insider buys). It runs on your machine, talks only to loopback addresses, and returns percentages, not dollar amounts, by default.
