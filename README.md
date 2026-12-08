@@ -1,9 +1,9 @@
 # Prism MCP
 
-[![npm](https://img.shields.io/npm/v/@smnpm1/prism-mcp?logo=npm&color=red)](https://www.npmjs.com/package/@smnpm1/prism-mcp)
+[![npm](https://img.shields.io/badge/npm-%40smnpm1%2Fprism--mcp-red?logo=npm)](https://www.npmjs.com/package/@smnpm1/prism-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.SM4527%2Fprism--mcp-blue)](https://registry.modelcontextprotocol.io/?q=io.github.SM4527%2Fprism-mcp)
 [![SM4527/prism-mcp MCP server](https://glama.ai/mcp/servers/SM4527/prism-mcp/badges/score.svg)](https://glama.ai/mcp/servers/SM4527/prism-mcp)
-[![ci](https://img.shields.io/github/actions/workflow/status/SM4527/prism-mcp/ci.yml?branch=main&label=ci&logo=github)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
+[![ci](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
 
 **Ask an AI assistant about your own portfolio and insider buys. With a local model, nothing leaves your machine.**
