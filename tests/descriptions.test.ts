@@ -31,6 +31,18 @@ describe("tool descriptions", () => {
 
   it("front-load the routing words", () => {
     expect(descriptions.folioprism_prism_view).toMatch(/^Compares the whole portfolio/);
-    expect(descriptions.signalprism_ticker).toMatch(/^One ticker:/);
+    expect(descriptions.signalprism_ticker).toMatch(/^Only the full 12-month insider history/);
+    expect(descriptions.signalprism_recent).toMatch(/^Recent signals across all watched companies, with no ticker filter; for one named ticker use signalprism_ticker\./);
+    expect(descriptions.signalprism_ticker).toContain("Use this instead of prism_ticker_overview when the user asks for every buy, plan buys, or the full history of one ticker.");
+    expect(descriptions.folioprism_stock_exposure).toMatch(/^Only how much of one stock you own/);
+    expect(descriptions.prism_ticker_overview).toMatch(/^Default for any single-ticker question/);
+  });
+
+  it("describe every input", async () => {
+    const { tools } = await client.listTools();
+    for (const tool of tools) {
+      const properties = (tool.inputSchema.properties ?? {}) as Record<string, { description?: string }>;
+      for (const [input, schema] of Object.entries(properties)) expect(schema.description, `${tool.name}.${input}`).toBeTruthy();
+    }
   });
 });

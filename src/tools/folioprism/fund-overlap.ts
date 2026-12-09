@@ -48,9 +48,9 @@ export function registerFundOverlap(server: McpServer, ctx: ToolContext): void {
         "Stocks from the Top 50 stock intersection that two held funds both own, with each fund's weight in that stock and the percent of the portfolio it adds. Use to check whether two funds you hold duplicate each other. Needs fundA and fundB (tickers of held funds; a stock ticker is rejected) and an optional limit (1-50, default 10). " +
         DATA_NOTICE,
       inputSchema: {
-        fundA: z.string().min(1),
-        fundB: z.string().min(1),
-        limit: z.number().int().min(1).max(50).default(10).describe("How many shared stocks to list, 1-50."),
+        fundA: z.string().min(1).describe('Ticker of a fund you hold, e.g. "VTI". Case-insensitive. Must be a held fund, not a stock.'),
+        fundB: z.string().min(1).describe('Ticker of a second held fund, e.g. "QQQ". Case-insensitive.'),
+        limit: z.number().int().min(1).max(50).default(10).describe("Number of stocks to return, 1-50 (default 10), e.g. 25."),
       },
       outputSchema: Output,
     },

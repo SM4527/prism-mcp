@@ -20,7 +20,7 @@ export function registerClusters(server: McpServer, ctx: ToolContext): void {
         " " +
         SIGNAL_NOTICE,
       inputSchema: {
-        days: z.number().int().positive().optional().describe("Window ended within this many days; SignalPrism sets the default."),
+        days: z.number().int().positive().optional().describe("Look-back window in days, e.g. 30. Omit to use SignalPrism's default."),
       },
       outputSchema: ClustersResponse.shape,
     },

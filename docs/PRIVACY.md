@@ -10,7 +10,7 @@ Small local models can add details that aren't in the tool's answer. Expand the 
 
 | Level | Tools return | Use with |
 |---|---|---|
-| `percent` (default) | Percentages, tickers and names. No dollar amounts, no portfolio total | Any client |
+| `percent` (default) | Percentages, tickers and names. No dollar values of your holdings, no portfolio total. SignalPrism still shows public insider purchase amounts from SEC filings | Any client |
 | `full` | Adds dollar values (`valueUsd`, the yearly fee in `folioprism_prism_view`) and the portfolio total (`totalUsd` in `folioprism_summary`) | Local models only |
 
 **Sample vs. personal stack.** The sample stack (FolioPrism `:8420`, SignalPrism `:8500`) is the built-in default and needs no config file. A personal stack runs on ports of your own choice and needs an external config file; set `detail: "full"` only there.

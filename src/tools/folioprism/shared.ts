@@ -12,7 +12,7 @@ export const DIRECT_HOLDING = "Direct Holding";
 export const TOP_50_NOTE = "Only the Top 50 stock intersection is covered; smaller positions are not included.";
 
 export const MERGE_SHARE_CLASSES_HELP =
-  "Leave false unless the user explicitly asks to merge share classes, e.g. GOOG and GOOGL as one company.";
+  "Leave false unless the user explicitly asks to merge share classes, e.g. GOOG and GOOGL as one company. Default false.";
 
 export const MERGED_NOTE = "Share classes merged (e.g. GOOG + GOOGL counted together).";
 
