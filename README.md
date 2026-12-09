@@ -1,6 +1,7 @@
 # Prism MCP
 
-[![npm](https://img.shields.io/badge/npm-%40smnpm1%2Fprism--mcp-red?logo=npm)](https://www.npmjs.com/package/@smnpm1/prism-mcp)
+[![npm](https://img.shields.io/npm/v/@smnpm1/prism-mcp)](https://www.npmjs.com/package/@smnpm1/prism-mcp)
+[![npm downloads](https://img.shields.io/npm/dt/@smnpm1/prism-mcp?label=npm%20downloads)](https://www.npmjs.com/package/@smnpm1/prism-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.SM4527%2Fprism--mcp-blue)](https://registry.modelcontextprotocol.io/?q=io.github.SM4527%2Fprism-mcp)
 [![SM4527/prism-mcp MCP server](https://glama.ai/mcp/servers/SM4527/prism-mcp/badges/score.svg)](https://glama.ai/mcp/servers/SM4527/prism-mcp)
 [![ci](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
