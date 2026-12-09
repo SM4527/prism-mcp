@@ -13,7 +13,7 @@
 
 Prism MCP is a read-only MCP server that connects LM Studio, Claude Desktop or any MCP client to your self-hosted [FolioPrism](https://github.com/SM4527/folioprism) (portfolio look-through) and [SignalPrism](https://github.com/SM4527/signalprism) (SEC Form 4 insider buys). It runs on your machine, talks only to loopback addresses, and returns percentages, not dollar amounts, by default.
 
-<img src="docs/screenshots/overview-acmr.png" alt="LM Studio answering: What do I know about ACMR? with one prism_ticker_overview call" width="640">
+![LM Studio answering: What do I know about ACMR? with one prism_ticker_overview call](docs/screenshots/overview-acmr.png)
 
 *One question, one tool call: holdings, insider buys, cluster and valuation for a ticker. Sample data.*
 
@@ -55,7 +55,7 @@ To use it from a chat app, add it to LM Studio (local, recommended for real data
 
 ![SignalPrism Demo](docs/signalprism-demo.gif)
 
-<img src="docs/screenshots/overview-cat.png" alt="prism_ticker_overview for CAT, a stock held beyond the Top 50 via funds" width="640">
+![prism_ticker_overview for CAT, a stock held beyond the Top 50 via funds](docs/screenshots/overview-cat.png)
 
 </details>
 
