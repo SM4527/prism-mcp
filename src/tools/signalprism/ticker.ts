@@ -15,7 +15,7 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     {
       title: "SignalPrism one ticker",
       description:
-        "One ticker: the tool for \"valuation for <TICKER>\" and for insider buys and clusters of a named stock, including funds and foreign issuers. Covers the last 12 months, including plan buys flagged by a plan badge, and its clusters. For any single-ticker question, use prism_ticker_overview first. " +
+        "Only the full 12-month insider history for one ticker: every buy including plan buys (flagged by a plan badge), all clusters, and per-filing valuation and returns; funds and foreign issuers are accepted. Use after prism_ticker_overview when the full history is needed. " +
         HOLDINGS_NOTICE +
         " " +
         VALUATION_NOTICE +

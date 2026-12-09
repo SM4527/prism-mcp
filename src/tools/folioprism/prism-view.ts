@@ -74,7 +74,7 @@ export function registerPrismView(server: McpServer, ctx: ToolContext): void {
         "Compares the whole portfolio with its benchmark across allocation, style box, sectors, regions, valuation, fees (expense ratio, and the yearly fee in dollars when the detail level is full) and bonds. Use for \"how is my portfolio different from the benchmark?\"; the optional section input limits it to one part. Not for single tickers; use prism_ticker_overview for those, or folioprism_stock_exposure for your exposure to one stock. " +
         "Values are percentages except valuation ratios, market cap in millions and bond years. " +
         DATA_NOTICE,
-      inputSchema: { section: z.enum(SECTION_NAMES).optional().describe("One section; all sections when omitted.") },
+      inputSchema: { section: z.enum(SECTION_NAMES).optional().describe('Return only this section, e.g. "sectors". Omit to get all seven sections.') },
       outputSchema: Output,
     },
     async ({ section }) => {

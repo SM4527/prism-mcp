@@ -45,7 +45,7 @@ export function registerStockExposure(server: McpServer, ctx: ToolContext): void
     {
       title: "FolioPrism stock exposure",
       description:
-        "Exposure to ONE named stock: total look-through percent of the portfolio, how much each fund contributes, and its rank. Requires a ticker; returns found: false when the stock is not held. For the top-N list use folioprism_top_stocks; for insider buys, valuation and returns on a ticker use prism_ticker_overview. Stocks beyond the Top 50 need FolioPrism 1.5.0 or newer; older versions report them as outside the Top 50. " +
+        "Only how much of one stock you own and which funds it comes from: total look-through percent of the portfolio, each fund's contribution, and its rank. Requires a ticker; returns found: false when the stock is not held. For the top-N list use folioprism_top_stocks; for insider buys, valuation and returns on a ticker use prism_ticker_overview. Stocks beyond the Top 50 need FolioPrism 1.5.0 or newer; older versions report them as outside the Top 50. " +
         DATA_NOTICE,
       inputSchema: { ticker: TickerInput },
       outputSchema: Output,

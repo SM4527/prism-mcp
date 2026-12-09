@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2
+
+- Input descriptions: every tool input now gives its format, default and an example.
+- Single-ticker tools: prism_ticker_overview, folioprism_stock_exposure and signalprism_ticker each state one job up front.
+- prism_status percent-mode notice now says no dollar values of your holdings are included (SignalPrism still shows public insider purchase amounts).
+- No schema type or output-shape changes. npm page picks up the current README.
+
 ## 0.8.1
 
 - Clearer tool descriptions: each FolioPrism tool says when to use it and which tool to use instead; no cross-app tool references. No schema or output changes.

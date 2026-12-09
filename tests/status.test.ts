@@ -74,7 +74,7 @@ describe("prism_status", () => {
 
   it("states the percent detail level and where results go", async () => {
     const result = await status({ baseUrl: SAMPLE_URL, enabled: false });
-    expect(result.text).toContain("Detail: percent. No dollar amounts or portfolio total are included.");
+    expect(result.text).toContain("Detail: percent. No dollar values of your holdings or portfolio total are included. SignalPrism results still show public insider purchase amounts from SEC filings.");
     expect(result.text).toContain(
       "Tool results go to whichever AI app is connected. With a cloud app they leave this machine.",
     );

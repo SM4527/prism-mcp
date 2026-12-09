@@ -26,17 +26,17 @@ export function registerRecent(server: McpServer, ctx: ToolContext): void {
         " " +
         SIGNAL_NOTICE,
       inputSchema: {
-        days: z.number().int().positive().optional().describe("Filed within this many days; SignalPrism sets the default."),
-        minScore: z.number().int().min(0).optional().describe("Lowest score to include."),
-        role: z.enum(ROLES).optional().describe("Only this insider role."),
-        heldOnly: z.boolean().optional().describe("Only stocks the user holds now."),
+        days: z.number().int().positive().optional().describe("Look-back window in days, e.g. 30. Omit to use SignalPrism's default."),
+        minScore: z.number().int().min(0).optional().describe("Lowest score to include, e.g. 5. Scores are points with no fixed maximum."),
+        role: z.enum(ROLES).optional().describe('Only this insider role, e.g. "CEO".'),
+        heldOnly: z.boolean().optional().describe("true = only stocks you hold now (directly or via funds). Default false."),
         watchedOnly: z
           .boolean()
           .optional()
           .describe(
             "Default true: only companies currently on the watch list. False also includes companies removed from it.",
           ),
-        includePlan: z.boolean().optional().describe("Include plan buys. Leave false unless the user asks."),
+        includePlan: z.boolean().optional().describe("Include plan buys. Leave false unless the user asks. Plan buys are 10b5-1, ESPP, DRIP, 401(k). Default false."),
       },
       outputSchema: SignalsResponse.shape,
     },

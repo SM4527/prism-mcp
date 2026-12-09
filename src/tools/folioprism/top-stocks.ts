@@ -52,7 +52,7 @@ export function registerTopStocks(server: McpServer, ctx: ToolContext): void {
       description:
         "Ranked list of the largest underlying stock exposures after looking through every fund, highest first, each with its percent of the portfolio and the contribution from each fund or direct holding. Takes an optional limit (1-50, default 10). Use for \"what do I own the most of?\". For one named stock use folioprism_stock_exposure; for per-holding weights use folioprism_summary. " +
         DATA_NOTICE,
-      inputSchema: { limit: z.number().int().min(1).max(50).default(10).describe("How many stocks, 1-50.") },
+      inputSchema: { limit: z.number().int().min(1).max(50).default(10).describe("Number of stocks to return, 1-50 (default 10), e.g. 25.") },
       outputSchema: Output,
     },
     async ({ limit }) => {

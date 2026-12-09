@@ -15,7 +15,7 @@ export const CLOUD_NOTICE =
   "Tool results go to whichever AI app is connected. With a cloud app they leave this machine.";
 
 export const DETAIL_TEXT = {
-  percent: "Detail: percent. No dollar amounts or portfolio total are included.",
+  percent: "Detail: percent. No dollar values of your holdings or portfolio total are included. SignalPrism results still show public insider purchase amounts from SEC filings.",
   full: "Detail: full. Dollar amounts are included; use only with a local AI app.",
 };
 
