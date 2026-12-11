@@ -29,6 +29,10 @@ npx @modelcontextprotocol/inspector npx -y @smnpm1/prism-mcp --demo
 
 In the Inspector, call `prism_status`, then `prism_ticker_overview` with `AAPL` (look-through exposure across funds) and with `ACMR` (insider buys, cluster, valuation). Every answer starts with a DEMO DATA line.
 
+Or add the demo to Cursor (Grok Build) in one click (needs Node 24+):
+
+[![Try the prism-mcp demo in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=prism-mcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBzbW5wbTEvcHJpc20tbWNwIiwiLS1kZW1vIl19)
+
 To run against your own apps, see [docs/SETUP.md](docs/SETUP.md) (FolioPrism's sample stack, or a from-source build).
 
 To use it from a chat app, add it to LM Studio (local, recommended for real data) or Claude Desktop: [docs/SETUP.md](docs/SETUP.md).
