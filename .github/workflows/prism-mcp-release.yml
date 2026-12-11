@@ -57,6 +57,23 @@ jobs:
             console.log(`Tag v${tag} matches package.json and server.json.`);
           '
 
+      # Release body = this version's CHANGELOG section (GitHub's PR list is
+      # appended below it). Runs before publishing so a missing entry stops early.
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '
+            { sub(/\r$/, "") }
+            $0 == "## " v || index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md | sed '/./,$!d' > "$RUNNER_TEMP/release-notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"; then
+            echo "CHANGELOG.md has no '## $V' section (or it is empty)." >&2
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/release-notes.md"
+
       # Same steps and order as ci.yml.
       - run: npm ci
       - run: npm run build
@@ -113,8 +130,15 @@ jobs:
           tar xzf "$archive" mcp-publisher
           rm -f "$archive" "$archive.sigstore.json"
 
+      # Skipped when the registry already lists this version (safe re-runs).
       - name: Publish to MCP Registry
         run: |
+          V="${GITHUB_REF_NAME#v}"
+          if curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=SM4527/prism-mcp" \
+              | jq -e --arg v "$V" '.servers[] | select(.server.version == $v)' >/dev/null; then
+            echo "MCP Registry already has $V; skipping publish."
+            exit 0
+          fi
           ./mcp-publisher validate
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
@@ -122,4 +146,5 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          body_path: ${{ runner.temp }}/release-notes.md
           generate_release_notes: true
