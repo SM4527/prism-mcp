@@ -1,5 +1,5 @@
 { "name": "@smnpm1/prism-mcp",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "mcpName": "io.github.SM4527/prism-mcp",
   "description": "Read-only MCP server that answers questions about your own Prism apps, starting with FolioPrism and SignalPrism.",
   "license": "MIT",
