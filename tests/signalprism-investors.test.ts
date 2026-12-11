@@ -75,6 +75,17 @@ describe("investor tools", () => {
     expect(text).toContain("Carl Icahn (icahn)");
   });
 
+  it("signalprism_investor sends a known ticker to signalprism_ticker", async () => {
+    const { text, isError } = await callTool(client, "signalprism_investor", { investor: "bfld" });
+    expect(isError).toBe(true);
+    expect(text).toBe("BFLD looks like a stock ticker. Use signalprism_ticker with ticker BFLD to see which big investors hold it.");
+  });
+
+  it("signalprism_investor keeps the not-followed answer for an unknown ticker-shaped name", async () => {
+    const { text } = await callTool(client, "signalprism_investor", { investor: "ZZZZ" });
+    expect(text).toContain('does not follow an investor called "ZZZZ"');
+  });
+
   it("signalprism_investor lists the candidates when a name is ambiguous", async () => {
     fake.bodies["m10/investors"] = JSON.stringify(m10("investors"));
     const { text, isError } = await callTool(client, "signalprism_investor", { investor: "a" });
@@ -108,6 +119,8 @@ describe("investor tools", () => {
     expect(tools.signalprism_investors).toContain('"which big investors are active?"');
     expect(tools.signalprism_investors).toContain("use signalprism_investor;");
     for (const name of ["signalprism_investor", "signalprism_investors"]) expect(tools[name]).toContain("not recommendations");
+    expect(tools.signalprism_investor).toContain('Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker.');
+    for (const name of ["signalprism_ticker", "signalprism_recent", "prism_ticker_overview"]) expect(tools[name], name).toContain("which big investors hold it");
   });
 });
 

@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import * as z from "zod";
+import { NotFoundError } from "../../http.js";
 import { InvestorResponse, type InvestorsResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
@@ -23,12 +24,30 @@ function choices(investors: Followed[]): string {
   return investors.map((i) => `${i.displayName} (${i.slug})`).join(", ");
 }
 
+const TICKER_SHAPE = /^[A-Za-z]{1,5}(\.[A-Za-z])?$/;
+
+/** True when the name looks like a ticker that SignalPrism tracks. */
+async function isKnownTicker(ctx: ToolContext, name: string): Promise<boolean> {
+  if (!TICKER_SHAPE.test(name)) return false;
+  try {
+    await ctx.signalprism.ticker(name.toUpperCase());
+    return true;
+  } catch (error) {
+    if (error instanceof NotFoundError) return false;
+    throw error;
+  }
+}
+
+function error(text: string) {
+  return { isError: true, content: [{ type: "text" as const, text }] };
+}
+
 function notFound(name: string, followed: Followed[], candidates: Followed[]) {
   const text =
     candidates.length > 1
       ? `"${name}" matches ${candidates.length} followed investors: ${choices(candidates)}. Ask again with one of these names.`
       : `SignalPrism does not follow an investor called "${name}". Followed investors: ${choices(followed)}.`;
-  return { isError: true, content: [{ type: "text" as const, text }] };
+  return error(text);
 }
 
 function f13Lines(f13: NonNullable<InvestorResponse["f13"]>): string[] {
@@ -47,7 +66,7 @@ export function registerInvestor(server: McpServer, ctx: ToolContext): void {
     {
       title: "SignalPrism one followed investor",
       description:
-        'Everything about one named big investor: stake filings timeline, Form 4 trades, top holdings from the latest 13F and excluded issuers. Use it when the question names an investor, such as "what has Icahn filed lately?" or "what does Pershing hold?". For "which big investors are active?" use signalprism_investors; for one ticker use signalprism_ticker. ' +
+        'Everything about one named big investor: stake filings timeline, Form 4 trades, top holdings from the latest 13F and excluded issuers. Use it when the question names an investor, such as "what has Icahn filed lately?" or "what does Pershing hold?". Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker. For "which big investors are active?" use signalprism_investors; for one ticker use signalprism_ticker. ' +
         FILING_WORDS +
         " " +
         SIGNAL_NOTICE,
@@ -59,6 +78,10 @@ export function registerInvestor(server: McpServer, ctx: ToolContext): void {
     async ({ investor }) => {
       const followed = (await ctx.signalprism.investors(1)).investors;
       const { match, candidates } = findInvestor(followed, investor);
+      if (!match && candidates.length === 0 && (await isKnownTicker(ctx, investor.trim()))) {
+        const symbol = investor.trim().toUpperCase();
+        return error(`${symbol} looks like a stock ticker. Use signalprism_ticker with ticker ${symbol} to see which big investors hold it.`);
+      }
       if (!match) return notFound(investor, followed, candidates);
       const r = await ctx.signalprism.investor(match.slug);
       const head = `${r.displayName}${r.style ? ` (${r.style})` : ""}: ${plural(r.stakes.length, "stake filing")}, ${plural(r.trades.length, "Form 4 trade")}${r.enabled ? "" : ", currently switched off in SignalPrism"}.`;
