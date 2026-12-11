@@ -1,4 +1,5 @@
-{ "name": "@smnpm1/prism-mcp",
+{
+  "name": "@smnpm1/prism-mcp",
   "version": "0.9.0",
   "mcpName": "io.github.SM4527/prism-mcp",
   "description": "Read-only MCP server that answers questions about your own Prism apps, starting with FolioPrism and SignalPrism.",
@@ -36,13 +37,17 @@
     "demo",
     "config.example.json"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
     "lint": "eslint .",
     "privacy-scan": "node scripts/privacy-scan.mjs",
     "prepare": "node scripts/prepare.mjs",
-    "prepublishOnly": "npm run build && npm test && npm run lint && npm run privacy-scan"
+    "prepublishOnly": "npm run build && npm test && npm run lint && npm run privacy-scan",
+    "version": "node scripts/sync-server-version.mjs && git add server.json"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

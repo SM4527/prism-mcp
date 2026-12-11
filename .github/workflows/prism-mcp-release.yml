@@ -1,0 +1,125 @@
+name: prism-mcp release
+
+# On a v* tag: publishes @smnpm1/prism-mcp to npm with OIDC trusted publishing
+# (no NPM_TOKEN), publishes server.json to the official MCP Registry with GitHub
+# OIDC (no registry token), then creates the GitHub Release.
+# The npm trusted publisher must name this file: prism-mcp-release.yml.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # create the GitHub Release
+  id-token: write # OIDC token for npm trusted publishing, provenance and the MCP Registry
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PACKAGE: "@smnpm1/prism-mcp"
+      # Pinned on purpose; bump deliberately (the docs warn against releases/latest).
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+
+      # No dependency cache here on purpose: a publishing job should not restore
+      # a cache that other workflows can write to.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+
+      # Trusted publishing needs npm CLI 11.5.1 or later.
+      - name: Update npm
+        run: |
+          npm install -g npm@latest
+          npm --version
+
+      - name: Check tag matches package.json and server.json
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const tag = process.env.GITHUB_REF_NAME.replace(/^v/, "");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+            const server = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            const found = { "package.json": pkg, "server.json version": server.version };
+            server.packages.forEach((p, i) => { found[`server.json packages[${i}].version`] = p.version; });
+            const bad = Object.entries(found).filter(([, v]) => v !== tag);
+            if (bad.length) {
+              console.error(`Tag v${tag} does not match: ` + bad.map(([k, v]) => `${k}=${v}`).join(", "));
+              process.exit(1);
+            }
+            console.log(`Tag v${tag} matches package.json and server.json.`);
+          '
+
+      # Same steps and order as ci.yml.
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      - run: npm run privacy-scan
+
+      # NODE_AUTH_TOKEN is deliberately not set: npm exchanges the GitHub OIDC
+      # token for a short-lived publish token (trusted publishing).
+      # Skipped when this version is already on npm, so a re-run after a later
+      # step fails (MCP Registry, GitHub Release) can carry on.
+      - name: Publish to npm
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          if npm view "$PACKAGE@$V" version >/dev/null 2>&1; then
+            echo "$PACKAGE@$V is already on npm; skipping publish."
+          else
+            npm publish --provenance --access public
+          fi
+
+      # The registry checks that the npm package exists and that its mcpName
+      # matches server.json, so wait until npm serves the new version.
+      - name: Wait for npm to serve the new version
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 30); do
+            if [ "$(npm view "$PACKAGE@$V" mcpName --prefer-online 2>/dev/null)" = "io.github.SM4527/prism-mcp" ]; then
+              echo "npm serves $PACKAGE@$V with mcpName."
+              exit 0
+            fi
+            echo "Not visible yet (attempt $i/30); waiting 10s."
+            sleep 10
+          done
+          echo "$PACKAGE@$V not visible on npm after 5 minutes." >&2
+          exit 1
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Publish to MCP Registry
+        run: |
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
