@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- Releases now publish to npm (trusted publishing with provenance) and the MCP Registry from GitHub Actions. No server changes.
+
 ## 0.9.0
 
 - New tools `signalprism_investors` (which followed big investors are active) and `signalprism_investor` (one investor by slug or name, case-insensitive, a unique part such as "icahn" works; an unknown or ambiguous name lists the choices).
