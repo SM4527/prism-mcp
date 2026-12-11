@@ -103,6 +103,10 @@ Prism MCP is a personal analysis tool, not investment advice. Data comes from yo
 
 Plan, code and tests written in milestone sessions with Claude Code, each milestone reviewed before commit.
 
+## Feedback
+
+Tried `--demo` or connected your own FolioPrism/SignalPrism? [Open an issue](https://github.com/SM4527/prism-mcp/issues/new/choose) to report a bug, tell us which local model and client worked for you (for example Qwen3 4B in LM Studio), or ask for a feature. Please leave out your own holdings and amounts; `--demo` output is fine to paste.
+
 If Prism MCP is useful to you, a ⭐ helps others find it.
 
 ## License
