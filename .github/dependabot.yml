@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # npm: Dependabot has no "every other week" interval, so this runs weekly on
+  # Mondays. Dev dependencies are grouped into one PR; at most 5 open PRs.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      development:
+        dependency-type: "development"
+
+  # GitHub Actions used in .github/workflows. "monthly" runs on the 1st of each
+  # month (Dependabot only honours "day" for weekly schedules).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "America/Chicago"
+    commit-message:
+      prefix: "chore(ci)"
