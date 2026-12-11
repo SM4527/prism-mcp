@@ -55,3 +55,12 @@ Plan: `.notes/EXPOSURE_PLAN.md` section 5.
 - Tool descriptions say these are past price returns from the first close after filing, dividends excluded, not predictions.
 - Errors still return `isError`; a missing `returns` is not an error.
 - Refresh `.notes/contract` after the change. Claude Code never pushes or tags; the user does.
+
+## SignalPrism followed investors (M10)
+
+- **Acceptance patch (before the SignalPrism release):** schemas accept the new optional, nullable fields exactly as in `.notes/contract-m10.md` (signal fields such as `source`, `investor_id`, `superinvestor`; ticker `investors`, entries may carry `excluded: true`; status `investors` including `unresolvedExclusions`; signals `filters.source`). Copy those shapes into `.notes/contract`. Display nothing yet. Tests use the captured fixtures in `fixtures/signalprism/m10/`, and every existing fixture must still validate.
+- **Display minor (after SignalPrism is tagged):** recapture fixtures and demo data from the SignalPrism sample stack only. New tools `signalprism_investors` (`days?`) and `signalprism_investor` (slug or display name, matched case-insensitively). `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` add a "Superinvestor-held (names, basis)" line and a short Big investors summary when present; excluded pairs say "excluded (controlled company)".
+- Plain words: "13D" → "activist stake filing (over 5%)"; "13G" → "passive stake filing (over 5%)"; "13F" → "quarterly holdings report of US-listed stocks, up to 45 days old". Tool descriptions say these are past positions from public filings, not recommendations.
+- Schemas follow the portability rules (nullable as `anyOf`, free-form objects as `additionalProperties: true`); MCP Inspector shows no ⚠.
+- Errors still return `isError`; missing investor fields are not errors.
+- Refresh `.notes/contract` after the change. Release per the runbook (GitHub, npm, MCP Registry). Claude Code never pushes, tags or publishes; the user does.
