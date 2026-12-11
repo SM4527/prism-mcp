@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3
+
+- Accepts SignalPrism 0.6.0 investor fields; no display changes.
+
 ## 0.8.2
 
 - Input descriptions: every tool input now gives its format, default and an example.

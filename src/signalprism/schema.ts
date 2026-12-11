@@ -69,6 +69,53 @@ export const Returns = z.strictObject({
   horizons: z.array(ReturnsHorizon),
 });
 
+/**
+ * Followed-investor shapes added in SignalPrism 0.6.0; accepted, not shown yet. Loose objects with the
+ * contract's fields typed, so a later SignalPrism tweak never breaks parsing. Open-ended values are plain strings.
+ */
+export const Superinvestor = z.looseObject({ investors: z.array(z.string()), basis: z.string() });
+
+const Issuer = z.looseObject({
+  cik: z.string().nullable(),
+  ticker: z.string().nullable(),
+  name: z.string().nullable(),
+  onWatchlist: z.boolean(),
+  heldVia: z.string().nullable(),
+});
+
+export const Trade = z.looseObject({
+  accession: z.string(),
+  issuer: Issuer,
+  ownerName: z.string(),
+  side: z.string(),
+  txnDate: z.string().nullable(),
+  filedAt: z.string(),
+  shares: z.string(),
+  price: z.string(),
+  valueUsd: z.string(),
+  plan10b51: z.boolean(),
+  excluded: z.boolean(),
+  secUrl: z.string(),
+});
+
+export const BigInvestor = z.looseObject({
+  slug: z.string(),
+  displayName: z.string(),
+  excluded: z.boolean(),
+  stake: z
+    .looseObject({
+      formType: z.string(),
+      stakePct: z.string(),
+      prevStakePct: z.string().nullable(),
+      filedAt: z.string(),
+      eventDate: z.string().nullable(),
+      secUrl: z.string(),
+    })
+    .nullable(),
+  f13: z.looseObject({ period: z.string(), shares: z.string(), valueUsd: z.string() }).nullable(),
+  trades: z.array(Trade),
+});
+
 export const SignalItem = z.strictObject({
   ticker: z.string().nullable(),
   company: z.string().nullable(),
@@ -96,6 +143,10 @@ export const SignalItem = z.strictObject({
   enrichment: Enrichment.nullable().optional(),
   /** Added in SignalPrism 0.5.0; null when the signal is not eligible. */
   returns: Returns.nullable().optional(),
+  /** Added in SignalPrism 0.6.0; accepted, not shown yet. */
+  source: z.string().optional(),
+  investor_id: z.number().int().nullable().optional(),
+  superinvestor: Superinvestor.nullable().optional(),
 });
 
 export const SignalsResponse = z.strictObject({
@@ -109,6 +160,8 @@ export const SignalsResponse = z.strictObject({
     include_plan: z.boolean(),
     /** Added in SignalPrism 0.3.2; optional so an older SignalPrism still parses. */
     include_round_trips: z.boolean().optional(),
+    /** Added in SignalPrism 0.6.0. */
+    source: z.string().optional(),
   }),
   count: z.number().int(),
   truncated: z.boolean(),
@@ -152,6 +205,8 @@ export const TickerResponse = z.strictObject({
   round_trip_count: z.number().int().optional(),
   signals: z.array(SignalItem),
   clusters: z.array(ClusterItem),
+  /** Added in SignalPrism 0.6.0; accepted, not shown yet. Null when no followed investor is involved. */
+  investors: z.array(BigInvestor).nullable().optional(),
 });
 
 export const StatusResponse = z.strictObject({
@@ -181,6 +236,16 @@ export const StatusResponse = z.strictObject({
       ok90: z.number().int(),
       pending: z.number().int(),
       unavailable: z.number().int(),
+    })
+    .optional(),
+  /** Added in SignalPrism 0.6.0; accepted, not shown yet. Counts only. */
+  investors: z
+    .looseObject({
+      followed: z.number().int(),
+      lastPollAt: z.string().nullable(),
+      unresolvedCusips: z.number().int(),
+      unresolvedExclusions: z.number().int(),
+      parseErrors: z.number().int(),
     })
     .optional(),
 });
