@@ -17,8 +17,16 @@ export function issuerText(issuer: Issuer, fallbackName?: string): string {
 
 const excludedSuffix = (excluded: boolean) => (excluded ? ` [${EXCLUDED_TEXT}]` : "");
 
+/** "older-format activist stake filing in Delta Fern Logistics Inc, details not parsed, filed 2026-08-13"; no issuer phrase when it is unknown. */
+function legacyStakeText(s: Stake): string {
+  const kind = s.formType.includes("13D") ? "activist " : s.formType.includes("13G") ? "passive " : "";
+  const known = s.issuer.name ?? s.issuer.ticker;
+  return `older-format ${kind}stake filing${known ? ` in ${issuerText(s.issuer)}` : ""}, details not parsed, filed ${s.filedAt}${excludedSuffix(s.excluded)}`;
+}
+
 /** A stake filing: "activist stake filing (over 5%): 8.3% (was 8%) in Delta Fern Logistics Inc, filed 2026-12-10". */
 export function stakeText(s: Stake): string {
+  if (s.isLegacy) return legacyStakeText(s);
   const below = s.stakePct !== null && Number(s.stakePct) < 5 ? ", now below 5%" : "";
   const size = s.stakePct === null ? "size not in the filing data" : `${s.stakePct}%${s.prevStakePct ? ` (was ${s.prevStakePct}%)` : ""}${below}`;
   return `${stakeFormWords(s.formType)}: ${size} in ${issuerText(s.issuer)}, filed ${s.filedAt}${excludedSuffix(s.excluded)}`;

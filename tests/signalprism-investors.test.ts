@@ -68,6 +68,22 @@ describe("investor tools", () => {
     expect(text).not.toMatch(/controlled company/);
   });
 
+  it("signalprism_investor words a legacy stake without an unknown issuer", async () => {
+    const { text } = await callTool(client, "signalprism_investor", { investor: "sample-activist" });
+    expect(text).toContain("older-format activist stake filing, details not parsed, filed 2026-08-13");
+    expect(text).not.toMatch(/unknown issuer|size not in the filing data/);
+  });
+
+  it("a legacy stake with a known issuer names it", async () => {
+    const body = m10("investor-sample-activist");
+    const legacy = body.stakes.find((s: Json) => s.isLegacy);
+    legacy.formType = "SC 13G";
+    legacy.issuer = { cik: null, ticker: "DFLI", name: "Delta Fern Logistics Inc", onWatchlist: false, heldVia: null };
+    fake.bodies["m10/investor-sample-activist"] = JSON.stringify(body);
+    const { text } = await callTool(client, "signalprism_investor", { investor: "sample-activist" });
+    expect(text).toContain("older-format passive stake filing in Delta Fern Logistics Inc (DFLI), details not parsed, filed 2026-08-13");
+  });
+
   it("signalprism_investor answers an unknown name with the followed investors, as an error", async () => {
     const { text, isError } = await callTool(client, "signalprism_investor", { investor: "buffett" });
     expect(isError).toBe(true);
