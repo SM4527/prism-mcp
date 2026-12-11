@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/SM4527/prism-mcp/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Setup help
+    url: https://github.com/SM4527/prism-mcp/blob/main/docs/SETUP.md
+    about: Config file, LM Studio, Claude Desktop and troubleshooting.
