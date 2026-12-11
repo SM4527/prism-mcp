@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-06 19:27 ET",
+  "as_of": "2026-12-10 22:09 ET",
   "ticker": "DNMF",
   "company": "DUNMORE FOODS CO",
   "held_via": null,
-  "since": "2025-12-06",
+  "since": "2025-12-10",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +20,8 @@
       "avg_price": "50",
       "pct_increase": "7.0588",
       "new_position": false,
-      "txn_date": "2026-10-20",
-      "filed_at": "2026-10-21",
+      "txn_date": "2026-10-27",
+      "filed_at": "2026-10-28",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -44,9 +44,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000004/999999999926000006/9999999999-26-000006-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-06 07:00 ET",
+        "as_of": "2026-12-11 07:00 ET",
         "close": "46.5",
-        "close_date": "2026-12-02",
+        "close_date": "2026-12-09",
         "dma200": "50.1515",
         "pct_vs_dma": "-7.2809",
         "high_52w": "63.04",
@@ -67,14 +67,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-10-22",
+        "baseDate": "2026-10-29",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-21",
-            "priceDate": "2026-11-20",
+            "targetDate": "2026-11-28",
+            "priceDate": "2026-11-27",
             "returnPct": "-4.7979",
             "benchmarkReturnPct": "2.1799",
             "excessPp": "-6.9778"
@@ -83,14 +83,17 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-20",
+            "targetDate": "2027-01-27",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
             "excessPp": null
           }
         ]
-      }
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
     },
     {
       "ticker": "DNMF",
@@ -105,8 +108,8 @@
       "avg_price": "52",
       "pct_increase": "20",
       "new_position": false,
-      "txn_date": "2026-07-23",
-      "filed_at": "2026-07-24",
+      "txn_date": "2026-07-30",
+      "filed_at": "2026-07-31",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -131,9 +134,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000004/999999999926000023/9999999999-26-000023-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-06 07:00 ET",
+        "as_of": "2026-12-11 07:00 ET",
         "close": "46.5",
-        "close_date": "2026-12-02",
+        "close_date": "2026-12-09",
         "dma200": "50.1515",
         "pct_vs_dma": "-7.2809",
         "high_52w": "63.04",
@@ -154,14 +157,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-07-27",
+        "baseDate": "2026-08-03",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-08-26",
-            "priceDate": "2026-08-26",
+            "targetDate": "2026-09-02",
+            "priceDate": "2026-09-02",
             "returnPct": "-1.0259",
             "benchmarkReturnPct": "2.0143",
             "excessPp": "-3.0402"
@@ -170,15 +173,19 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-10-25",
-            "priceDate": "2026-10-23",
+            "targetDate": "2026-11-01",
+            "priceDate": "2026-10-30",
             "returnPct": "1.5593",
             "benchmarkReturnPct": "-2.3615",
             "excessPp": "3.9208"
           }
         ]
-      }
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
     }
   ],
-  "clusters": []
+  "clusters": [],
+  "investors": null
 }

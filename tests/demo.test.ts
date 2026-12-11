@@ -41,6 +41,8 @@ const CALLS: [string, Record<string, unknown>][] = [
   ["signalprism_recent", {}],
   ["signalprism_clusters", {}],
   ["signalprism_ticker", { ticker: "ACMR" }],
+  ["signalprism_investors", {}],
+  ["signalprism_investor", { investor: "sample" }],
   ["signalprism_status", {}],
 ];
 
@@ -104,6 +106,15 @@ describe("demo mode", () => {
     expect((await callTool(client, "signalprism_recent", { days: 400 })).text).toMatch(/Price return after filing: 30d [+-]\d/);
   });
 
+  it("shows the investor lines and answers both investor tools from the capture", async () => {
+    const client = await demoClient();
+    expect((await callTool(client, "prism_ticker_overview", { ticker: "BFLD" })).text).toContain("Superinvestor-held (");
+    expect((await callTool(client, "signalprism_investors", { days: 400 })).text).toContain("followed investors");
+    expect((await callTool(client, "signalprism_investor", { investor: "ICAHN" })).isError).toBe(false);
+    expect((await callTool(client, "signalprism_investor", { investor: "nobody" })).isError).toBe(true);
+    expect((await callTool(client, "signalprism_status")).text).toContain("Investors: ");
+  });
+
   it("refuses --demo with --config or PRISM_MCP_CONFIG", () => {
     expect(() => loadConfig({}, ["--demo", "--config", "config.example.json"])).toThrow(/--demo can't be combined/);
     expect(() => loadConfig({ PRISM_MCP_CONFIG: "config.example.json" }, ["--demo"])).toThrow(/--demo can't be combined/);
@@ -112,11 +123,11 @@ describe("demo mode", () => {
   it("filters the signals superset by days, minScore, role, plan and round trips", async () => {
     const count = async (query: string) => ((await demoJson("", `/api/mcp/signals${query}`, OPTIONS)) as { count: number }).count;
     expect(await count("")).toBe(7);
-    expect(await count("?days=7")).toBe(1);
+    expect(await count("?days=7")).toBe(2);
     expect(await count("?days=400")).toBe(18);
     expect(await count("?days=400&includePlan=true")).toBe(20);
     expect(await count("?days=400&includeRoundTrips=true")).toBe(19);
-    expect(await count("?days=400&minScore=8")).toBe(3);
+    expect(await count("?days=400&minScore=8")).toBe(4);
     expect(await count("?days=400&role=CFO")).toBe(2);
     expect(await count("?heldOnly=true")).toBe(1);
   });

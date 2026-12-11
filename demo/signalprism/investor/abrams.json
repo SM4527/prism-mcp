@@ -1,0 +1,18 @@
+{
+  "asOf": "2026-12-10 22:09 ET",
+  "slug": "abrams",
+  "displayName": "Abrams Capital (David Abrams)",
+  "style": "deep-value",
+  "enabled": true,
+  "filers": [
+    {
+      "cik": "0001358706",
+      "label": "Abrams Capital Management, L.P."
+    }
+  ],
+  "stakes": [],
+  "trades": [],
+  "f13": null,
+  "excludedIssuers": [],
+  "unresolvedExclusions": []
+}

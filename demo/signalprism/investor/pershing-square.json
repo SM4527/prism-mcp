@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-12-10 22:09 ET",
+  "slug": "pershing-square",
+  "displayName": "Pershing Square (Bill Ackman)",
+  "style": "activist",
+  "enabled": true,
+  "filers": [
+    {
+      "cik": "0001336528",
+      "label": "Pershing Square Capital Management, L.P."
+    },
+    {
+      "cik": "0001056513",
+      "label": "William A. Ackman"
+    }
+  ],
+  "stakes": [],
+  "trades": [],
+  "f13": null,
+  "excludedIssuers": [],
+  "unresolvedExclusions": []
+}

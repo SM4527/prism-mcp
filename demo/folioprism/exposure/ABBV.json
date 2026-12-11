@@ -1,22 +1,22 @@
 {
-  "asOf": "2026-12-07T00:27:31.655Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.613Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "ABBV",
       "held": true,
-      "totalPct": "0.3152",
+      "totalPct": "0.3181",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "VTI",
-          "pct": "0.1717"
+          "pct": "0.1733"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1435"
+          "pct": "0.1448"
         }
       ],
       "inTop50": true,

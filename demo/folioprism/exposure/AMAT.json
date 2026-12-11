@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:30.839Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.152Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "AMAT",
       "held": true,
-      "totalPct": "0.6369",
+      "totalPct": "0.6328",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.3000"
+          "pct": "0.2928"
         },
         {
           "fund": "VTI",
-          "pct": "0.2217"
+          "pct": "0.2237"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1152"
+          "pct": "0.1163"
         }
       ],
       "inTop50": true,

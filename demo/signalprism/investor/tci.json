@@ -1,0 +1,18 @@
+{
+  "asOf": "2026-12-10 22:09 ET",
+  "slug": "tci",
+  "displayName": "TCI Fund Management (Chris Hohn)",
+  "style": "long-only",
+  "enabled": true,
+  "filers": [
+    {
+      "cik": "0001647251",
+      "label": "TCI Fund Management Ltd"
+    }
+  ],
+  "stakes": [],
+  "trades": [],
+  "f13": null,
+  "excludedIssuers": [],
+  "unresolvedExclusions": []
+}

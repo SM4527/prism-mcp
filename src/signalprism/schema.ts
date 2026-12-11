@@ -70,7 +70,7 @@ export const Returns = z.strictObject({
 });
 
 /**
- * Followed-investor shapes added in SignalPrism 0.6.0; accepted, not shown yet. Loose objects with the
+ * Followed-investor shapes added in SignalPrism 0.6.0. Loose objects with the
  * contract's fields typed, so a later SignalPrism tweak never breaks parsing. Open-ended values are plain strings.
  */
 export const Superinvestor = z.looseObject({ investors: z.array(z.string()), basis: z.string() });
@@ -96,6 +96,73 @@ export const Trade = z.looseObject({
   plan10b51: z.boolean(),
   excluded: z.boolean(),
   secUrl: z.string(),
+});
+
+export const Stake = z.looseObject({
+  accession: z.string(),
+  formType: z.string(),
+  issuer: Issuer,
+  stakePct: z.string().nullable(),
+  prevStakePct: z.string().nullable(),
+  eventDate: z.string().nullable(),
+  filedAt: z.string(),
+  isLegacy: z.boolean(),
+  excluded: z.boolean(),
+  secUrl: z.string(),
+});
+
+export const Holding = z.looseObject({
+  cusip: z.string(),
+  nameOfIssuer: z.string(),
+  issuer: Issuer,
+  shares: z.string(),
+  valueUsd: z.string(),
+  pctOfPortfolio: z.string(),
+  excluded: z.boolean(),
+});
+
+const Filer = z.looseObject({ cik: z.string(), label: z.string().nullable() });
+
+/** One followed investor in `/api/mcp/investors`, with its filings from the last `days`. */
+export const InvestorSummary = z.looseObject({
+  slug: z.string(),
+  displayName: z.string(),
+  style: z.string().nullable(),
+  enabled: z.boolean(),
+  filers: z.array(Filer),
+  latest13f: z.looseObject({ period: z.string(), filedAt: z.string() }).nullable(),
+  openStakes: z.number().int(),
+  lastActivity: z.string().nullable(),
+  recent: z.looseObject({ stakes: z.array(Stake), trades: z.array(Trade) }),
+});
+
+export const InvestorsResponse = z.strictObject({
+  asOf: z.string(),
+  days: z.number().int(),
+  investors: z.array(InvestorSummary),
+});
+
+export const InvestorResponse = z.strictObject({
+  asOf: z.string(),
+  slug: z.string(),
+  displayName: z.string(),
+  style: z.string().nullable(),
+  enabled: z.boolean(),
+  filers: z.array(Filer),
+  stakes: z.array(Stake),
+  trades: z.array(Trade),
+  f13: z
+    .looseObject({
+      period: z.string(),
+      filedAt: z.string(),
+      totalValueUsd: z.string(),
+      holdingCount: z.number().int(),
+      holdings: z.array(Holding),
+      newHoldingsPending: z.boolean(),
+    })
+    .nullable(),
+  excludedIssuers: z.array(z.looseObject({ issuer: Issuer, addedBy: z.string(), sourceValue: z.string().nullable() })),
+  unresolvedExclusions: z.array(z.string()),
 });
 
 export const BigInvestor = z.looseObject({
@@ -276,6 +343,12 @@ export type ClusterItem = z.infer<typeof ClusterItem>;
 export type ClustersResponse = z.infer<typeof ClustersResponse>;
 export type TickerResponse = z.infer<typeof TickerResponse>;
 export type StatusResponse = z.infer<typeof StatusResponse>;
+export type InvestorsResponse = z.infer<typeof InvestorsResponse>;
+export type InvestorResponse = z.infer<typeof InvestorResponse>;
+export type BigInvestor = z.infer<typeof BigInvestor>;
+export type Stake = z.infer<typeof Stake>;
+export type Trade = z.infer<typeof Trade>;
+export type Holding = z.infer<typeof Holding>;
 
 function parser<T>(schema: z.ZodType<T>): (raw: unknown) => T {
   return (raw) => {
@@ -311,3 +384,5 @@ export const parseSignals = (raw: unknown) => parseSignalsStrict(dropBadEnrichme
 export const parseClusters = parser(ClustersResponse);
 export const parseTicker = (raw: unknown) => parseTickerStrict(dropBadEnrichment(raw, "ticker"));
 export const parseStatus = parser(StatusResponse);
+export const parseInvestors = parser(InvestorsResponse);
+export const parseInvestor = parser(InvestorResponse);

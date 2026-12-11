@@ -1,7 +1,7 @@
 {
-  "asOf": "2026-12-07T00:27:29.978Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:38.688Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "bandMode": "absolute",
   "rules": [
     {
@@ -12,7 +12,7 @@
       "reason": null,
       "base": "portfolio",
       "target": "87.0000",
-      "actual": "87.2000",
+      "actual": "87.1000",
       "lower": "82.0000",
       "upper": "92.0000",
       "recoveryMargin": "0.5000",
@@ -28,7 +28,7 @@
       "reason": null,
       "base": "portfolio",
       "target": "10.0000",
-      "actual": "10.4000",
+      "actual": "10.5000",
       "lower": "6.0000",
       "upper": "14.0000",
       "recoveryMargin": "0.5000",
@@ -44,7 +44,7 @@
       "reason": null,
       "base": "equity",
       "target": "55.0000",
-      "actual": "48.8000",
+      "actual": "48.6000",
       "lower": null,
       "upper": "55.0000",
       "recoveryMargin": "0.5000",
@@ -76,7 +76,7 @@
       "reason": null,
       "base": "portfolio",
       "target": "45.0000",
-      "actual": "39.4245",
+      "actual": "39.2505",
       "lower": null,
       "upper": "45.0000",
       "recoveryMargin": "0.5000",
@@ -92,7 +92,7 @@
       "reason": null,
       "base": "portfolio",
       "target": "10.0000",
-      "actual": "11.1562",
+      "actual": "11.1151",
       "lower": null,
       "upper": "10.0000",
       "recoveryMargin": "0.5000",
@@ -101,7 +101,7 @@
       "subjects": [
         {
           "ticker": "AAPL",
-          "pct": "11.1562",
+          "pct": "11.1151",
           "overCap": true
         }
       ]

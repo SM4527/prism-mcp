@@ -82,6 +82,24 @@ function ticker(symbol: string, path: string, options: GetOptions): Doc {
   throw new PrismAppError(`${options.app} returned HTTP ${read("signalprism/not-tracked.json").status} for ${path}`);
 }
 
+/** The followed investors with `recent` limited to `days` before the capture date, like `signals`. */
+function investors(params: URLSearchParams): Doc {
+  const doc = read("signalprism/investors.json");
+  const days = num(params.get("days")) ?? DEFAULT_DAYS;
+  const first = cutoff(doc.asOf, days);
+  const recent = ({ stakes, trades }: Doc) => ({
+    stakes: stakes.filter((s: Doc) => s.filedAt >= first),
+    trades: trades.filter((t: Doc) => t.filedAt >= first),
+  });
+  return { ...doc, days, investors: doc.investors.map((i: Doc) => ({ ...i, recent: recent(i.recent) })) };
+}
+
+function investor(slug: string, options: GetOptions): Doc {
+  const file = `signalprism/investor/${slug}.json`;
+  if (/^[a-z0-9-]+$/.test(slug) && existsSync(join(DEMO_DIR, file))) return read(file);
+  throw new NotFoundError(options.notFound ?? `not in demo data: ${slug}`);
+}
+
 /** Answers from the bundled `demo/` captures instead of the network. Any path it doesn't map is an error. */
 export const demoJson: JsonSource = async (_baseUrl, path, options) => {
   const { pathname, searchParams } = new URL(path, "http://demo");
@@ -92,6 +110,9 @@ export const demoJson: JsonSource = async (_baseUrl, path, options) => {
   if (pathname === "/api/mcp/status") return { ...read("signalprism/status.json"), stack: "demo" };
   if (pathname === "/api/mcp/signals") return signals(searchParams);
   if (pathname === "/api/mcp/clusters") return clusters(searchParams);
+  if (pathname === "/api/mcp/investors") return investors(searchParams);
+  const slug = pathname.match(/^\/api\/mcp\/investor\/(.+)$/)?.[1];
+  if (slug) return investor(decodeURIComponent(slug).toLowerCase(), options);
   const symbol = pathname.match(/^\/api\/mcp\/ticker\/(.+)$/)?.[1];
   if (symbol) return ticker(decodeURIComponent(symbol).toUpperCase(), path, options);
   throw new PrismAppError(`not in demo data: ${path}`);

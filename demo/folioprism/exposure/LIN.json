@@ -1,30 +1,30 @@
 {
-  "asOf": "2026-12-07T00:27:31.324Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.454Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "LIN",
       "held": true,
-      "totalPct": "0.4177",
+      "totalPct": "0.4131",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.2533"
+          "pct": "0.2472"
         },
         {
           "fund": "VTI",
-          "pct": "0.0927"
+          "pct": "0.0935"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.0717"
+          "pct": "0.0724"
         }
       ],
       "inTop50": true,
-      "rank": 39,
+      "rank": 40,
       "mergedWith": []
     }
   ]

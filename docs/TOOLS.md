@@ -18,6 +18,8 @@
 | `signalprism_recent` | Recent signals across all watched companies: scored insider purchases from SEC Form 4 filings | `days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan` |
 | `signalprism_clusters` | Across all watched companies: several insiders buying the same stock close together | `days` |
 | `signalprism_ticker` | One ticker: insider purchases over 12 months, clusters and valuation for a named stock | `ticker` |
+| `signalprism_investors` | Which followed big investors are active: last activity, open stakes, latest 13F, recent filings | `days` |
+| `signalprism_investor` | One named investor (slug, display name or a unique part such as `icahn`): stakes, Form 4 trades, top 13F holdings, excluded issuers | `investor` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
 <img src="screenshots/prism-status.png" alt="prism_status answering: Check the status of my Prism apps." width="640">

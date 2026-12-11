@@ -43,8 +43,10 @@ To use it from a chat app, add it to LM Studio (local, recommended for real data
 | "Am I inside my own allocation limits?" | `folioprism_drift` |
 | "Any insider buys in the last 30 days?" | `signalprism_recent` |
 | "Are several insiders buying the same stock?" | `signalprism_clusters` |
+| "Which big investors are active?" | `signalprism_investors` |
+| "What has Icahn filed lately?" | `signalprism_investor` |
 
-13 tools in all. The 11 FolioPrism and SignalPrism tools can each be switched off in the config (SignalPrism is off until you enable it there). Full list, parameters and example answers: [docs/TOOLS.md](docs/TOOLS.md).
+15 tools in all. The 13 FolioPrism and SignalPrism tools can each be switched off in the config (SignalPrism is off until you enable it there). Full list, parameters and example answers: [docs/TOOLS.md](docs/TOOLS.md).
 
 <details>
 <summary>More screenshots</summary>

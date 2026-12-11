@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:31.351Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.444Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "V",
       "held": true,
-      "totalPct": "0.4150",
+      "totalPct": "0.4189",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "VTI",
-          "pct": "0.2156"
+          "pct": "0.2176"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1994"
+          "pct": "0.2013"
         }
       ],
       "inTop50": true,
-      "rank": 40,
+      "rank": 39,
       "mergedWith": []
     }
   ]

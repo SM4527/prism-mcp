@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-06 19:27 ET",
+  "as_of": "2026-12-10 22:09 ET",
   "ticker": "GSBD",
   "company": "Goldman Sachs BDC, Inc.",
   "held_via": null,
-  "since": "2025-12-06",
+  "since": "2025-12-10",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +20,8 @@
       "avg_price": "9.0399",
       "pct_increase": "11.3406",
       "new_position": false,
-      "txn_date": "2026-06-17",
-      "filed_at": "2026-06-18",
+      "txn_date": "2026-06-24",
+      "filed_at": "2026-06-25",
       "form_type": "4",
       "score": 4,
       "score_parts": [
@@ -46,7 +46,7 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/1572694/000000000026000007/0000000000-26-000007-index.htm",
       "enrichment": {
         "status": "partial",
-        "as_of": "2026-12-06 07:00 ET",
+        "as_of": "2026-12-11 07:00 ET",
         "close": null,
         "close_date": null,
         "dma200": null,
@@ -101,8 +101,12 @@
             "excessPp": null
           }
         ]
-      }
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
     }
   ],
-  "clusters": []
+  "clusters": [],
+  "investors": null
 }

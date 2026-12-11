@@ -1,0 +1,26 @@
+{
+  "asOf": "2026-12-10 22:09 ET",
+  "slug": "icahn",
+  "displayName": "Carl Icahn",
+  "style": "activist",
+  "enabled": true,
+  "filers": [
+    {
+      "cik": "0000921669",
+      "label": "ICAHN CARL C"
+    },
+    {
+      "cik": "0001034563",
+      "label": "ICAHN ENTERPRISES HOLDINGS L.P."
+    }
+  ],
+  "stakes": [],
+  "trades": [],
+  "f13": null,
+  "excludedIssuers": [],
+  "unresolvedExclusions": [
+    "CVI",
+    "IEP",
+    "UAN"
+  ]
+}

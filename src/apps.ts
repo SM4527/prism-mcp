@@ -9,5 +9,12 @@ export const APP_TOOLS: Record<string, readonly string[]> = {
     "folioprism_data_quality",
     "folioprism_drift",
   ],
-  signalprism: ["signalprism_recent", "signalprism_clusters", "signalprism_ticker", "signalprism_status"],
+  signalprism: [
+    "signalprism_recent",
+    "signalprism_clusters",
+    "signalprism_ticker",
+    "signalprism_investors",
+    "signalprism_investor",
+    "signalprism_status",
+  ],
 };

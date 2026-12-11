@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:30.488Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:38.984Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "TSLA",
       "held": true,
-      "totalPct": "1.5691",
+      "totalPct": "1.5575",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.7836"
+          "pct": "0.7646"
         },
         {
           "fund": "VTI",
-          "pct": "0.4574"
+          "pct": "0.4618"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.3281"
+          "pct": "0.3311"
         }
       ],
       "inTop50": true,

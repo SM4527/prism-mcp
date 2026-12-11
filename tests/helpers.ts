@@ -103,6 +103,7 @@ const signalFixture = (name: string) => readFileSync(`${SIGNAL_FIXTURES}/${name}
 const SIGNALPRISM_PARAMS: Record<string, string[]> = {
   "/api/mcp/signals": ["days", "minScore", "role", "heldOnly", "watchedOnly", "includePlan"],
   "/api/mcp/clusters": ["days"],
+  "/api/mcp/investors": ["days"],
 };
 
 export interface FakeSignalPrism {
@@ -132,9 +133,14 @@ function respondSignalPrism(fake: FakeSignalPrism, req: IncomingMessage, res: Se
   if (url.pathname === "/api/mcp/signals") {
     return send(200, body(url.searchParams.get("includePlan") === "true" ? "signals-with-plan" : "signals"));
   }
+  if (url.pathname === "/api/mcp/investors") return send(200, body("m10/investors"));
+  const slug = url.pathname.match(/^\/api\/mcp\/investor\/([^/]+)$/)?.[1];
+  const investor = `m10/investor-${slug}`;
+  if (slug && (fake.bodies[investor] || existsSync(`${SIGNAL_FIXTURES}/${investor}.json`))) return send(200, body(investor));
   const ticker = url.pathname.match(/^\/api\/mcp\/ticker\/([^/]+)$/)?.[1];
   const name = `ticker-${ticker}`;
   if (ticker && (fake.bodies[name] || existsSync(`${SIGNAL_FIXTURES}/${name}.json`))) return send(200, body(name));
+  if (ticker && existsSync(`${SIGNAL_FIXTURES}/m10/${name}.json`)) return send(200, body(`m10/${name}`));
   send(404, '{"error":"not found"}');
 }
 

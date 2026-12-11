@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:31.502Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.520Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "GILD",
       "held": true,
-      "totalPct": "0.3430",
+      "totalPct": "0.3386",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.2249"
+          "pct": "0.2194"
         },
         {
           "fund": "VTI",
-          "pct": "0.0606"
+          "pct": "0.0611"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.0575"
+          "pct": "0.0581"
         }
       ],
       "inTop50": true,
