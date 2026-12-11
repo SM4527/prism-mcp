@@ -19,6 +19,37 @@ export const VALUATION_NOTICE =
 export const RETURNS_NOTICE =
   "Each signal may carry the past price return after the filing, at 30 and 90 days versus SPY: split-adjusted, measured from the first close after filing, dividends excluded. These are past results, not predictions, and never scored. pp = percentage points: the stock's return minus SPY's. Not the same as holdings +X%.";
 
+/** One short sentence for the descriptions of tools that show the Superinvestor and Big investors lines. */
+export const INVESTOR_LINE_NOTICE = "Superinvestor and Big investors lines are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor.";
+
+/** Plain words for the filing types, appended to the descriptions of the two investor tools. */
+export const FILING_WORDS =
+  "13D = activist stake filing (over 5%); 13G = passive stake filing (over 5%); 13F = quarterly holdings report of US-listed stocks, up to 45 days old. These are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor.";
+
+export const EXCLUDED_TEXT = "excluded in your settings";
+
+export const F13_WORDS = "quarterly holdings report of US-listed stocks, up to 45 days old";
+
+/** A stake form type such as "SCHEDULE 13D/A" or "SC 13G" as words; other values stay as they are. */
+export function stakeFormWords(formType: string): string {
+  if (formType.includes("13D")) return "activist stake filing (over 5%)";
+  if (formType.includes("13G")) return "passive stake filing (over 5%)";
+  return formType;
+}
+
+/** A superinvestor basis ("13F 2026-09-12" or "13D") as words. */
+function basisWords(basis: string): string {
+  const period = basis.match(/^13F (\d{4}-\d\d-\d\d)$/)?.[1];
+  if (period) return `${F13_WORDS}, period ${period}`;
+  return basis === "13D" ? stakeFormWords(basis) : basis;
+}
+
+/** "Superinvestor-held (names, basis)" for a signal whose issuer a followed investor holds, or null. */
+export function superinvestorLine(s: SignalItem): string | null {
+  const held = s.superinvestor;
+  return held ? `Superinvestor-held (${held.investors.join(", ")}; ${basisWords(held.basis)})` : null;
+}
+
 /** Most rows listed in the text answer; the structured output keeps every row. */
 export const TEXT_ROWS = 20;
 
@@ -200,7 +231,7 @@ export function signalText(s: SignalItem, explainScore = false): string {
   const pct = s.new_position ? "New position" : s.pct_increase === null ? "holdings change unknown" : `holdings +${oneDecimal(s.pct_increase)}%`;
   const badges = s.badges.length > 0 ? ` [${s.badges.join(", ")}]` : "";
   const who = s.insiders.join(" and ");
-  const extra = [valuationLine(s), returnsLine(s)].filter(Boolean);
+  const extra = [valuationLine(s), returnsLine(s), superinvestorLine(s)].filter(Boolean);
   const sold = s.sold_same_day_shares ? sharesText(s.sold_same_day_shares) : "the same shares";
   const did = s.round_trip
     ? `ROUND TRIP, not a buy: bought ${sharesText(s.shares)} (${dollars(s.value_usd)}) and sold ${sold} the same day`

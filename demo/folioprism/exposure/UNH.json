@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:31.013Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.259Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "UNH",
       "held": true,
-      "totalPct": "0.5244",
+      "totalPct": "0.5293",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "SCHD",
-          "pct": "0.2667"
+          "pct": "0.2692"
         },
         {
           "fund": "VTI",
-          "pct": "0.1457"
+          "pct": "0.1471"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1120"
+          "pct": "0.1130"
         }
       ],
       "inTop50": true,

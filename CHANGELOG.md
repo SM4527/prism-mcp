@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+- New tools `signalprism_investors` (which followed big investors are active) and `signalprism_investor` (one investor by slug or name, case-insensitive, a unique part such as "icahn" works; an unknown or ambiguous name lists the choices).
+- `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` show a "Superinvestor-held" line per signal; `signalprism_ticker` and the overview add a short "Big investors" summary (stake, 13F as-of, recent Form 4 trades). Issuers you excluded say "excluded in your settings". `prism_ticker_overview` structured output gains `insider.investors`.
+- `signalprism_status` text adds an investors line (followed, last poll, unresolved CUSIPs and exclusions, parse errors); its structured shape is unchanged.
+- Filing types in plain words: 13D = activist stake filing (over 5%), 13G = passive stake filing (over 5%), 13F = quarterly holdings report of US-listed stocks, up to 45 days old. Past positions from public filings, not recommendations.
+- Demo data refreshed with investors. Needs SignalPrism 0.6.0 for the investor data; older SignalPrism still works.
+
 ## 0.8.3
 
 - Accepts SignalPrism 0.6.0 investor fields; no display changes.

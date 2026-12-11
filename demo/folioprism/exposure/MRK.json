@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:30.984Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.244Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "MRK",
       "held": true,
-      "totalPct": "0.5707",
+      "totalPct": "0.5761",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "SCHD",
-          "pct": "0.3326"
+          "pct": "0.3357"
         },
         {
           "fund": "VTI",
-          "pct": "0.1225"
+          "pct": "0.1237"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1156"
+          "pct": "0.1167"
         }
       ],
       "inTop50": true,

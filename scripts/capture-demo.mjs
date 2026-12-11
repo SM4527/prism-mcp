@@ -35,7 +35,7 @@ async function capture(base, path, file) {
 
 rmSync("demo/folioprism", { recursive: true, force: true });
 rmSync("demo/signalprism", { recursive: true, force: true });
-for (const dir of ["folioprism/exposure", "signalprism/ticker"]) mkdirSync(`demo/${dir}`, { recursive: true });
+for (const dir of ["folioprism/exposure", "signalprism/ticker", "signalprism/investor"]) mkdirSync(`demo/${dir}`, { recursive: true });
 
 await capture(FOLIOPRISM, "/api/analysis?mergeShareClasses=1", "folioprism/analysis-merged.json");
 const analysis = await capture(FOLIOPRISM, "/api/analysis?mergeShareClasses=0", "folioprism/analysis.json");
@@ -51,6 +51,8 @@ const signals = await capture(SIGNALPRISM, "/api/mcp/signals?days=400&includePla
 const clusters = await capture(SIGNALPRISM, "/api/mcp/clusters?days=400", "signalprism/clusters.json");
 const tracked = new Set([...signals.signals, ...clusters.clusters].map((x) => x.ticker).filter(Boolean));
 for (const ticker of tracked) await capture(SIGNALPRISM, `/api/mcp/ticker/${encodeURIComponent(ticker)}`, `signalprism/ticker/${ticker}.json`);
+const investors = await capture(SIGNALPRISM, "/api/mcp/investors?days=400", "signalprism/investors.json");
+for (const { slug } of investors.investors) await capture(SIGNALPRISM, `/api/mcp/investor/${encodeURIComponent(slug)}`, `signalprism/investor/${slug}.json`);
 const missing = await get(SIGNALPRISM, `/api/mcp/ticker/${NOT_TRACKED}`);
 writeFileSync("demo/signalprism/not-tracked.json", `${JSON.stringify(missing, null, 2)}\n`);
 console.log(`Wrote demo/signalprism/not-tracked.json (HTTP ${missing.status})`);

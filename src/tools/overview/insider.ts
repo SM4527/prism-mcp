@@ -1,5 +1,6 @@
 import * as z from "zod";
-import { ClusterItem, SignalItem, type TickerResponse } from "../../signalprism/schema.js";
+import { BigInvestor, ClusterItem, SignalItem, type TickerResponse } from "../../signalprism/schema.js";
+import { bigInvestorsLines } from "../signalprism/investor-text.js";
 import { asOfLine, clusterText, plural, signalText, valuationLine } from "../signalprism/shared.js";
 
 /** Most signals listed in the overview. */
@@ -14,6 +15,7 @@ export const InsiderSection = z.object({
   plan_count: z.number().int(),
   latest_signals: z.array(SignalItem),
   clusters: z.array(ClusterItem),
+  investors: z.array(BigInvestor).nullable(),
 });
 export type InsiderSection = z.infer<typeof InsiderSection>;
 
@@ -44,10 +46,11 @@ export function insiderSection(r: TickerResponse): { data: InsiderSection; text:
     plan_count: r.plan_count,
     latest_signals: latest,
     clusters: r.clusters,
+    investors: r.investors ?? null,
   };
   const head = `Insiders (SignalPrism, ${asOfLine(r.as_of)}): ${plural(r.signals.length, "signal")} since ${r.since}, ${plural(roundTrips, "round trip")} (not ${roundTrips === 1 ? "a buy" : "buys"}), ${plural(r.plan_count, "plan buy")}, ${plural(r.clusters.length, "cluster")}.`;
   const more = r.signals.length > latest.length ? [`Showing the latest ${latest.length} of ${r.signals.length}.`] : [];
-  return { data, text: [head, ...latest.map((s) => signalText(s, true)), ...more, ...r.clusters.map((c) => clusterText(c, r.signals))] };
+  return { data, text: [head, ...latest.map((s) => signalText(s, true)), ...more, ...r.clusters.map((c) => clusterText(c, r.signals)), ...bigInvestorsLines(r.investors)] };
 }
 
 /** The `valuation` section and its text line, or null when no signal carries an enrichment. */

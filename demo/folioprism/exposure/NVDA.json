@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:30.255Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:38.877Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "NVDA",
       "held": true,
-      "totalPct": "4.8841",
+      "totalPct": "4.8822",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "VTI",
-          "pct": "1.7763"
+          "pct": "1.7929"
         },
         {
           "fund": "FXAIX",
-          "pct": "1.6936"
+          "pct": "1.7094"
         },
         {
           "fund": "QQQ",
-          "pct": "1.4142"
+          "pct": "1.3799"
         }
       ],
       "inTop50": true,

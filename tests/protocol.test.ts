@@ -39,12 +39,14 @@ describe("MCP protocol", () => {
     await client.close();
   });
 
-  it("lists the 4 SignalPrism tools when enabled, each read-only, and calls them", async () => {
+  it("lists the 6 SignalPrism tools when enabled, each read-only, and calls them", async () => {
     const { client, fake } = await connectToFakeSignalPrism();
     const { tools } = await client.listTools();
     const signal = tools.filter((tool) => tool.name.startsWith("signalprism_"));
     expect(signal.map((tool) => tool.name).sort()).toEqual([
       "signalprism_clusters",
+      "signalprism_investor",
+      "signalprism_investors",
       "signalprism_recent",
       "signalprism_status",
       "signalprism_ticker",

@@ -1,7 +1,11 @@
 import { getJson } from "../http.js";
 import {
   type ClustersResponse,
+  type InvestorResponse,
+  type InvestorsResponse,
   parseClusters,
+  parseInvestor,
+  parseInvestors,
   parseSignals,
   parseStatus,
   parseTicker,
@@ -36,6 +40,8 @@ export interface SignalPrismClient {
   signals(query: SignalsQuery): Promise<SignalsResponse>;
   clusters(days?: number): Promise<ClustersResponse>;
   ticker(symbol: string): Promise<TickerResponse>;
+  investors(days?: number): Promise<InvestorsResponse>;
+  investor(slug: string): Promise<InvestorResponse>;
 }
 
 /** The path with a query string of only the params that are set, named as SignalPrism names them. */
@@ -72,5 +78,7 @@ export function createSignalPrismClient(
     clusters: (days) => get(withQuery("/api/mcp/clusters", { days }), parseClusters),
     ticker: (symbol) =>
       get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker, `SignalPrism does not track ${symbol} (not in holdings or watchlist)`),
+    investors: (days) => get(withQuery("/api/mcp/investors", { days }), parseInvestors),
+    investor: (slug) => get(`/api/mcp/investor/${encodeURIComponent(slug)}`, parseInvestor, `SignalPrism does not follow an investor called ${slug}`),
   };
 }

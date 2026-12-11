@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-06 19:27 ET",
+  "as_of": "2026-12-10 22:09 ET",
   "ticker": "IRBK",
   "company": "IRONBARK TIMBER CORP",
   "held_via": null,
-  "since": "2025-12-06",
+  "since": "2025-12-10",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +20,8 @@
       "avg_price": "14",
       "pct_increase": "10",
       "new_position": false,
-      "txn_date": "2026-11-25",
-      "filed_at": "2026-11-26",
+      "txn_date": "2026-12-02",
+      "filed_at": "2026-12-03",
       "form_type": "4",
       "score": 4,
       "score_parts": [
@@ -46,7 +46,7 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000042/999999999926000020/9999999999-26-000020-index.htm",
       "enrichment": {
         "status": "failed",
-        "as_of": "2026-12-06 07:00 ET",
+        "as_of": "2026-12-11 07:00 ET",
         "close": null,
         "close_date": null,
         "dma200": null,
@@ -104,8 +104,12 @@
             "excessPp": null
           }
         ]
-      }
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
     }
   ],
-  "clusters": []
+  "clusters": [],
+  "investors": null
 }

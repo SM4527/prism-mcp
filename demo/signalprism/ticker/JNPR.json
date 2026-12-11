@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-06 19:27 ET",
+  "as_of": "2026-12-10 22:09 ET",
   "ticker": "JNPR",
   "company": "JUNIPER BIOSCIENCES INC",
   "held_via": null,
-  "since": "2025-12-06",
+  "since": "2025-12-10",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +20,8 @@
       "avg_price": "108",
       "pct_increase": "13.3333",
       "new_position": false,
-      "txn_date": "2026-08-20",
-      "filed_at": "2026-08-21",
+      "txn_date": "2026-08-27",
+      "filed_at": "2026-08-28",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -46,9 +46,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000010/999999999926000024/9999999999-26-000024-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-06 07:00 ET",
+        "as_of": "2026-12-11 07:00 ET",
         "close": "111.65",
-        "close_date": "2026-12-02",
+        "close_date": "2026-12-09",
         "dma200": "100.7982",
         "pct_vs_dma": "10.7659",
         "high_52w": "115.69",
@@ -69,14 +69,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-08-24",
+        "baseDate": "2026-08-31",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-09-23",
-            "priceDate": "2026-09-23",
+            "targetDate": "2026-09-30",
+            "priceDate": "2026-09-30",
             "returnPct": "-0.4911",
             "benchmarkReturnPct": "-0.0328",
             "excessPp": "-0.4583"
@@ -85,15 +85,19 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-22",
-            "priceDate": "2026-11-20",
+            "targetDate": "2026-11-29",
+            "priceDate": "2026-11-27",
             "returnPct": "4.5657",
             "benchmarkReturnPct": "-1.7800",
             "excessPp": "6.3457"
           }
         ]
-      }
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
     }
   ],
-  "clusters": []
+  "clusters": [],
+  "investors": null
 }

@@ -19,7 +19,7 @@ Demo mode uses bundled sample data, makes no network requests, and works with no
 
 Requires Node.js 24 or later (`node --version`). Nothing to clone or build.
 
-Check it: call `prism_status`. It should show both apps as `reachable (bundled demo data)` and list the FolioPrism and SignalPrism tools. Every demo answer starts with `DEMO DATA:`.
+Check it: call `prism_status`. It should show both apps as `reachable (bundled demo data)` and list the FolioPrism and SignalPrism tools (15 in all, including `signalprism_investors` and `signalprism_investor` for followed big investors). Every demo answer starts with `DEMO DATA:`. Try: "What has Icahn filed lately?" or "What do I know about BFLD?".
 
 ## Step 2 (only if the user runs FolioPrism or SignalPrism)
 

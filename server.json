@@ -6,12 +6,12 @@
     "url": "https://github.com/SM4527/prism-mcp",
     "source": "github"
   },
-  "version": "0.8.3",
+  "version": "0.9.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@smnpm1/prism-mcp",
-      "version": "0.8.3",
+      "version": "0.9.0",
       "transport": { "type": "stdio" }
     }
   ]

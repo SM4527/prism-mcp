@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:30.621Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.061Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "CSCO",
       "held": true,
-      "totalPct": "0.7102",
+      "totalPct": "0.7030",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.4111"
+          "pct": "0.4011"
         },
         {
           "fund": "VTI",
-          "pct": "0.1609"
+          "pct": "0.1624"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1382"
+          "pct": "0.1395"
         }
       ],
       "inTop50": true,

@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-06 19:27 ET",
+  "as_of": "2026-12-10 22:09 ET",
   "ticker": "SPG",
   "company": "SIMON PROPERTY GROUP INC.",
   "held_via": null,
-  "since": "2025-12-06",
+  "since": "2025-12-10",
   "plan_count": 1,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +20,8 @@
       "avg_price": "202.78",
       "pct_increase": "1.0936",
       "new_position": false,
-      "txn_date": "2026-10-07",
-      "filed_at": "2026-10-08",
+      "txn_date": "2026-10-14",
+      "filed_at": "2026-10-15",
       "form_type": "4",
       "score": 1,
       "score_parts": [
@@ -39,8 +39,12 @@
       "held_via": "funds",
       "sec_url": "https://www.sec.gov/Archives/edgar/data/1063761/000000000026000014/0000000000-26-000014-index.htm",
       "enrichment": null,
-      "returns": null
+      "returns": null,
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
     }
   ],
-  "clusters": []
+  "clusters": [],
+  "investors": null
 }

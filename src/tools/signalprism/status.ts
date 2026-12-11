@@ -4,6 +4,7 @@ import { SignalPrismStatusShape, type SignalPrismStatusOutput, type StatusRespon
 import { etToIso } from "../../signalprism/time.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
+import { plural } from "./shared.js";
 
 const MINUTE = 60_000;
 
@@ -55,28 +56,38 @@ function failedOutput(reachable: boolean, lastError: string, checkedAt: string):
   };
 }
 
-function textOf(output: SignalPrismStatusOutput, now: number, demo: boolean): string {
+type Investors = NonNullable<StatusResponse["investors"]>;
+
+/** "Investors: 5 followed, last poll ..., 2 unresolved CUSIPs, 3 unresolved exclusions, 3 parse errors." */
+function investorsLine(i: Investors): string {
+  const poll = i.lastPollAt ? `last poll ${i.lastPollAt}` : "no poll yet";
+  return `Investors: ${i.followed} followed, ${poll}, ${plural(i.unresolvedCusips, "unresolved CUSIP")}, ${plural(i.unresolvedExclusions, "unresolved exclusion")}, ${plural(i.parseErrors, "parse error")}.`;
+}
+
+function textOf(output: SignalPrismStatusOutput, now: number, demo: boolean, investors?: Investors): string {
   if (output.stack === null) return output.reachable ? "SignalPrism answered with an unexpected response." : `${output.lastError}.`;
   const good = output.lastSuccessfulPollAt
     ? `last good poll ${ago(now - Date.parse(output.lastSuccessfulPollAt))}`
     : "no good poll recorded";
   const parseErrors = demo ? `${output.parseErrorsTotal} parse errors in the captured sample` : `${output.parseErrorsTotal} parse errors`;
   const head = `SignalPrism (${output.stack}): ${good}, ${parseErrors}, ${output.companiesWatched} companies.`;
-  return output.lastError ? `${head}\nProblem: ${output.lastError}.` : head;
+  const lines = [head, ...(output.lastError ? [`Problem: ${output.lastError}.`] : []), ...(investors ? [investorsLine(investors)] : [])];
+  return lines.join("\n");
 }
 
 /** Ask SignalPrism for its health and turn any failure into an answer, never a thrown error. */
-async function check(ctx: ToolContext): Promise<SignalPrismStatusOutput> {
+async function check(ctx: ToolContext): Promise<{ output: SignalPrismStatusOutput; investors?: Investors }> {
   const checkedAt = new Date(ctx.now()).toISOString();
   try {
-    return reachableOutput(await ctx.signalprism.status({ fresh: true }), checkedAt);
+    const status = await ctx.signalprism.status({ fresh: true });
+    return { output: reachableOutput(status, checkedAt), investors: status.investors };
   } catch (error) {
     if (error instanceof PrismAppError && error.unreachable) {
       const host = new URL(ctx.config.apps.signalprism.baseUrl).host;
-      return failedOutput(false, `SignalPrism isn't answering on ${host}`, checkedAt);
+      return { output: failedOutput(false, `SignalPrism isn't answering on ${host}`, checkedAt) };
     }
     ctx.log({ time: checkedAt, tool: "signalprism_status", args: {}, resultBytes: 0, durationMs: 0, ok: false, note: (error as Error).message });
-    return failedOutput(true, "unexpected response", checkedAt);
+    return { output: failedOutput(true, "unexpected response", checkedAt) };
   }
 }
 
@@ -95,8 +106,8 @@ export function registerStatus(server: McpServer, ctx: ToolContext): void {
       outputSchema: SignalPrismStatusShape,
     },
     async () => {
-      const output = await check(ctx);
-      return toolResult(textOf(output, ctx.now(), ctx.config.demo === true), output);
+      const { output, investors } = await check(ctx);
+      return toolResult(textOf(output, ctx.now(), ctx.config.demo === true, investors), output);
     },
   );
 }

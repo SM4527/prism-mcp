@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-07T00:27:31.541Z",
-  "priceTime": "2026-12-05T01:02:43.000Z",
-  "coveragePct": "99.8109",
+  "asOf": "2026-12-11T03:09:39.536Z",
+  "priceTime": "2026-12-11T01:02:36.000Z",
+  "coveragePct": "99.8103",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "ADI",
       "held": true,
-      "totalPct": "0.3293",
+      "totalPct": "0.3257",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.1986"
+          "pct": "0.1938"
         },
         {
           "fund": "VTI",
-          "pct": "0.0747"
+          "pct": "0.0754"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.0560"
+          "pct": "0.0565"
         }
       ],
       "inTop50": true,
