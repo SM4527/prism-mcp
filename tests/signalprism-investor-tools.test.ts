@@ -149,7 +149,7 @@ describe("investor tools", () => {
     expect(tools.signalprism_investor_activity).toContain('"which big investors are active?"');
     expect(tools.signalprism_investor_activity).toContain("use signalprism_investor_profile;");
     for (const name of ["signalprism_investor_profile", "signalprism_investor_activity"]) expect(tools[name]).toContain("not recommendations");
-    expect(tools.signalprism_investor_profile).toContain('Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker.');
+    expect(tools.signalprism_investor_profile).toContain('Only for a named investor or fund, never a stock ticker: for \"which big investors hold <TICKER>\" use signalprism_ticker;');
     for (const name of ["signalprism_ticker", "signalprism_recent", "prism_ticker_overview"]) expect(tools[name], name).toContain("which big investors hold it");
   });
 });

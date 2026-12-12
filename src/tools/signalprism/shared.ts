@@ -24,7 +24,7 @@ export const INVESTOR_LINE_NOTICE = "Superinvestor and Big investors lines (whic
 
 /** Plain words for the filing types, appended to the descriptions of the two investor tools. */
 export const FILING_WORDS =
-  "13D = activist stake filing (over 5%); 13G = passive stake filing (over 5%); 13F = quarterly holdings report of US-listed stocks, up to 45 days old. These are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor_profile.";
+  "13D = activist stake filing (over 5%); 13G = passive stake filing (over 5%); 13F = quarterly holdings report of US-listed stocks, up to 45 days old. These are past positions from public filings, not recommendations.";
 
 export const EXCLUDED_TEXT = "excluded in your settings";
 

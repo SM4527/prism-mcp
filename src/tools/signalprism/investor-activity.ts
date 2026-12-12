@@ -58,7 +58,7 @@ export function registerInvestorActivity(server: McpServer, ctx: ToolContext): v
     {
       title: "SignalPrism followed investors",
       description:
-        'The big investors SignalPrism follows and what they filed lately: last activity, open stakes, latest 13F period and recent events. Use it for "which big investors are active?". For one named investor (Icahn, Pershing Square) use signalprism_investor_profile; for one ticker use signalprism_ticker. ' +
+        "Which followed big investors are active: for each, the last activity and what it was, open stakes, the latest 13F period, and its recent stake filings and Form 4 trades (latest 3 of each; the structured result has all). Use for \"which big investors are active?\". For one named investor use signalprism_investor_profile; for which investors hold one ticker use signalprism_ticker. " +
         FILING_WORDS +
         " " +
         SIGNAL_NOTICE,

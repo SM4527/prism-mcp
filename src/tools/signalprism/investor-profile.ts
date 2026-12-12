@@ -68,7 +68,7 @@ export function registerInvestorProfile(server: McpServer, ctx: ToolContext): vo
     {
       title: "SignalPrism one followed investor",
       description:
-        'Everything about one named big investor: stake filings timeline, Form 4 trades, top holdings from the latest 13F and excluded issuers. Use it when the question names an investor, such as "what has Icahn filed lately?" or "what does Pershing hold?". Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker. For "which big investors are active?" use signalprism_investor_activity; for one ticker use signalprism_ticker. ' +
+        "Everything about one named big investor: stake filings by issuer (open stakes first, then exits), Form 4 trades, the latest 13F's top holdings as a share of that investor's portfolio, and excluded issuers. Use for \"what has Icahn filed lately?\" or \"what does Pershing hold?\". Only for a named investor or fund, never a stock ticker: for \"which big investors hold <TICKER>\" use signalprism_ticker; for \"which big investors are active?\" use signalprism_investor_activity. " +
         FILING_WORDS +
         " " +
         SIGNAL_NOTICE,
