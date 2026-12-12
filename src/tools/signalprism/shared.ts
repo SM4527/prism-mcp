@@ -20,11 +20,11 @@ export const RETURNS_NOTICE =
   "Each signal may carry the past price return after the filing, at 30 and 90 days versus SPY: split-adjusted, measured from the first close after filing, dividends excluded. These are past results, not predictions, and never scored. pp = percentage points: the stock's return minus SPY's. Not the same as holdings +X%.";
 
 /** One short sentence for the descriptions of tools that show the Superinvestor and Big investors lines. */
-export const INVESTOR_LINE_NOTICE = "Superinvestor and Big investors lines (which big investors hold it) are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor.";
+export const INVESTOR_LINE_NOTICE = "Superinvestor and Big investors lines (which big investors hold it) are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor_profile.";
 
 /** Plain words for the filing types, appended to the descriptions of the two investor tools. */
 export const FILING_WORDS =
-  "13D = activist stake filing (over 5%); 13G = passive stake filing (over 5%); 13F = quarterly holdings report of US-listed stocks, up to 45 days old. These are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor.";
+  "13D = activist stake filing (over 5%); 13G = passive stake filing (over 5%); 13F = quarterly holdings report of US-listed stocks, up to 45 days old. These are past positions from public filings, not recommendations; for a question that names an investor use signalprism_investor_profile.";
 
 export const EXCLUDED_TEXT = "excluded in your settings";
 

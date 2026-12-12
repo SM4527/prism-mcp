@@ -58,17 +58,17 @@ function f13Lines(f13: NonNullable<InvestorResponse["f13"]>, investor: string): 
   return [head, ...f13.holdings.slice(0, HOLDINGS_SHOWN).map((h) => `  ${holdingText(h, investor)}`)];
 }
 
-/** Register `signalprism_investor`. */
-export function registerInvestor(server: McpServer, ctx: ToolContext): void {
+/** Register `signalprism_investor_profile`. */
+export function registerInvestorProfile(server: McpServer, ctx: ToolContext): void {
   registerTool(
     server,
     ctx,
     "signalprism",
-    "signalprism_investor",
+    "signalprism_investor_profile",
     {
       title: "SignalPrism one followed investor",
       description:
-        'Everything about one named big investor: stake filings timeline, Form 4 trades, top holdings from the latest 13F and excluded issuers. Use it when the question names an investor, such as "what has Icahn filed lately?" or "what does Pershing hold?". Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker. For "which big investors are active?" use signalprism_investors; for one ticker use signalprism_ticker. ' +
+        'Everything about one named big investor: stake filings timeline, Form 4 trades, top holdings from the latest 13F and excluded issuers. Use it when the question names an investor, such as "what has Icahn filed lately?" or "what does Pershing hold?". Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker. For "which big investors are active?" use signalprism_investor_activity; for one ticker use signalprism_ticker. ' +
         FILING_WORDS +
         " " +
         SIGNAL_NOTICE,

@@ -45,8 +45,8 @@ describe("MCP protocol", () => {
     const signal = tools.filter((tool) => tool.name.startsWith("signalprism_"));
     expect(signal.map((tool) => tool.name).sort()).toEqual([
       "signalprism_clusters",
-      "signalprism_investor",
-      "signalprism_investors",
+      "signalprism_investor_activity",
+      "signalprism_investor_profile",
       "signalprism_recent",
       "signalprism_status",
       "signalprism_ticker",

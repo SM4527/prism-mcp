@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { assertLoopback, loadConfig, PACKAGE_ROOT, parseConfig } from "../src/config.js";
 
 function configFile(text: string): string {
@@ -40,6 +40,30 @@ describe("config", () => {
   it("refuses an unknown SignalPrism tool name", () => {
     const raw = { apps: { signalprism: { tools: { signalprism_recnt: false } } } };
     expect(() => parseConfig(raw)).toThrow("Refusing to start: unknown tool in config: apps.signalprism.tools.signalprism_recnt");
+  });
+
+  it("maps the investor tool names of 0.9.x to the new ones, with a warning", () => {
+    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
+    const raw = { apps: { signalprism: { tools: { signalprism_investors: false, signalprism_investor: false } } } };
+    expect(parseConfig(raw).apps.signalprism.tools).toEqual({ signalprism_investor_activity: false, signalprism_investor_profile: false });
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn.mock.calls[0][0]).toContain("signalprism_investors is now signalprism_investor_activity");
+    warn.mockRestore();
+  });
+
+  it("lets a new tool key win over its old name", () => {
+    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
+    const raw = { apps: { signalprism: { tools: { signalprism_investor: false, signalprism_investor_profile: true } } } };
+    expect(parseConfig(raw).apps.signalprism.tools).toEqual({ signalprism_investor_profile: true });
+    warn.mockRestore();
+  });
+
+  it("accepts the new names without a warning and does not rename them for FolioPrism", () => {
+    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
+    parseConfig({ apps: { signalprism: { tools: { signalprism_investor_profile: false } } } });
+    expect(warn).not.toHaveBeenCalled();
+    expect(() => parseConfig({ apps: { folioprism: { baseUrl: "http://127.0.0.1:8420", tools: { signalprism_investor: false } } } })).toThrow("unknown tool in config");
+    warn.mockRestore();
   });
 
   it.each(["percent", "full"])("accepts detail %s", (detail) => {

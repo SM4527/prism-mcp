@@ -22,7 +22,7 @@ afterEach(async () => {
   await stopFakeSignalPrism(fake);
 });
 
-const profile = async () => (await callTool(client, "signalprism_investor", { investor: "joint-holder" })).text;
+const profile = async () => (await callTool(client, "signalprism_investor_profile", { investor: "joint-holder" })).text;
 
 describe("stake direction in words", () => {
   it.each([
@@ -40,7 +40,7 @@ describe("stake direction in words", () => {
   });
 });
 
-describe("signalprism_investor stake groups", () => {
+describe("signalprism_investor_profile stake groups", () => {
   it("lists a joint-filing issuer once under open stakes, with its history beneath", async () => {
     const text = await profile();
     const open = text.slice(text.indexOf("Open stakes (5% or more):"), text.indexOf("Exited"));
@@ -73,7 +73,7 @@ describe("signalprism_investor stake groups", () => {
   });
 });
 
-describe("signalprism_investor 13F", () => {
+describe("signalprism_investor_profile 13F", () => {
   it("phrases weights as a share of the investor's portfolio and says what that means", async () => {
     const text = await profile();
     expect(text).toContain("18.8% of Joint Holder Partners (synthetic)'s 13F portfolio");
@@ -88,15 +88,15 @@ describe("signalprism_investor 13F", () => {
   });
 });
 
-describe("signalprism_investor trades", () => {
+describe("signalprism_investor_profile trades", () => {
   it("keeps bought or sold as the first word of each line", async () => {
     const lines = (await profile()).split("\n").filter((l) => /^(bought|sold)/.test(l));
     expect(lines).toHaveLength(2);
   });
 });
 
-describe("signalprism_investors cut lists and last activity", () => {
-  const activity = async () => (await callTool(client, "signalprism_investors", { days: 400 })).text;
+describe("signalprism_investor_activity cut lists and last activity", () => {
+  const activity = async () => (await callTool(client, "signalprism_investor_activity", { days: 400 })).text;
 
   it("says when stakes and trades are cut", async () => {
     const text = await activity();

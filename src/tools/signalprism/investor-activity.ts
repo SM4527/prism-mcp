@@ -48,17 +48,17 @@ function investorLines(i: Investor, days: number): string[] {
   ];
 }
 
-/** Register `signalprism_investors`. */
-export function registerInvestors(server: McpServer, ctx: ToolContext): void {
+/** Register `signalprism_investor_activity`. */
+export function registerInvestorActivity(server: McpServer, ctx: ToolContext): void {
   registerTool(
     server,
     ctx,
     "signalprism",
-    "signalprism_investors",
+    "signalprism_investor_activity",
     {
       title: "SignalPrism followed investors",
       description:
-        'The big investors SignalPrism follows and what they filed lately: last activity, open stakes, latest 13F period and recent events. Use it for "which big investors are active?". For one named investor (Icahn, Pershing Square) use signalprism_investor; for one ticker use signalprism_ticker. ' +
+        'The big investors SignalPrism follows and what they filed lately: last activity, open stakes, latest 13F period and recent events. Use it for "which big investors are active?". For one named investor (Icahn, Pershing Square) use signalprism_investor_profile; for one ticker use signalprism_ticker. ' +
         FILING_WORDS +
         " " +
         SIGNAL_NOTICE,

@@ -1,6 +1,6 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { readFileSync } from "node:fs";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parseInvestor, parseInvestors } from "../src/signalprism/schema.js";
 import { callTool, connectToFakeSignalPrism, type FakeSignalPrism, stopFakeSignalPrism } from "./helpers.js";
 
@@ -32,8 +32,8 @@ describe("investor tools", () => {
     await stopFakeSignalPrism(fake);
   });
 
-  it("signalprism_investors lists followed investors with plain-word events", async () => {
-    const { text, structured, isError } = await callTool(client, "signalprism_investors", { days: 400 });
+  it("signalprism_investor_activity lists followed investors with plain-word events", async () => {
+    const { text, structured, isError } = await callTool(client, "signalprism_investor_activity", { days: 400 });
     expect(isError, text).toBe(false);
     expect(text).toMatch(/^as of /);
     expect(text).toContain("5 followed investors");
@@ -51,15 +51,15 @@ describe("investor tools", () => {
     ["sample", "Sample Activist LP (synthetic)"],
     ["icahn", "Carl Icahn"],
     ["ackman", "Pershing Square (Bill Ackman)"],
-  ])("signalprism_investor resolves %s", async (name, display) => {
-    const { text, isError, structured } = await callTool(client, "signalprism_investor", { investor: name });
+  ])("signalprism_investor_profile resolves %s", async (name, display) => {
+    const { text, isError, structured } = await callTool(client, "signalprism_investor_profile", { investor: name });
     expect(isError, text).toBe(false);
     expect(text).toContain(display);
     expect(structured.displayName).toBe(display);
   });
 
-  it("signalprism_investor shows stakes, trades, 13F holdings and excluded issuers in words", async () => {
-    const { text } = await callTool(client, "signalprism_investor", { investor: "sample-activist" });
+  it("signalprism_investor_profile shows stakes, trades, 13F holdings and excluded issuers in words", async () => {
+    const { text } = await callTool(client, "signalprism_investor_profile", { investor: "sample-activist" });
     expect(text).toContain("activist stake filing (over 5%): 8.3% (up from 8%) in Delta Fern Logistics Inc");
     expect(text).toContain("quarterly holdings report of US-listed stocks, up to 45 days old");
     expect(text).toContain("BLUEFIELD ENERGY INC (BFLD), on your watch list: 150,000 shares");
@@ -68,8 +68,8 @@ describe("investor tools", () => {
     expect(text).not.toMatch(/controlled company/);
   });
 
-  it("signalprism_investor words a legacy stake without an unknown issuer", async () => {
-    const { text } = await callTool(client, "signalprism_investor", { investor: "sample-activist" });
+  it("signalprism_investor_profile words a legacy stake without an unknown issuer", async () => {
+    const { text } = await callTool(client, "signalprism_investor_profile", { investor: "sample-activist" });
     expect(text).toContain("older-format activist stake filing, details not parsed, filed 2026-08-13");
     expect(text).not.toMatch(/unknown issuer|size not in the filing data/);
   });
@@ -80,31 +80,31 @@ describe("investor tools", () => {
     legacy.formType = "SC 13G";
     legacy.issuer = { cik: null, ticker: "DFLI", name: "Delta Fern Logistics Inc", onWatchlist: false, heldVia: null };
     fake.bodies["m10/investor-sample-activist"] = JSON.stringify(body);
-    const { text } = await callTool(client, "signalprism_investor", { investor: "sample-activist" });
+    const { text } = await callTool(client, "signalprism_investor_profile", { investor: "sample-activist" });
     expect(text).toContain("older-format passive stake filing in Delta Fern Logistics Inc (DFLI), details not parsed, filed 2026-08-13");
   });
 
-  it("signalprism_investor answers an unknown name with the followed investors, as an error", async () => {
-    const { text, isError } = await callTool(client, "signalprism_investor", { investor: "buffett" });
+  it("signalprism_investor_profile answers an unknown name with the followed investors, as an error", async () => {
+    const { text, isError } = await callTool(client, "signalprism_investor_profile", { investor: "buffett" });
     expect(isError).toBe(true);
     expect(text).toContain('does not follow an investor called "buffett"');
     expect(text).toContain("Carl Icahn (icahn)");
   });
 
-  it("signalprism_investor sends a known ticker to signalprism_ticker", async () => {
-    const { text, isError } = await callTool(client, "signalprism_investor", { investor: "bfld" });
+  it("signalprism_investor_profile sends a known ticker to signalprism_ticker", async () => {
+    const { text, isError } = await callTool(client, "signalprism_investor_profile", { investor: "bfld" });
     expect(isError).toBe(true);
     expect(text).toBe("BFLD looks like a stock ticker. Use signalprism_ticker with ticker BFLD to see which big investors hold it.");
   });
 
-  it("signalprism_investor keeps the not-followed answer for an unknown ticker-shaped name", async () => {
-    const { text } = await callTool(client, "signalprism_investor", { investor: "ZZZZ" });
+  it("signalprism_investor_profile keeps the not-followed answer for an unknown ticker-shaped name", async () => {
+    const { text } = await callTool(client, "signalprism_investor_profile", { investor: "ZZZZ" });
     expect(text).toContain('does not follow an investor called "ZZZZ"');
   });
 
-  it("signalprism_investor lists the candidates when a name is ambiguous", async () => {
+  it("signalprism_investor_profile lists the candidates when a name is ambiguous", async () => {
     fake.bodies["m10/investors"] = JSON.stringify(m10("investors"));
-    const { text, isError } = await callTool(client, "signalprism_investor", { investor: "a" });
+    const { text, isError } = await callTool(client, "signalprism_investor_profile", { investor: "a" });
     expect(isError).toBe(true);
     expect(text).toContain("matches");
     expect(text).toContain("Ask again with one of these names");
@@ -112,30 +112,44 @@ describe("investor tools", () => {
 
   it("never shows the user's holdings, only watch-list and held-via words", async () => {
     const answers = [
-      await callTool(client, "signalprism_investors", { days: 400 }),
-      await callTool(client, "signalprism_investor", { investor: "sample-activist" }),
+      await callTool(client, "signalprism_investor_activity", { days: 400 }),
+      await callTool(client, "signalprism_investor_profile", { investor: "sample-activist" }),
       await callTool(client, "signalprism_ticker", { ticker: "BFLD" }),
     ];
     for (const { text } of answers) expect(text).not.toMatch(/your (position|holding|shares)|portfolio total/i);
   });
 
   it("can be switched off in the config", async () => {
+    const off = await connectToFakeSignalPrism({ tools: { signalprism_investor_profile: false } });
+    const names = (await off.client.listTools()).tools.map((t) => t.name);
+    expect(names).toContain("signalprism_investor_activity");
+    expect(names).not.toContain("signalprism_investor_profile");
+    await off.client.close();
+    await stopFakeSignalPrism(off.fake);
+  });
+
+  it("still honours the 0.9.x config key, and lists no old tool name", async () => {
+    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
     const off = await connectToFakeSignalPrism({ tools: { signalprism_investor: false } });
     const names = (await off.client.listTools()).tools.map((t) => t.name);
-    expect(names).toContain("signalprism_investors");
+    expect(names).not.toContain("signalprism_investor_profile");
+    expect(names).toContain("signalprism_investor_activity");
     expect(names).not.toContain("signalprism_investor");
+    expect(names).not.toContain("signalprism_investors");
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("signalprism_investor is now signalprism_investor_profile"));
+    warn.mockRestore();
     await off.client.close();
     await stopFakeSignalPrism(off.fake);
   });
 
   it("routes by investor name in the descriptions", async () => {
     const tools = Object.fromEntries((await client.listTools()).tools.map((t) => [t.name, t.description ?? ""]));
-    expect(tools.signalprism_investor).toContain('"what has Icahn filed lately?"');
-    expect(tools.signalprism_investor).toContain("use signalprism_investors");
-    expect(tools.signalprism_investors).toContain('"which big investors are active?"');
-    expect(tools.signalprism_investors).toContain("use signalprism_investor;");
-    for (const name of ["signalprism_investor", "signalprism_investors"]) expect(tools[name]).toContain("not recommendations");
-    expect(tools.signalprism_investor).toContain('Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker.');
+    expect(tools.signalprism_investor_profile).toContain('"what has Icahn filed lately?"');
+    expect(tools.signalprism_investor_profile).toContain("use signalprism_investor_activity");
+    expect(tools.signalprism_investor_activity).toContain('"which big investors are active?"');
+    expect(tools.signalprism_investor_activity).toContain("use signalprism_investor_profile;");
+    for (const name of ["signalprism_investor_profile", "signalprism_investor_activity"]) expect(tools[name]).toContain("not recommendations");
+    expect(tools.signalprism_investor_profile).toContain('Only for a named investor or fund, never a stock ticker; for \"which big investors hold <TICKER>\" use signalprism_ticker.');
     for (const name of ["signalprism_ticker", "signalprism_recent", "prism_ticker_overview"]) expect(tools[name], name).toContain("which big investors hold it");
   });
 });
