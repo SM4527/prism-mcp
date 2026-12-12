@@ -109,6 +109,8 @@ export const Stake = z.looseObject({
   isLegacy: z.boolean(),
   excluded: z.boolean(),
   secUrl: z.string(),
+  /** Added in SignalPrism 0.6.1: issuer-level, the same on every row of an issuer. */
+  open: z.boolean().optional(),
 });
 
 export const Holding = z.looseObject({
@@ -214,6 +216,8 @@ export const SignalItem = z.strictObject({
   source: z.string().optional(),
   investor_id: z.number().int().nullable().optional(),
   superinvestor: Superinvestor.nullable().optional(),
+  /** Added in SignalPrism 0.6.1: "Class A" when the buys' security title names a class, else null. */
+  security_class: z.string().nullable().optional(),
 });
 
 export const SignalsResponse = z.strictObject({
@@ -263,6 +267,8 @@ export const ClustersResponse = z.strictObject({
 
 export const TickerResponse = z.strictObject({
   as_of: z.string(),
+  /** Added in SignalPrism 0.6.1: false for a ticker only a followed investor holds (empty signals and clusters). */
+  tracked: z.boolean().optional(),
   ticker: z.string(),
   company: z.string().nullable(),
   held_via: heldVia,

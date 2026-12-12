@@ -237,7 +237,8 @@ export function signalText(s: SignalItem, explainScore = false): string {
     ? `ROUND TRIP, not a buy: bought ${sharesText(s.shares)} (${dollars(s.value_usd)}) and sold ${sold} the same day`
     : `bought ${dollars(s.value_usd)}, ${pct}`;
   const own = s.round_trip ? `insider trades of ${s.ticker ?? "this issuer"}'s own shares` : ownSharesText(s.ticker);
-  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${own}; ${who}, ${roleText(s.role)}, ${did}, on ${s.txn_date}, filed ${s.filed_at}, ${explainScore ? scoreText(s) : `score ${s.score}`}${badges}${heldText(s.held_via)}`;
+  const shareClass = s.security_class ? ` (${s.security_class})` : "";
+  const line = `${s.ticker ?? "no ticker"} (${s.company ?? "unknown"}): ${own}${shareClass}; ${who}, ${roleText(s.role)}, ${did}, on ${s.txn_date}, filed ${s.filed_at}, ${explainScore ? scoreText(s) : `score ${s.score}`}${badges}${heldText(s.held_via)}`;
   return [line, ...extra].join("\n  ");
 }
 
