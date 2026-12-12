@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0
+
+- Renamed `signalprism_investors` to `signalprism_investor_activity` and `signalprism_investor` to `signalprism_investor_profile`; there are no aliases. A config that switches the old names off under `apps.signalprism.tools` still works in 0.10.x, with a warning on stderr; switch the new names instead. The old keys are dropped in 0.11.
+- Investor answers state stake direction (up, down, unchanged or new stake), group stakes by issuer into open stakes, exits and filings without a size, phrase 13F weights as a share of the investor's portfolio, mark holdings with no ticker, say when a list is cut ("showing latest 3 of 14 Form 4 trades") and name what the last activity was.
+- `signalprism_ticker` and `prism_ticker_overview` show big investors for tickers not on the watch list (SignalPrism 0.6.1 or newer). A ticker nobody follows now says `SignalPrism has no data for X: not on your watch list and no followed investor holds it.`
+- Accepts SignalPrism 0.6.1's new fields (`tracked`, `open`, `security_class`); a signal whose security title names a class shows it, such as `(Class A)`. Still works with SignalPrism 0.6.0.
+- Clearer descriptions for the status, data-quality, drift, clusters, fund-overlap, investor and ticker tools. `signalprism_clusters` `days` is now limited to 1 to 400.
+- Server instructions are sent when a client connects.
+
 ## 0.9.1
 
 - Releases now publish to npm (trusted publishing with provenance) and the MCP Registry from GitHub Actions. No server changes.
