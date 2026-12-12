@@ -144,3 +144,22 @@ ACMR (ACME ROBOTICS CORP): insider buys of ACMR's own shares; Mensah Priya, dire
 ```
 
 The SignalPrism sample stack has no linked holdings (`held_via` is `null`), so `heldOnly: true` returns nothing there; the rows above are unfiltered.
+
+## Example: one investor
+
+Question: *What does Joint Holder Partners hold, and what has it filed?*
+
+The model calls `signalprism_investor` with `investor: "joint holder"`. Stake filings are grouped by issuer, with the direction of each change in words. 13F weights are shares of the investor's own portfolio (synthetic data, abridged):
+
+```text
+Open stakes (5% or more):
+  activist stake filing (over 5%): 6.28% (down from 8.06%) in Joint Test Corp (JNTX), filed 2026-12-10
+    earlier filings: 8.06% (down from 9.45%), filed 2026-11-20; 9.45% (down from 12.55%), filed 2026-10-14; 12.55% (new stake), filed 2026-09-02
+  activist stake filing (over 5%): 40% (unchanged) in Quill Harbor Foods Inc (no ticker), filed 2026-12-03
+Exited (now below 5%):
+  activist stake filing: 4.1% (down from 8%), now below 5% in Cedar Test Corp (no ticker), filed 2026-11-05
+Latest 13F (...): period 2026-09-30, filed 2026-11-14, 87 holdings. Showing the top 3 of 87 by value. 13F weights are shares of the investor's portfolio, not ownership of the company.
+  UNLISTED WIDGETS LTD (no ticker): 50,000 shares, $1,900,000, 18.8% of Joint Holder Partners (synthetic)'s 13F portfolio
+```
+
+`signalprism_investors` says when it shows only the latest 3 of a longer list, and names what the last activity was, such as `last activity 2026-12-11 (Form 4 buy)`.

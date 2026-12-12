@@ -10,11 +10,42 @@ type Investor = InvestorsResponse["investors"][number];
 
 const EVENTS_SHOWN = 3;
 
+/** "13D/A" from "SCHEDULE 13D/A"; the form type as it is when it has no 13D or 13G. */
+function stakeForm(formType: string): string {
+  return formType.match(/13[DG](\/A)?/)?.[0] ?? formType;
+}
+
+/**
+ * What the last-activity date was: the filings of that date, such as "13F filed", "13D/A filed" or "Form 4 sell".
+ * Empty when no filing in the window matches (the date may be older than the window).
+ */
+function activityKind(i: Investor): string {
+  const date = i.lastActivity;
+  const kinds = [
+    ...(i.latest13f?.filedAt === date ? ["13F filed"] : []),
+    ...i.recent.stakes.filter((s) => s.filedAt === date).map((s) => `${stakeForm(s.formType)} filed`),
+    ...i.recent.trades.filter((t) => t.filedAt === date).map((t) => `Form 4 ${t.side}`),
+  ];
+  return kinds.length > 0 ? ` (${[...new Set(kinds)].join(", ")})` : "";
+}
+
+/** "showing latest 3 of 14 Form 4 trades" when the list is cut, else an empty list. */
+function cutNote(shown: number, all: number, noun: string): string[] {
+  return all > shown ? [`  showing latest ${shown} of ${plural(all, noun)}`] : [];
+}
+
 function investorLines(i: Investor, days: number): string[] {
   const f13 = i.latest13f ? `latest 13F period ${i.latest13f.period} (filed ${i.latest13f.filedAt})` : "no 13F on file";
   const { stakes, trades } = i.recent;
-  const head = `${i.displayName}${i.style ? ` (${i.style})` : ""}: last activity ${i.lastActivity ?? "none"}; ${plural(i.openStakes, "open stake")}; ${f13}; in the last ${plural(days, "day")}: ${plural(stakes.length, "stake filing")}, ${plural(trades.length, "Form 4 trade")}.`;
-  return [head, ...stakes.slice(0, EVENTS_SHOWN).map((s) => `  ${stakeText(s)}`), ...trades.slice(0, EVENTS_SHOWN).map((t) => `  ${tradeText(t)}`)];
+  const last = i.lastActivity ? `last activity ${i.lastActivity}${activityKind(i)}` : "last activity none";
+  const head = `${i.displayName}${i.style ? ` (${i.style})` : ""}: ${last}; ${plural(i.openStakes, "open stake")}; ${f13}; in the last ${plural(days, "day")}: ${plural(stakes.length, "stake filing")}, ${plural(trades.length, "Form 4 trade")}.`;
+  return [
+    head,
+    ...stakes.slice(0, EVENTS_SHOWN).map((s) => `  ${stakeText(s)}`),
+    ...cutNote(EVENTS_SHOWN, stakes.length, "stake filing"),
+    ...trades.slice(0, EVENTS_SHOWN).map((t) => `  ${tradeText(t)}`),
+    ...cutNote(EVENTS_SHOWN, trades.length, "Form 4 trade"),
+  ];
 }
 
 /** Register `signalprism_investors`. */

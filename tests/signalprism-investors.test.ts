@@ -60,7 +60,7 @@ describe("investor tools", () => {
 
   it("signalprism_investor shows stakes, trades, 13F holdings and excluded issuers in words", async () => {
     const { text } = await callTool(client, "signalprism_investor", { investor: "sample-activist" });
-    expect(text).toContain("activist stake filing (over 5%): 8.3% (was 8%) in Delta Fern Logistics Inc");
+    expect(text).toContain("activist stake filing (over 5%): 8.3% (up from 8%) in Delta Fern Logistics Inc");
     expect(text).toContain("quarterly holdings report of US-listed stocks, up to 45 days old");
     expect(text).toContain("BLUEFIELD ENERGY INC (BFLD), on your watch list: 150,000 shares");
     expect(text).toContain("Excluded in your settings (shown, never alerted): SIMPLEX HOLDINGS INC (SMPLX)");

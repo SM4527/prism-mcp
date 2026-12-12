@@ -4,12 +4,14 @@ import { NotFoundError } from "../../http.js";
 import { InvestorResponse, type InvestorsResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
-import { holdingText, issuerText, stakeText, tradeText } from "./investor-text.js";
+import { F13_WEIGHT_NOTE, holdingText, issuerText, stakeLines, tradeText } from "./investor-text.js";
 import { asOfLine, FILING_WORDS, F13_WORDS, listLines, plural, SIGNAL_NOTICE } from "./shared.js";
 
 type Followed = InvestorsResponse["investors"][number];
 
 const HOLDINGS_SHOWN = 10;
+const STAKES_CAP = 200;
+const TRADES_CAP = 100;
 
 /** The investor a name points at: an exact slug or display name, else the one whose slug or name contains it. */
 export function findInvestor(investors: Followed[], name: string): { match?: Followed; candidates: Followed[] } {
@@ -50,10 +52,10 @@ function notFound(name: string, followed: Followed[], candidates: Followed[]) {
   return error(text);
 }
 
-function f13Lines(f13: NonNullable<InvestorResponse["f13"]>): string[] {
+function f13Lines(f13: NonNullable<InvestorResponse["f13"]>, investor: string): string[] {
   const pending = f13.newHoldingsPending ? " A 13F amendment with new holdings is pending and not merged yet." : "";
-  const head = `Latest 13F (${F13_WORDS}): period ${f13.period}, filed ${f13.filedAt}, ${plural(f13.holdingCount, "holding")}.${pending} Top ${Math.min(HOLDINGS_SHOWN, f13.holdings.length)} by value:`;
-  return [head, ...f13.holdings.slice(0, HOLDINGS_SHOWN).map((h) => `  ${holdingText(h)}`)];
+  const head = `Latest 13F (${F13_WORDS}): period ${f13.period}, filed ${f13.filedAt}, ${plural(f13.holdingCount, "holding")}.${pending} Showing the top ${Math.min(HOLDINGS_SHOWN, f13.holdings.length)} of ${f13.holdingCount} by value. ${F13_WEIGHT_NOTE}`;
+  return [head, ...f13.holdings.slice(0, HOLDINGS_SHOWN).map((h) => `  ${holdingText(h, investor)}`)];
 }
 
 /** Register `signalprism_investor`. */
@@ -84,12 +86,12 @@ export function registerInvestor(server: McpServer, ctx: ToolContext): void {
       }
       if (!match) return notFound(investor, followed, candidates);
       const r = await ctx.signalprism.investor(match.slug);
-      const head = `${r.displayName}${r.style ? ` (${r.style})` : ""}: ${plural(r.stakes.length, "stake filing")}, ${plural(r.trades.length, "Form 4 trade")}${r.enabled ? "" : ", currently switched off in SignalPrism"}.`;
+      const head = `${r.displayName}${r.style ? ` (${r.style})` : ""}: ${plural(r.stakes.length, "stake filing")}${r.stakes.length >= STAKES_CAP ? ` (SignalPrism sends at most ${STAKES_CAP})` : ""}, ${plural(r.trades.length, "Form 4 trade")}${r.trades.length >= TRADES_CAP ? ` (SignalPrism sends at most ${TRADES_CAP})` : ""}${r.enabled ? "" : ", currently switched off in SignalPrism"}.`;
       const excluded = r.excludedIssuers.map((e) => issuerText(e.issuer));
       const lines = [
-        ...listLines(r.stakes.map(stakeText), "stake filings"),
+        ...stakeLines(r.stakes),
         ...listLines(r.trades.map(tradeText), "trades"),
-        ...(r.f13 ? f13Lines(r.f13) : ["No 13F on file."]),
+        ...(r.f13 ? f13Lines(r.f13, r.displayName) : ["No 13F on file."]),
         ...(excluded.length > 0 ? [`Excluded in your settings (shown, never alerted): ${excluded.join("; ")}.`] : []),
         ...(r.unresolvedExclusions.length > 0 ? [`Exclusions SignalPrism could not match to an issuer yet: ${r.unresolvedExclusions.join(", ")}.`] : []),
       ];
