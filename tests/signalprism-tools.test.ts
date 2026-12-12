@@ -148,7 +148,7 @@ describe("signalprism_ticker", () => {
   it("answers an unknown ticker in plain words", async () => {
     const { isError, text } = await callTool(client, "signalprism_ticker", { ticker: "ZZZZ" });
     expect(isError).toBe(true);
-    expect(text).toBe("SignalPrism does not track ZZZZ (not in holdings or watchlist)");
+    expect(text).toBe("SignalPrism has no data for ZZZZ: not on your watch list and no followed investor holds it.");
   });
 });
 

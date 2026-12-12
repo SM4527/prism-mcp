@@ -115,6 +115,18 @@ describe("demo mode", () => {
     expect((await callTool(client, "signalprism_status")).text).toContain("Investors: ");
   });
 
+  it("answers a ticker only a followed investor holds, in both ticker tools", async () => {
+    const client = await demoClient();
+    const ticker = await callTool(client, "signalprism_ticker", { ticker: "FRNW" });
+    expect(ticker.isError).toBe(false);
+    expect(ticker.text).toContain("Not on your SignalPrism watch list, so no insider signals.");
+    expect(ticker.text).toContain("Big investors (");
+    const overview = await callTool(client, "prism_ticker_overview", { ticker: "FRNW" });
+    expect(overview.isError).toBe(false);
+    expect(overview.text).toContain("Sample Activist LP (synthetic)");
+    expect(overview.structured).toMatchObject({ sources: { folioprism: "answered", signalprism: "answered" } });
+  });
+
   it("refuses --demo with --config or PRISM_MCP_CONFIG", () => {
     expect(() => loadConfig({}, ["--demo", "--config", "config.example.json"])).toThrow(/--demo can't be combined/);
     expect(() => loadConfig({ PRISM_MCP_CONFIG: "config.example.json" }, ["--demo"])).toThrow(/--demo can't be combined/);

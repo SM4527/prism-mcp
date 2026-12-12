@@ -34,7 +34,9 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     async ({ ticker }) => {
       const r = await ctx.signalprism.ticker(ticker.toUpperCase());
       const held = r.held_via === null ? "not held" : `you hold it: ${r.held_via === "funds" ? "via funds" : "directly"}`;
-      const head = `${r.ticker} (${r.company ?? "unknown"}), ${ownSharesText(r.ticker)}, ${held}. ${plural(r.signals.length, "signal")} since ${r.since}, ${r.plan_count} of them plan buys, ${plural(r.clusters.length, "cluster")}.`;
+      const head = r.tracked === false
+        ? `${r.ticker} (${r.company ?? "unknown"}): Not on your SignalPrism watch list, so no insider signals.`
+        : `${r.ticker} (${r.company ?? "unknown"}), ${ownSharesText(r.ticker)}, ${held}. ${plural(r.signals.length, "signal")} since ${r.since}, ${r.plan_count} of them plan buys, ${plural(r.clusters.length, "cluster")}.`;
       const lines = [
         ...listLines(r.signals.map((s) => signalText(s, true)), "signals"),
         ...listLines(r.clusters.map((c) => clusterText(c, r.signals)), "clusters"),

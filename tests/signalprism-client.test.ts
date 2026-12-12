@@ -43,7 +43,7 @@ describe("SignalPrism client", () => {
 
   it("does not cache a failure", async () => {
     const client = createSignalPrismClient(fake.baseUrl);
-    const message = "SignalPrism does not track NOPE (not in holdings or watchlist)";
+    const message = "SignalPrism has no data for NOPE: not on your watch list and no followed investor holds it.";
     await expect(client.ticker("NOPE")).rejects.toThrow(message);
     await expect(client.ticker("NOPE")).rejects.toThrow(message);
     expect(fake.requests).toHaveLength(2);

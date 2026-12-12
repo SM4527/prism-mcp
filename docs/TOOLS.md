@@ -163,3 +163,17 @@ Latest 13F (...): period 2026-09-30, filed 2026-11-14, 87 holdings. Showing the 
 ```
 
 `signalprism_investors` says when it shows only the latest 3 of a longer list, and names what the last activity was, such as `last activity 2026-12-11 (Form 4 buy)`.
+
+## Example: a ticker not on your watch list
+
+Question: *Which big investors hold FRNW?*
+
+SignalPrism 0.6.1 or newer answers for a ticker that is not on your watch list when a followed investor holds it. The model calls `signalprism_ticker` (or `prism_ticker_overview`, which shows your own exposure beside it). Example response (abridged, sample data):
+
+```text
+FRNW (Fernwood Dynamics Inc): Not on your SignalPrism watch list, so no insider signals.
+Big investors (followed investors with a stake, a 13F holding or Form 4 trades here; ...):
+  Sample Activist LP (synthetic): 13F as of 2026-09-30: 60,000 shares
+```
+
+A ticker nobody follows still answers `SignalPrism has no data for ZZZZ: not on your watch list and no followed investor holds it.` Older SignalPrism versions answer that for every unwatched ticker.
