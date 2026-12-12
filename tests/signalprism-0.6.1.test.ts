@@ -47,36 +47,49 @@ describe("SignalPrism 0.6.1 captures", () => {
 });
 
 describe("security_class on signals", () => {
-  /** signalprism_recent answered from the 0.6.0-era body, optionally with security_class null added to each signal. */
-  async function recent(addNull: boolean) {
+  /** Adds security_class: null to every signal of a 0.6.0-era body. */
+  const withNullClass = (name: string) => {
+    const raw = JSON.parse(readFileSync(`fixtures/signalprism/${name}.json`, "utf8"));
+    for (const signal of raw.signals) signal.security_class = null;
+    return JSON.stringify(raw);
+  };
+
+  /** One tool call against a fake whose bodies may be overridden. */
+  async function call(tool: string, args: Record<string, unknown>, bodies: Record<string, string>) {
     const { client, fake } = await connectToFakeSignalPrism();
-    if (addNull) {
-      for (const name of ["signals"]) {
-        const raw = JSON.parse(readFileSync(`fixtures/signalprism/${name}.json`, "utf8"));
-        for (const signal of raw.signals) signal.security_class = null;
-        fake.bodies[name] = JSON.stringify(raw);
-      }
-    }
-    const result = await callTool(client, "signalprism_recent");
+    Object.assign(fake.bodies, bodies);
+    const result = await callTool(client, tool, args);
     await client.close();
     await stopFakeSignalPrism(fake);
     return result;
   }
 
-  it("leaves signalprism_recent text unchanged when it is null", async () => {
-    const before = await recent(false);
-    const after = await recent(true);
+  it.each([
+    ["signalprism_recent", {}, "signals"],
+    ["signalprism_recent with plan buys", { includePlan: true }, "signals-with-plan"],
+  ])("leaves %s unchanged when it is null", async (_label, args, body) => {
+    const before = await call("signalprism_recent", args, {});
+    const after = await call("signalprism_recent", args, { [body]: withNullClass(body) });
     expect(after.text).toBe(before.text);
     expect(after.text).not.toContain("(Class");
   });
 
+  it("keeps signalprism_clusters free of it: clusters carry no security_class", async () => {
+    const raw = JSON.parse(readFileSync("fixtures/signalprism/0.6.1/clusters.json", "utf8"));
+    expect(() => parseClusters({ ...raw, clusters: raw.clusters.map((c: object) => ({ ...c, security_class: null })) })).toThrow();
+    const { text } = await call("signalprism_clusters", {}, { clusters: JSON.stringify(raw) });
+    expect(text).not.toContain("(Class");
+  });
+
+  it("leaves a ticker answer with signals and a cluster unchanged when it is null", async () => {
+    const before = await call("signalprism_ticker", { ticker: "ACMR" }, {});
+    const after = await call("signalprism_ticker", { ticker: "ACMR" }, { "ticker-ACMR": withNullClass("ticker-ACMR") });
+    expect(before.text).toContain("cluster");
+    expect(after.text).toBe(before.text);
+  });
+
   it("shows the class after the ticker's own shares when it is set", async () => {
-    const { client, fake } = await connectToFakeSignalPrism();
-    const raw = JSON.parse(readFileSync("fixtures/signalprism/0.6.1/signals.json", "utf8"));
-    fake.bodies.signals = JSON.stringify(raw);
-    const { text } = await callTool(client, "signalprism_recent");
-    await client.close();
-    await stopFakeSignalPrism(fake);
+    const { text } = await call("signalprism_recent", {}, { signals: readFileSync("fixtures/signalprism/0.6.1/signals.json", "utf8") });
     expect(text).toMatch(/own shares \(Class A\);/);
   });
 });
