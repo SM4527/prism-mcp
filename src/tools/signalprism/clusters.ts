@@ -20,7 +20,7 @@ export function registerClusters(server: McpServer, ctx: ToolContext): void {
         " " +
         SIGNAL_NOTICE,
       inputSchema: {
-        days: z.number().int().positive().optional().describe("Look-back in days: clusters since today minus days. Integer 1 to 400, e.g. 90. Omit for the default of 30."),
+        days: z.number().int().min(1).max(400).optional().describe("Look-back in days: clusters since today minus days. Integer 1 to 400, e.g. 90. Omit for the default of 30."),
       },
       outputSchema: ClustersResponse.shape,
     },
