@@ -52,6 +52,8 @@ To use it from a chat app, add it to LM Studio (local, recommended for real data
 
 15 tools in all. The 13 FolioPrism and SignalPrism tools can each be switched off in the config (SignalPrism is off until you enable it there). Full list, parameters and example answers: [docs/TOOLS.md](docs/TOOLS.md).
 
+Read-only by design: there are no tools that change anything. Editing the watch list, alert rules or drift limits stays in FolioPrism and SignalPrism themselves.
+
 <details>
 <summary>More screenshots</summary>
 
