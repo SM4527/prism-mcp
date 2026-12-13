@@ -16,7 +16,7 @@ function stakeForm(formType: string): string {
 }
 
 /**
- * What the last-activity date was: the filings of that date, such as "13F filed", "13D/A filed" or "Form 4 sell".
+ * What the last-activity date was: the filings of that date, such as "13F filed", "13D/A filed" or "Form 4 sell filed".
  * Empty when no filing in the window matches (the date may be older than the window).
  */
 function activityKind(i: Investor): string {
@@ -24,7 +24,7 @@ function activityKind(i: Investor): string {
   const kinds = [
     ...(i.latest13f?.filedAt === date ? ["13F filed"] : []),
     ...i.recent.stakes.filter((s) => s.filedAt === date).map((s) => `${stakeForm(s.formType)} filed`),
-    ...i.recent.trades.filter((t) => t.filedAt === date).map((t) => `Form 4 ${t.side}`),
+    ...i.recent.trades.filter((t) => t.filedAt === date).map((t) => `Form 4 ${t.side} filed`),
   ];
   return kinds.length > 0 ? ` (${[...new Set(kinds)].join(", ")})` : "";
 }

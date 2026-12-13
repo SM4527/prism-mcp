@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PACKAGE_ROOT } from "./config.js";
+import { normalizeTicker } from "./folioprism/ticker.js";
 import { etToIso } from "./signalprism/time.js";
 import { type GetOptions, type JsonSource, NotFoundError, PrismAppError } from "./http.js";
 
@@ -30,7 +31,7 @@ export function demoNow(): number {
 const num = (value: string | null): number | undefined => (value === null ? undefined : Number(value));
 
 function exposure(params: URLSearchParams): Doc {
-  const ticker = (params.get("ticker") ?? "").toUpperCase();
+  const ticker = normalizeTicker(params.get("ticker") ?? "");
   const file = `folioprism/exposure/${ticker}.json`;
   if (/^[A-Z0-9.-]+$/.test(ticker) && existsSync(join(DEMO_DIR, file))) return read(file);
   const notHeld = read("folioprism/exposure-not-held.json");

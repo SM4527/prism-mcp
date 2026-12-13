@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+
+- `folioprism_stock_exposure` and `prism_ticker_overview` match share-class tickers written either way (BRK-B or BRK.B) instead of failing. Stake filings below 5% with no earlier filing on file read as exit filings, not new stakes. Form 4 activity dates say "filed".
+
 ## 0.10.0
 
 - Renamed `signalprism_investors` to `signalprism_investor_activity` and `signalprism_investor` to `signalprism_investor_profile`; there are no aliases. A config that switches the old names off under `apps.signalprism.tools` still works in 0.10.x, with a warning on stderr; switch the new names instead. The old keys are dropped in 0.11.

@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import * as z from "zod";
+import { normalizeTicker } from "../../folioprism/ticker.js";
 import { NotFoundError } from "../../http.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
@@ -55,7 +56,7 @@ function note(app: string, p: Part<unknown>): string[] {
 /** The analysis, plus `/api/exposure` for a ticker outside the Top 50 (null for Top 50 stocks and FolioPrism older than 1.5.0). */
 async function folioprismLookup(ctx: ToolContext, symbol: string) {
   const analysis = await ctx.folioprism.analysis(false);
-  const inTop50 = analysis.intersection.rows.some((r) => r.ticker.toUpperCase() === symbol);
+  const inTop50 = analysis.intersection.rows.some((r) => normalizeTicker(r.ticker) === normalizeTicker(symbol));
   return { analysis, exposure: inTop50 ? null : await ctx.folioprism.exposure(symbol) };
 }
 
