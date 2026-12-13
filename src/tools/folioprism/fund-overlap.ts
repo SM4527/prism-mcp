@@ -45,7 +45,7 @@ export function registerFundOverlap(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism fund overlap",
       description:
-        "Stocks from the Top 50 stock intersection that two held funds both own, with each fund's weight in that stock and the percent of the portfolio it adds. Use to check whether two funds you hold duplicate each other. Needs fundA and fundB (tickers of held funds; a stock ticker is rejected) and an optional limit (1-50, default 10). " +
+        "Stocks that two held funds both own, from FolioPrism's Top 50 stock intersection: per stock, each fund's weight inside that fund and the percent of your portfolio it adds through that fund. Use for \"do VTI and QQQ duplicate each other?\". Needs fundA and fundB (tickers of held funds; a stock ticker is rejected) and an optional limit (1-50, default 10). If the funds share no Top 50 stock the answer says they share 0. Smaller positions outside the Top 50 are not counted. For one stock across all funds use folioprism_stock_exposure. " +
         DATA_NOTICE,
       inputSchema: {
         fundA: z.string().min(1).describe('Ticker of a fund you hold, e.g. "VTI". Case-insensitive. Must be a held fund, not a stock.'),

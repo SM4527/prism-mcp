@@ -55,7 +55,7 @@ body:
       label: Questions you asked and what happened
       description: For a wrong pick, the question, the tool it called, and the tool you expected.
       placeholder: |
-        "Which big investors hold BFLD?" → called signalprism_investor, expected signalprism_ticker
+        "Which big investors hold BFLD?" → called signalprism_investor_profile, expected signalprism_ticker
   - type: checkboxes
     id: privacy
     attributes:

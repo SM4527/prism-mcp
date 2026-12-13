@@ -107,7 +107,7 @@ export function registerStatus(server: McpServer, ctx: ToolContext): void {
     {
       title: "Prism status",
       description:
-        "Shows which Prism apps are configured and reachable, whether each points at the sample or personal stack, which tools are enabled, and the detail level. If enabled, signalprism_status gives SignalPrism's polling health and folioprism_data_quality gives FolioPrism's data freshness.",
+        "Setup check: which Prism apps are configured and reachable, sample or personal stack, which tools are enabled and the detail level (percent or full). Use for \"is Prism connected?\" or before other calls when a tool fails. Each app shows enabled, reachable, stack and its enabled tools; SignalPrism also shows its last poll. For FolioPrism data freshness use folioprism_data_quality and for SignalPrism polling health use signalprism_status, if enabled. No tickers or holdings.",
       inputSchema: {},
       outputSchema: StatusOutput,
     },

@@ -83,7 +83,7 @@ export function registerDataQuality(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism data quality",
       description:
-        `How fresh and complete FolioPrism's data is: price time, stale or unpriced tickers, holdings dates, fund holdings older than ${STALE_DAYS} days, look-through coverage (overall and of stock exposure) and funds without holdings data. ` +
+        `Data freshness and coverage of FolioPrism only: price time, stale or unpriced tickers, the oldest fund holdings and the benchmark holdings date, fund holdings older than ${STALE_DAYS} days, look-through coverage (of the portfolio, of fund value and of stock exposure) and funds without holdings data. Use for "is my portfolio data up to date?" or when another FolioPrism answer seems incomplete. Not a connection check: for "is Prism connected?" use prism_status; for SignalPrism polling health use signalprism_status, if enabled. Percentages and dates only. ` +
         DATA_NOTICE,
       inputSchema: {},
       outputSchema: Output,

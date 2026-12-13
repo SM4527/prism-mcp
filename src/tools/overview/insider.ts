@@ -8,6 +8,8 @@ export const LATEST_SIGNALS = 5;
 
 export const InsiderSection = z.object({
   as_of: z.string(),
+  /** False for a ticker not on the watch list that a followed investor holds (SignalPrism 0.6.1+). */
+  tracked: z.boolean().optional(),
   held_via: z.enum(["direct", "funds"]).nullable(),
   since: z.string(),
   signal_count: z.number().int(),
@@ -39,6 +41,7 @@ export function insiderSection(r: TickerResponse): { data: InsiderSection; text:
   const roundTrips = r.round_trip_count ?? r.signals.filter((s) => s.round_trip).length;
   const data = {
     as_of: r.as_of,
+    ...(r.tracked !== undefined && { tracked: r.tracked }),
     held_via: r.held_via,
     since: r.since,
     signal_count: r.signals.length,
@@ -48,6 +51,10 @@ export function insiderSection(r: TickerResponse): { data: InsiderSection; text:
     clusters: r.clusters,
     investors: r.investors ?? null,
   };
+  if (r.tracked === false) {
+    const none = `Insiders (SignalPrism, ${asOfLine(r.as_of)}): not on your SignalPrism watch list, so no insider signals.`;
+    return { data, text: [none, ...bigInvestorsLines(r.investors)] };
+  }
   const head = `Insiders (SignalPrism, ${asOfLine(r.as_of)}): ${plural(r.signals.length, "signal")} since ${r.since}, ${plural(roundTrips, "round trip")} (not ${roundTrips === 1 ? "a buy" : "buys"}), ${plural(r.plan_count, "plan buy")}, ${plural(r.clusters.length, "cluster")}.`;
   const more = r.signals.length > latest.length ? [`Showing the latest ${latest.length} of ${r.signals.length}.`] : [];
   return { data, text: [head, ...latest.map((s) => signalText(s, true)), ...more, ...r.clusters.map((c) => clusterText(c, r.signals)), ...bigInvestorsLines(r.investors)] };

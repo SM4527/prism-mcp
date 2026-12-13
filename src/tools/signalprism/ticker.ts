@@ -16,7 +16,7 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     {
       title: "SignalPrism one ticker",
       description:
-        "Only the full 12-month insider history for one ticker: every buy including plan buys (flagged by a plan badge), all clusters, and per-filing valuation and returns; funds and foreign issuers are accepted. Use this instead of prism_ticker_overview when the user asks for every buy, plan buys, or the full history of one ticker. " +
+        "Only insider and big-investor history for one ticker: every insider buy in the last 12 months including plan buys (flagged by a plan badge), clusters, per-filing valuation and returns, and which followed investors hold it (also for a ticker not on the watch list, then with no insider signals). Use for \"every insider buy in X\" or \"which big investors hold X\". Use this instead of prism_ticker_overview when the user asks for every buy, plan buys, or the full history of one ticker. Funds and foreign issuers are accepted. " +
         HOLDINGS_NOTICE +
         " " +
         VALUATION_NOTICE +
@@ -34,7 +34,9 @@ export function registerTicker(server: McpServer, ctx: ToolContext): void {
     async ({ ticker }) => {
       const r = await ctx.signalprism.ticker(ticker.toUpperCase());
       const held = r.held_via === null ? "not held" : `you hold it: ${r.held_via === "funds" ? "via funds" : "directly"}`;
-      const head = `${r.ticker} (${r.company ?? "unknown"}), ${ownSharesText(r.ticker)}, ${held}. ${plural(r.signals.length, "signal")} since ${r.since}, ${r.plan_count} of them plan buys, ${plural(r.clusters.length, "cluster")}.`;
+      const head = r.tracked === false
+        ? `${r.ticker} (${r.company ?? "unknown"}): Not on your SignalPrism watch list, so no insider signals.`
+        : `${r.ticker} (${r.company ?? "unknown"}), ${ownSharesText(r.ticker)}, ${held}. ${plural(r.signals.length, "signal")} since ${r.since}, ${r.plan_count} of them plan buys, ${plural(r.clusters.length, "cluster")}.`;
       const lines = [
         ...listLines(r.signals.map((s) => signalText(s, true)), "signals"),
         ...listLines(r.clusters.map((c) => clusterText(c, r.signals)), "clusters"),

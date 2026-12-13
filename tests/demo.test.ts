@@ -41,8 +41,8 @@ const CALLS: [string, Record<string, unknown>][] = [
   ["signalprism_recent", {}],
   ["signalprism_clusters", {}],
   ["signalprism_ticker", { ticker: "ACMR" }],
-  ["signalprism_investors", {}],
-  ["signalprism_investor", { investor: "sample" }],
+  ["signalprism_investor_activity", {}],
+  ["signalprism_investor_profile", { investor: "sample" }],
   ["signalprism_status", {}],
 ];
 
@@ -109,10 +109,22 @@ describe("demo mode", () => {
   it("shows the investor lines and answers both investor tools from the capture", async () => {
     const client = await demoClient();
     expect((await callTool(client, "prism_ticker_overview", { ticker: "BFLD" })).text).toContain("Superinvestor-held (");
-    expect((await callTool(client, "signalprism_investors", { days: 400 })).text).toContain("followed investors");
-    expect((await callTool(client, "signalprism_investor", { investor: "ICAHN" })).isError).toBe(false);
-    expect((await callTool(client, "signalprism_investor", { investor: "nobody" })).isError).toBe(true);
+    expect((await callTool(client, "signalprism_investor_activity", { days: 400 })).text).toContain("followed investors");
+    expect((await callTool(client, "signalprism_investor_profile", { investor: "ICAHN" })).isError).toBe(false);
+    expect((await callTool(client, "signalprism_investor_profile", { investor: "nobody" })).isError).toBe(true);
     expect((await callTool(client, "signalprism_status")).text).toContain("Investors: ");
+  });
+
+  it("answers a ticker only a followed investor holds, in both ticker tools", async () => {
+    const client = await demoClient();
+    const ticker = await callTool(client, "signalprism_ticker", { ticker: "FRNW" });
+    expect(ticker.isError).toBe(false);
+    expect(ticker.text).toContain("Not on your SignalPrism watch list, so no insider signals.");
+    expect(ticker.text).toContain("Big investors (");
+    const overview = await callTool(client, "prism_ticker_overview", { ticker: "FRNW" });
+    expect(overview.isError).toBe(false);
+    expect(overview.text).toContain("Sample Activist LP (synthetic)");
+    expect(overview.structured).toMatchObject({ sources: { folioprism: "answered", signalprism: "answered" } });
   });
 
   it("refuses --demo with --config or PRISM_MCP_CONFIG", () => {

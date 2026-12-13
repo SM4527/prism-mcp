@@ -115,12 +115,12 @@ describe("prism_ticker_overview", () => {
     expect(text).toContain("FolioPrism unavailable");
   });
 
-  it("says SignalPrism does not track an unwatched ticker, without HTTP wording", async () => {
+  it("says SignalPrism has no data for an unwatched ticker, without HTTP wording", async () => {
     await start();
     const { text, structured, isError } = await callTool(client, TOOL, { ticker: "zzzz" });
     expect(isError).toBe(false);
     expect(structured).toMatchObject({ insider: null, sources: { folioprism: "answered", signalprism: "not_tracked" } });
-    expect(text).toContain("SignalPrism does not track ZZZZ (not in holdings or watchlist)");
+    expect(text).toContain("SignalPrism has no data for ZZZZ: not on your watch list and no followed investor holds it.");
     expect(text).not.toMatch(/HTTP|unavailable/);
   });
 

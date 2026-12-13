@@ -1,0 +1,269 @@
+{
+  "asOf": "2026-12-12 11:44 ET",
+  "slug": "joint-holder",
+  "displayName": "Joint Holder Partners (synthetic)",
+  "style": "activist",
+  "enabled": true,
+  "filers": [
+    {
+      "cik": "0009800001",
+      "label": "Joint Holder Partners LP"
+    },
+    {
+      "cik": "0009800002",
+      "label": "J. Holder (principal)"
+    }
+  ],
+  "stakes": [
+    {
+      "accession": "9999999999-26-000911",
+      "formType": "SCHEDULE 13D/A",
+      "issuer": {
+        "cik": "0009800010",
+        "ticker": "JNTX",
+        "name": "Joint Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "6.28",
+      "prevStakePct": "8.06",
+      "open": true,
+      "eventDate": "2026-12-10",
+      "filedAt": "2026-12-10",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009911/9999999999-26-000911-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000912",
+      "formType": "SCHEDULE 13D/A",
+      "issuer": {
+        "cik": "0009800011",
+        "ticker": null,
+        "name": "Quill Harbor Foods Inc",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "40",
+      "prevStakePct": "40",
+      "open": true,
+      "eventDate": "2026-12-03",
+      "filedAt": "2026-12-03",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009912/9999999999-26-000912-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000913",
+      "formType": "SCHEDULE 13D",
+      "issuer": {
+        "cik": "0009800012",
+        "ticker": "RDGW",
+        "name": "Ridgeway Test Co",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "7.27",
+      "prevStakePct": null,
+      "open": true,
+      "eventDate": "2026-11-24",
+      "filedAt": "2026-11-24",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009913/9999999999-26-000913-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000914",
+      "formType": "SCHEDULE 13D/A",
+      "issuer": {
+        "cik": "0009800010",
+        "ticker": "JNTX",
+        "name": "Joint Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "8.06",
+      "prevStakePct": "9.45",
+      "open": true,
+      "eventDate": "2026-11-20",
+      "filedAt": "2026-11-20",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009914/9999999999-26-000914-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000915",
+      "formType": "SCHEDULE 13D/A",
+      "issuer": {
+        "cik": "0009800013",
+        "ticker": null,
+        "name": "Cedar Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "4.1",
+      "prevStakePct": "8",
+      "open": false,
+      "eventDate": "2026-11-05",
+      "filedAt": "2026-11-05",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009915/9999999999-26-000915-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000916",
+      "formType": "SCHEDULE 13D/A",
+      "issuer": {
+        "cik": "0009800010",
+        "ticker": "JNTX",
+        "name": "Joint Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "9.45",
+      "prevStakePct": "12.55",
+      "open": true,
+      "eventDate": "2026-10-14",
+      "filedAt": "2026-10-14",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009916/9999999999-26-000916-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000917",
+      "formType": "SCHEDULE 13D",
+      "issuer": {
+        "cik": "0009800010",
+        "ticker": "JNTX",
+        "name": "Joint Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": "12.55",
+      "prevStakePct": null,
+      "open": true,
+      "eventDate": "2026-09-02",
+      "filedAt": "2026-09-02",
+      "isLegacy": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009917/9999999999-26-000917-index.htm"
+    },
+    {
+      "accession": "9999999999-26-000918",
+      "formType": "SC 13D",
+      "issuer": {
+        "cik": null,
+        "ticker": null,
+        "name": null,
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "stakePct": null,
+      "prevStakePct": null,
+      "open": false,
+      "eventDate": null,
+      "filedAt": "2026-08-13",
+      "isLegacy": true,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/9999999999260009918/9999999999-26-000918-index.htm"
+    }
+  ],
+  "trades": [
+    {
+      "accession": "9999999999-26-00081",
+      "issuer": {
+        "cik": "0009800010",
+        "ticker": "JNTX",
+        "name": "Joint Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "ownerName": "Joint Holder Partners LP",
+      "side": "buy",
+      "txnDate": "2026-12-01",
+      "filedAt": "2026-12-01",
+      "shares": "1000",
+      "price": "5.00",
+      "valueUsd": "5000",
+      "plan10b51": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/index.htm"
+    },
+    {
+      "accession": "9999999999-26-00082",
+      "issuer": {
+        "cik": "0009800010",
+        "ticker": "JNTX",
+        "name": "Joint Test Corp",
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "ownerName": "Joint Holder Partners LP",
+      "side": "sell",
+      "txnDate": "2026-11-18",
+      "filedAt": "2026-11-18",
+      "shares": "1000",
+      "price": "5.00",
+      "valueUsd": "5000",
+      "plan10b51": false,
+      "excluded": false,
+      "secUrl": "https://www.sec.gov/Archives/edgar/data/9800010/index.htm"
+    }
+  ],
+  "f13": {
+    "period": "2026-09-30",
+    "filedAt": "2026-11-14",
+    "totalValueUsd": "10000000",
+    "holdingCount": 87,
+    "newHoldingsPending": false,
+    "holdings": [
+      {
+        "cusip": "000000001",
+        "nameOfIssuer": "JOINT TEST CORP",
+        "issuer": {
+          "cik": "0009800010",
+          "ticker": "JNTX",
+          "name": "Joint Test Corp",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "900000",
+        "valueUsd": "4000000",
+        "pctOfPortfolio": "40.0000",
+        "excluded": false
+      },
+      {
+        "cusip": "000000002",
+        "nameOfIssuer": "UNLISTED WIDGETS LTD",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "UNLISTED WIDGETS LTD",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "50000",
+        "valueUsd": "1900000",
+        "pctOfPortfolio": "18.8000",
+        "excluded": false
+      },
+      {
+        "cusip": "000000003",
+        "nameOfIssuer": "RIDGEWAY TEST CO",
+        "issuer": {
+          "cik": "0009800012",
+          "ticker": "RDGW",
+          "name": "Ridgeway Test Co",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "20000",
+        "valueUsd": "700000",
+        "pctOfPortfolio": "7.0000",
+        "excluded": false
+      }
+    ]
+  },
+  "excludedIssuers": [],
+  "unresolvedExclusions": []
+}

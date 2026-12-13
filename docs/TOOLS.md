@@ -18,8 +18,8 @@
 | `signalprism_recent` | Recent signals across all watched companies: scored insider purchases from SEC Form 4 filings | `days`, `minScore`, `role`, `heldOnly`, `watchedOnly`, `includePlan` |
 | `signalprism_clusters` | Across all watched companies: several insiders buying the same stock close together | `days` |
 | `signalprism_ticker` | One ticker: insider purchases over 12 months, clusters and valuation for a named stock | `ticker` |
-| `signalprism_investors` | Which followed big investors are active: last activity, open stakes, latest 13F, recent filings | `days` |
-| `signalprism_investor` | One named investor (slug, display name or a unique part such as `icahn`): stakes, Form 4 trades, top 13F holdings, excluded issuers | `investor` |
+| `signalprism_investor_activity` | Which followed big investors are active: last activity, open stakes, latest 13F, recent filings | `days` |
+| `signalprism_investor_profile` | One named investor (slug, display name or a unique part such as `icahn`): stakes, Form 4 trades, top 13F holdings, excluded issuers | `investor` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
 <img src="screenshots/prism-status.png" alt="prism_status answering: Check the status of my Prism apps." width="640">
@@ -144,3 +144,36 @@ ACMR (ACME ROBOTICS CORP): insider buys of ACMR's own shares; Mensah Priya, dire
 ```
 
 The SignalPrism sample stack has no linked holdings (`held_via` is `null`), so `heldOnly: true` returns nothing there; the rows above are unfiltered.
+
+## Example: one investor
+
+Question: *What does Joint Holder Partners hold, and what has it filed?*
+
+The model calls `signalprism_investor_profile` with `investor: "joint holder"`. Stake filings are grouped by issuer, with the direction of each change in words. 13F weights are shares of the investor's own portfolio (synthetic data, abridged):
+
+```text
+Open stakes (5% or more):
+  activist stake filing (over 5%): 6.28% (down from 8.06%) in Joint Test Corp (JNTX), filed 2026-12-10
+    earlier filings: 8.06% (down from 9.45%), filed 2026-11-20; 9.45% (down from 12.55%), filed 2026-10-14; 12.55% (new stake), filed 2026-09-02
+  activist stake filing (over 5%): 40% (unchanged) in Quill Harbor Foods Inc (no ticker), filed 2026-12-03
+Exited (now below 5%):
+  activist stake filing: 4.1% (down from 8%), now below 5% in Cedar Test Corp (no ticker), filed 2026-11-05
+Latest 13F (...): period 2026-09-30, filed 2026-11-14, 87 holdings. Showing the top 3 of 87 by value. 13F weights are shares of the investor's portfolio, not ownership of the company.
+  UNLISTED WIDGETS LTD (no ticker): 50,000 shares, $1,900,000, 18.8% of Joint Holder Partners (synthetic)'s 13F portfolio
+```
+
+`signalprism_investor_activity` says when it shows only the latest 3 of a longer list, and names what the last activity was, such as `last activity 2026-12-11 (Form 4 buy)`.
+
+## Example: a ticker not on your watch list
+
+Question: *Which big investors hold FRNW?*
+
+SignalPrism 0.6.1 or newer answers for a ticker that is not on your watch list when a followed investor holds it. The model calls `signalprism_ticker` (or `prism_ticker_overview`, which shows your own exposure beside it). Example response (abridged, sample data):
+
+```text
+FRNW (Fernwood Dynamics Inc): Not on your SignalPrism watch list, so no insider signals.
+Big investors (followed investors with a stake, a 13F holding or Form 4 trades here; ...):
+  Sample Activist LP (synthetic): 13F as of 2026-09-30: 60,000 shares
+```
+
+A ticker nobody follows still answers `SignalPrism has no data for ZZZZ: not on your watch list and no followed investor holds it.` Older SignalPrism versions answer that for every unwatched ticker.

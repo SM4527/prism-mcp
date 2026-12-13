@@ -15,6 +15,17 @@ describe("MCP protocol", () => {
     await client.close();
   });
 
+  it("sends instructions in the initialize result, even with every app off", async () => {
+    const client = await connectClient({ apps: { folioprism: { baseUrl: BASE_URL, enabled: false } } });
+    const instructions = client.getInstructions() ?? "";
+    expect(instructions).toContain("read-only by design");
+    expect(instructions).toContain("prism_ticker_overview");
+    expect(instructions).toContain("prism_status");
+    expect(instructions).toContain("percentages by default");
+    expect(instructions.split(". ").length).toBeLessThan(8);
+    await client.close();
+  });
+
   it("lists all 9 tools when FolioPrism is enabled, each read-only with an output schema", async () => {
     const client = await connectClient({ apps: { folioprism: { baseUrl: BASE_URL } } });
     const { tools } = await client.listTools();
@@ -45,8 +56,8 @@ describe("MCP protocol", () => {
     const signal = tools.filter((tool) => tool.name.startsWith("signalprism_"));
     expect(signal.map((tool) => tool.name).sort()).toEqual([
       "signalprism_clusters",
-      "signalprism_investor",
-      "signalprism_investors",
+      "signalprism_investor_activity",
+      "signalprism_investor_profile",
       "signalprism_recent",
       "signalprism_status",
       "signalprism_ticker",

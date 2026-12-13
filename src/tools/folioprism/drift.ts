@@ -109,7 +109,7 @@ export function registerDrift(server: McpServer, ctx: ToolContext): void {
     {
       title: "FolioPrism drift",
       description:
-        "Whether the portfolio is inside the user's own targets and limits: asset class bands, sector caps, the top-10 cap and the single-stock cap. Each rule is ok, breached or unknown (with a reason such as stale prices or low look-through coverage); a breached rule may be recovering but is still breached. coveragePct is equity look-through coverage and is null when no stocks are held. Percentages only. Calling this updates FolioPrism's stored drift status (derived state only; holdings and rules are not changed). " +
+        "Checks the portfolio against your own targets and limits set in FolioPrism (asset-class bands, sector caps, the top-10 cap and the single-stock cap): each rule is ok, breached or unknown, with a reason such as stale prices or low look-through coverage; a breached rule may be recovering but is still breached. Use for \"am I within my allocation limits?\". Limits are read here and changed only in FolioPrism. For the benchmark comparison use folioprism_prism_view; for concentration in one stock use folioprism_stock_exposure. coveragePct is equity look-through coverage and is null when no stocks are held. Percentages only. Calling this updates FolioPrism's stored drift status (derived state only; holdings and rules are not changed). " +
         DATA_NOTICE,
       inputSchema: {},
       outputSchema: Output,

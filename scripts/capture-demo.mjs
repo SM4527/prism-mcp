@@ -6,6 +6,8 @@ const SIGNALPRISM = "http://127.0.0.1:8500";
 const EXTRA_EXPOSURE = ["CAT"];
 const NOT_HELD = "ZZZZ";
 const NOT_TRACKED = "ZZZZ";
+// Not on the watch list but held by a followed investor: SignalPrism 0.6.1+ answers 200 with tracked: false.
+const UNTRACKED_HELD = ["FRNW"];
 // A data vendor's name inside a fund name would trip the privacy scan; the word is dropped from every string.
 const VENDOR = new RegExp(" ?" + "morning" + "star", "gi");
 
@@ -51,6 +53,7 @@ const signals = await capture(SIGNALPRISM, "/api/mcp/signals?days=400&includePla
 const clusters = await capture(SIGNALPRISM, "/api/mcp/clusters?days=400", "signalprism/clusters.json");
 const tracked = new Set([...signals.signals, ...clusters.clusters].map((x) => x.ticker).filter(Boolean));
 for (const ticker of tracked) await capture(SIGNALPRISM, `/api/mcp/ticker/${encodeURIComponent(ticker)}`, `signalprism/ticker/${ticker}.json`);
+for (const ticker of UNTRACKED_HELD) await capture(SIGNALPRISM, `/api/mcp/ticker/${ticker}`, `signalprism/ticker/${ticker}.json`);
 const investors = await capture(SIGNALPRISM, "/api/mcp/investors?days=400", "signalprism/investors.json");
 for (const { slug } of investors.investors) await capture(SIGNALPRISM, `/api/mcp/investor/${encodeURIComponent(slug)}`, `signalprism/investor/${slug}.json`);
 const missing = await get(SIGNALPRISM, `/api/mcp/ticker/${NOT_TRACKED}`);

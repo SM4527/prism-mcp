@@ -77,7 +77,7 @@ export function createSignalPrismClient(
     signals: (query) => get(withQuery("/api/mcp/signals", { ...query }), parseSignals),
     clusters: (days) => get(withQuery("/api/mcp/clusters", { days }), parseClusters),
     ticker: (symbol) =>
-      get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker, `SignalPrism does not track ${symbol} (not in holdings or watchlist)`),
+      get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker, `SignalPrism has no data for ${symbol}: not on your watch list and no followed investor holds it.`),
     investors: (days) => get(withQuery("/api/mcp/investors", { days }), parseInvestors),
     investor: (slug) => get(`/api/mcp/investor/${encodeURIComponent(slug)}`, parseInvestor, `SignalPrism does not follow an investor called ${slug}`),
   };
