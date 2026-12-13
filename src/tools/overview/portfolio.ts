@@ -1,6 +1,7 @@
 import * as z from "zod";
 import type { TickerExposure } from "../../folioprism/client.js";
 import type { Analysis } from "../../folioprism/schema.js";
+import { normalizeTicker } from "../../folioprism/ticker.js";
 import { readLookup } from "../folioprism/exposure-lookup.js";
 import { amountText, DIRECT_HOLDING, exposureText, PctOutput, TOP_50_NOTE } from "../folioprism/shared.js";
 import { toRow } from "../folioprism/top-stocks.js";
@@ -29,7 +30,8 @@ export function portfolioSection(
   full: boolean,
   exposure: TickerExposure | null,
 ): { data: PortfolioSection; text: string } {
-  const row = analysis.intersection.rows.find((r) => r.ticker.toUpperCase() === symbol);
+  const wanted = normalizeTicker(symbol);
+  const row = analysis.intersection.rows.find((r) => normalizeTicker(r.ticker) === wanted);
   if (row) {
     const { funds, ...stock } = toRow(row, full);
     const direct = funds.find((f) => f.name === DIRECT_HOLDING);
@@ -47,8 +49,8 @@ export function portfolioSection(
     };
     return { data, text: `Portfolio: ${symbol} is ${amountText(stock)} of the portfolio (${parts.join("; ")}).` };
   }
-  const item = analysis.intersection.coverage.items.find((i) => i.ticker.toUpperCase() === symbol);
-  const lookup = exposure && readLookup(exposure);
+  const item = analysis.intersection.coverage.items.find((i) => normalizeTicker(i.ticker) === wanted);
+  const lookup = exposure && readLookup(exposure, symbol);
   if (lookup && (lookup.held || !item)) {
     const data = {
       in_top_50: false,
@@ -58,7 +60,7 @@ export function portfolioSection(
       ...(lookup.rank !== null && { rank: lookup.rank }),
       coverage_pct: lookup.coveragePct,
     };
-    return { data, text: `Portfolio: ${lookup.held ? `${symbol} is ` : ""}${lookup.text}.` };
+    return { data, text: `Portfolio: ${lookup.held ? `${lookup.label} is ` : ""}${lookup.text}.` };
   }
   const data = { in_top_50: false, held_direct: item !== undefined, held_via_funds: [], exposure_pct: null };
   const text = item

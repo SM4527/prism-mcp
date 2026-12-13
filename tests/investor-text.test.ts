@@ -1,7 +1,7 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { pctWords } from "../src/tools/signalprism/investor-text.js";
+import { pctWords, stakeText } from "../src/tools/signalprism/investor-text.js";
 import { callTool, connectToFakeSignalPrism, type FakeSignalPrism, stopFakeSignalPrism } from "./helpers.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- tests edit arbitrary fixture JSON
@@ -31,8 +31,20 @@ describe("stake direction in words", () => {
     ["40", "40.0", "40% (unchanged)"],
     ["46.7", "31.7", "46.7% (up from 31.7%)"],
     ["7.27", null, "7.27% (new stake)"],
+    ["5", null, "5% (new stake)"],
+    ["4.9", null, "4.9% (exit filing; earlier stake not on file)"],
+    ["0", null, "0% (exit filing; earlier stake not on file)"],
   ])("%s after %s", (pct, prev, words) => {
     expect(pctWords(pct, prev)).toBe(words);
+  });
+
+  it.each(["4.9", "0"])("a %s%% stake with no earlier filing reads as an exit, without a second below-5%% note", (stakePct) => {
+    const stake = { ...read("0.6.1/investor-joint-holder-handmade").stakes[0], stakePct, prevStakePct: null, open: false, isLegacy: false };
+    const text = stakeText(stake);
+    expect(text).toContain(`${stakePct}% (exit filing; earlier stake not on file) in `);
+    expect(text).not.toContain("(over 5%)");
+    expect(text).not.toContain("now below 5%");
+    expect(text).not.toContain("new stake");
   });
 
   it("never prints a bare was", async () => {
@@ -104,14 +116,16 @@ describe("signalprism_investor_activity cut lists and last activity", () => {
     expect(text).toContain("showing latest 3 of 5 Form 4 trades");
   });
 
-  it("names the kind of the last activity", async () => {
-    expect(await activity()).toContain("last activity 2026-12-11 (Form 4 buy)");
+  it("names the kind of the last activity, as a filing, while trade lines keep the trade date", async () => {
+    const text = await activity();
+    expect(text).toContain("last activity 2026-12-11 (Form 4 buy filed)");
+    expect(text).toContain("IRONWOOD PACKAGING INC (IRWP) at $4.50 ($3,600,000) on 2026-12-09");
   });
 
   it.each([
     ["a 13F", (i: Json) => { i.lastActivity = i.latest13f.filedAt; }, "(13F filed)"],
     ["a 13D/A", (i: Json) => { i.lastActivity = i.recent.stakes[0].filedAt; i.recent.trades = []; }, "(13D/A filed)"],
-    ["a Form 4 sell", (i: Json) => { i.recent.trades[0].side = "sell"; i.lastActivity = i.recent.trades[0].filedAt; i.recent.stakes = []; }, "(Form 4 sell)"],
+    ["a Form 4 sell", (i: Json) => { i.recent.trades[0].side = "sell"; i.lastActivity = i.recent.trades[0].filedAt; i.recent.stakes = []; }, "(Form 4 sell filed)"],
     ["no match in the window", (i: Json) => { i.lastActivity = "2020-01-01"; }, null],
   ])("last activity from %s", async (_label, change, kind) => {
     const body = read("m10/investors");

@@ -2,6 +2,7 @@ import { getJson, NotFoundError, PrismAppError } from "../http.js";
 import { type Drift, parseDrift } from "./drift-schema.js";
 import { type ExposureResult, parseExposure } from "./exposure-schema.js";
 import { type Analysis, parseAnalysis } from "./schema.js";
+import { normalizeTicker } from "./ticker.js";
 
 const APP = "FolioPrism";
 export const ANALYSIS_TIMEOUT_MS = 30_000;
@@ -53,8 +54,14 @@ export function createFolioPrismClient(
       const path = `/api/exposure?ticker=${encodeURIComponent(ticker)}&mergeShareClasses=0`;
       try {
         const doc = parseExposure(await getJson(baseUrl, path, { app: APP, timeoutMs, notFound: EXPOSURE_NEEDS_NEWER }));
-        const result = doc.results.find((r) => r.ticker.toUpperCase() === ticker.toUpperCase());
-        if (!result) throw new PrismAppError("FolioPrism returned data in an unexpected shape at results");
+        const wanted = normalizeTicker(ticker);
+        const result =
+          doc.results.find((r) => normalizeTicker(r.ticker) === wanted) ??
+          doc.results.find((r) => r.mergedWith.some((m) => normalizeTicker(m) === wanted));
+        if (!result) {
+          const got = doc.results.map((r) => r.ticker).join(", ") || "no ticker";
+          throw new PrismAppError(`FolioPrism answered for ${got}, not for the requested ${ticker}`);
+        }
         return { result, coveragePct: doc.coveragePct };
       } catch (error) {
         if (error instanceof NotFoundError) return null;

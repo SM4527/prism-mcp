@@ -1,7 +1,8 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { readLookup } from "../src/tools/folioprism/exposure-lookup.js";
 import { TOP_50_NOTE } from "../src/tools/folioprism/shared.js";
-import { callTool, connectToFake, exposureSample, type FakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
+import { callTool, connectToFake, exposureBrkB, exposureSample, type FakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
 
 let client: Client;
 let fake: FakeFolioPrism;
@@ -81,6 +82,28 @@ describe("folioprism_stock_exposure beyond the Top 50 (FolioPrism 1.5.0)", () =>
     fake.exposureBody = JSON.stringify({ ...JSON.parse(exposureSample), results: [notHeld] });
     const { text } = await callTool(client, "folioprism_stock_exposure", { ticker: "VTI" });
     expect(text).toBe(`VTI is outside the Top 50 stock intersection. ${TOP_50_NOTE}`);
+  });
+
+  it("matches BRK-B to the Top 50 row BRK.B without calling /api/exposure", async () => {
+    const { isError, structured } = await callTool(client, "folioprism_stock_exposure", { ticker: "brk-b" });
+    expect(isError).toBe(false);
+    expect(structured).toMatchObject({ found: true, ticker: "BRK.B" });
+    expect(exposureRequests()).toHaveLength(0);
+  });
+
+  it("is an error naming both tickers when FolioPrism answers for another ticker", async () => {
+    fake.exposureBody = exposureBrkB;
+    const { isError, text } = await callTool(client, "folioprism_stock_exposure", { ticker: "CAT" });
+    expect(isError).toBe(true);
+    expect(text).toContain("FolioPrism answered for BRK.B, not for the requested CAT");
+  });
+
+  it("shows the ticker as asked and FolioPrism's form when they differ", () => {
+    const [result] = JSON.parse(exposureBrkB).results;
+    const lookup = readLookup({ result, coveragePct: "99.5" }, "brk-b");
+    expect(lookup.label).toBe("BRK-B (listed as BRK.B)");
+    expect(lookup.text).toBe("0.08% of the portfolio (rank 214), via VTI 0.08%");
+    expect(readLookup({ result, coveragePct: "99.5" }, "BRK.B").label).toBe("BRK.B");
   });
 
   it("is an error on a 5xx and on a bad response", async () => {

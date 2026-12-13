@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ANALYSIS_TIMEOUT_MS, createFolioPrismClient } from "../src/folioprism/client.js";
 import { HEALTH_TIMEOUT_MS } from "../src/tools/status.js";
-import { exposureSample, type FakeFolioPrism, type FakeMode, startFakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
+import { exposureBrkB, exposureSample, type FakeFolioPrism, type FakeMode, startFakeFolioPrism, stopFakeFolioPrism } from "./helpers.js";
 
 let fake: FakeFolioPrism | undefined;
 
@@ -90,6 +90,27 @@ describe("FolioPrism client", () => {
     fake!.exposureStatus = 200;
     fake!.exposureBody = '{"results":[]}';
     await expect(client.exposure("CAT")).rejects.toThrow("unexpected shape");
+  });
+
+  it.each(["BRK-B", "BRK.B", "brk-b", "brk/b"])("matches a share-class ticker requested as %s", async (asked) => {
+    const client = await clientFor();
+    fake!.exposureStatus = 200;
+    fake!.exposureBody = exposureBrkB;
+    expect((await client.exposure(asked))?.result).toMatchObject({ ticker: "BRK.B", rank: 214 });
+  });
+
+  it("matches a ticker FolioPrism lists in mergedWith", async () => {
+    const client = await clientFor();
+    fake!.exposureStatus = 200;
+    fake!.exposureBody = exposureBrkB;
+    expect((await client.exposure("BRK.A"))?.result.ticker).toBe("BRK.B");
+  });
+
+  it("is an error naming both tickers when the answer is for another ticker, even a lone one", async () => {
+    const client = await clientFor();
+    fake!.exposureStatus = 200;
+    fake!.exposureBody = exposureBrkB;
+    await expect(client.exposure("CAT")).rejects.toThrow("FolioPrism answered for BRK.B, not for the requested CAT");
   });
 
   it("has no write method anywhere under src/", () => {

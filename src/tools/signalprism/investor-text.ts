@@ -26,9 +26,9 @@ function legacyStakeText(s: Stake): string {
   return `older-format ${kind}stake filing${known ? ` in ${issuerText(s.issuer)}` : ""}, details not parsed, filed ${s.filedAt}${excludedSuffix(s.excluded)}`;
 }
 
-/** A percent with its direction in words: "10% (down from 10.1%)", "40% (unchanged)", "7.27% (new stake)". */
+/** A percent with its direction in words: "10% (down from 10.1%)", "40% (unchanged)", "7.27% (new stake)", "4.9% (exit filing; earlier stake not on file)". */
 export function pctWords(pct: string, prev: string | null): string {
-  if (prev === null) return `${pct}% (new stake)`;
+  if (prev === null) return `${pct}% (${Number(pct) < 5 ? "exit filing; earlier stake not on file" : "new stake"})`;
   const change = new Decimal(pct).comparedTo(prev);
   return `${pct}% (${change === 0 ? "unchanged" : `${change > 0 ? "up" : "down"} from ${prev}%`})`;
 }
@@ -36,9 +36,10 @@ export function pctWords(pct: string, prev: string | null): string {
 /** A stake filing: "activist stake filing (over 5%): 8.3% (up from 8%) in Delta Fern Logistics Inc, filed 2026-12-10". */
 export function stakeText(s: Stake): string {
   if (s.isLegacy) return legacyStakeText(s);
-  const below = s.stakePct !== null && Number(s.stakePct) < 5 && s.open !== true ? ", now below 5%" : "";
+  const belowFive = s.stakePct !== null && Number(s.stakePct) < 5 && s.open !== true;
+  const below = belowFive && s.prevStakePct !== null ? ", now below 5%" : "";
   const size = s.stakePct === null ? "size not in the filing data" : `${pctWords(s.stakePct, s.prevStakePct)}${below}`;
-  const form = below ? stakeFormWords(s.formType).replace(" (over 5%)", "") : stakeFormWords(s.formType);
+  const form = belowFive ?stakeFormWords(s.formType).replace(" (over 5%)", "") : stakeFormWords(s.formType);
   return `${form}: ${size} in ${issuerText(s.issuer)}, filed ${s.filedAt}${excludedSuffix(s.excluded)}`;
 }
 

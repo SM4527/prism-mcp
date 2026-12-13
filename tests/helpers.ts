@@ -29,7 +29,8 @@ export function fixtureWith(change: (analysis: any) => void): string {
 }
 
 /** The exposure capture from the sample stack: AAPL (Top 50), CAT (beyond it), ZZZZ (not held). */
-export const exposureSample = readFileSync("tests/fixtures/folioprism-exposure/exposure-sample.json", "utf8");
+export const exposureBrkB = readFileSync("tests/fixtures/folioprism-exposure/exposure-brk-b-handmade.json", "utf8");
+export const exposureSample =readFileSync("tests/fixtures/folioprism-exposure/exposure-sample.json", "utf8");
 
 export type FakeMode = "ok" | "http500" | "malformed" | "badJson" | "slow";
 
