@@ -1,0 +1,1 @@
+Hand-written from the SignalPrism 0.7.0 contract (`.notes/contract/13f-changes.md`, section 11.1), not captured. Each file starts from the matching 0.6.1 capture with the 13F-change fields added; they are replaced by real captures in prism-mcp 0.11.0. Sample-stack synthetic names only.

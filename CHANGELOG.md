@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2
+
+- Accepts SignalPrism 0.7.0's 13F quarter-over-quarter fields (investor `f13Period`, `changes`, `optionRowsCount`, stake `filerCik`; investors `latestChanges`, `filerIssues`; ticker `investors[].change`; status `investors.f13`). Nothing is shown yet; output is unchanged. Works with SignalPrism 0.6.x.
+
 ## 0.10.1
 
 - `folioprism_stock_exposure` and `prism_ticker_overview` match share-class tickers written either way (BRK-B or BRK.B) instead of failing. Stake filings below 5% with no earlier filing on file read as exit filings, not new stakes. Form 4 activity dates say "filed".

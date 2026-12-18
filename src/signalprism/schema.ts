@@ -1,5 +1,6 @@
 import * as z from "zod";
 import { FormatMismatchError } from "../http.js";
+import { liftInvestor, liftInvestors, liftStatus, liftTicker } from "./f13-changes.js";
 
 /**
  * Response contract of SignalPrism's /api/mcp/*, mirrored from SignalPrism. Money is US dollars
@@ -388,7 +389,11 @@ const parseTickerStrict = parser(TickerResponse);
 
 export const parseSignals = (raw: unknown) => parseSignalsStrict(dropBadEnrichment(raw, "signals"));
 export const parseClusters = parser(ClustersResponse);
-export const parseTicker = (raw: unknown) => parseTickerStrict(dropBadEnrichment(raw, "ticker"));
-export const parseStatus = parser(StatusResponse);
-export const parseInvestors = parser(InvestorsResponse);
-export const parseInvestor = parser(InvestorResponse);
+const parseStatusStrict = parser(StatusResponse);
+const parseInvestorsStrict = parser(InvestorsResponse);
+const parseInvestorStrict = parser(InvestorResponse);
+
+export const parseTicker = (raw: unknown) => parseTickerStrict(liftTicker(dropBadEnrichment(raw, "ticker")));
+export const parseStatus = (raw: unknown) => parseStatusStrict(liftStatus(raw));
+export const parseInvestors = (raw: unknown) => parseInvestorsStrict(liftInvestors(raw));
+export const parseInvestor = (raw: unknown) => parseInvestorStrict(liftInvestor(raw));
