@@ -64,3 +64,11 @@ Plan: `.notes/EXPOSURE_PLAN.md` section 5.
 - Schemas follow the portability rules (nullable as `anyOf`, free-form objects as `additionalProperties: true`); MCP Inspector shows no ⚠.
 - Errors still return `isError`; missing investor fields are not errors.
 - Refresh `.notes/contract` after the change. Release per the runbook (GitHub, npm, MCP Registry). Claude Code never pushes, tags or publishes; the user does.
+
+## SignalPrism 13F changes (B)
+
+- **Acceptance 0.10.2 (before SignalPrism 0.7.0):** accept every field in `.notes/contract/13f-changes.md` (SignalPrism plan section 11) as optional and nullable: `stakes[].filerCik`, `f13Period`, `changes`, `optionRowsCount` on the investor response; `latestChanges`, `filerIssues` on investors; `investors[].change` on ticker; `investors.f13` on status. `kind`, `status` and `state` are plain strings, not enums. Hand-edited fixture with every field; the current fixtures still validate. Display nothing.
+- **Display 0.11.0 (after SignalPrism is tagged):** recapture fixtures and demo data from the SignalPrism sample stack only. **New tool `signalprism_investor_changes`** (inputs `investor?`, `period?`, `kinds?`, `limit?`; omitted investor reads `/api/mcp/changes`), description as drafted in the plan's section 11.3; changes in words, largest first, capped with "showing N of M". Siblings get one line each: `signalprism_investor_profile` points to the new tool and shows only period status + filer flags; `signalprism_investor_activity` shows latest counts and filer flags; `signalprism_ticker` and `prism_ticker_overview` add the per-issuer change line. Config switch for the new tool. Drop the old investor config-key shim.
+- Words for small models: "added 1.2M shares (+15%) between 2026-06-30 and 2026-09-30"; "exited (held 3.2% of <investor>'s 13F portfolio)"; "new position"; "split-adjusted 10-for-1, unchanged"; "CUSIP changed, same company"; "not reported yet: 13F missing from <filer>, not an exit"; "no earlier 13F on file" (never "all new"). Always say the 13F date and that these are past positions, not recommendations.
+- Schemas follow the portability rules; MCP Inspector shows no ⚠. Missing change fields are not errors; errors still return `isError`.
+- Refresh `.notes/contract` after each release. Release per the tag-driven checklist; Claude Code never pushes, tags or publishes.
