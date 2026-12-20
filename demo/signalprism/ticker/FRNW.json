@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-12 15:21 ET",
+  "as_of": "2026-12-19 19:23 ET",
   "tracked": false,
   "ticker": "FRNW",
   "company": "Fernwood Dynamics Inc",
   "held_via": null,
-  "since": "2025-12-12",
+  "since": "2025-12-19",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [],
@@ -19,6 +19,14 @@
         "period": "2026-09-30",
         "shares": "60000",
         "valueUsd": "900000"
+      },
+      "change": {
+        "period": "2026-09-30",
+        "previousPeriod": "2026-06-30",
+        "kind": "new",
+        "sharesChange": "60000",
+        "sharesChangePct": null,
+        "splitRatio": null
       },
       "trades": []
     }

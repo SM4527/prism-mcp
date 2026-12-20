@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-11T03:09:38.848Z",
-  "priceTime": "2026-12-11T01:02:36.000Z",
-  "coveragePct": "99.8103",
+  "asOf": "2026-12-20T00:23:29.485Z",
+  "priceTime": "2026-12-19T01:02:02.000Z",
+  "coveragePct": "99.8110",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "AAPL",
       "held": true,
-      "totalPct": "11.1151",
-      "directPct": "6.0200",
+      "totalPct": "11.0090",
+      "directPct": "5.8589",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "1.9510"
+          "pct": "2.0569"
         },
         {
           "fund": "VTI",
-          "pct": "1.6564"
+          "pct": "1.6296"
         },
         {
           "fund": "FXAIX",
-          "pct": "1.4877"
+          "pct": "1.4636"
         }
       ],
       "inTop50": true,

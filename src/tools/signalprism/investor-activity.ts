@@ -3,6 +3,7 @@ import * as z from "zod";
 import { InvestorsResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
+import { activityCountsWords, PROVISIONAL_PREFIX } from "./change-text.js";
 import { stakeText, tradeText } from "./investor-text.js";
 import { asOfLine, FILING_WORDS, listLines, plural, SIGNAL_NOTICE } from "./shared.js";
 
@@ -39,12 +40,19 @@ function investorLines(i: Investor, days: number): string[] {
   const { stakes, trades } = i.recent;
   const last = i.lastActivity ? `last activity ${i.lastActivity}${activityKind(i)}` : "last activity none";
   const head = `${i.displayName}${i.style ? ` (${i.style})` : ""}: ${last}; ${plural(i.openStakes, "open stake")}; ${f13}; in the last ${plural(days, "day")}: ${plural(stakes.length, "stake filing")}, ${plural(trades.length, "Form 4 trade")}.`;
+  const latest = i.latestChanges;
+  const changes = latest
+    ? [`  ${latest.final ? "" : PROVISIONAL_PREFIX}13F changes ${latest.previousPeriod ?? "no earlier 13F"} → ${latest.period}: ${activityCountsWords(latest.counts)} (list: signalprism_investor_changes).`]
+    : [];
+  const issues = (i.filerIssues ?? []).map((f) => `  13F filer issue: ${f.label ?? f.filerCik}, ${f.kind}${f.detail ? ` (${f.detail})` : ""}`);
   return [
     head,
     ...stakes.slice(0, EVENTS_SHOWN).map((s) => `  ${stakeText(s)}`),
     ...cutNote(EVENTS_SHOWN, stakes.length, "stake filing"),
     ...trades.slice(0, EVENTS_SHOWN).map((t) => `  ${tradeText(t)}`),
     ...cutNote(EVENTS_SHOWN, trades.length, "Form 4 trade"),
+    ...changes,
+    ...issues,
   ];
 }
 

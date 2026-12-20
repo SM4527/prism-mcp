@@ -20,6 +20,7 @@
 | `signalprism_ticker` | One ticker: insider purchases over 12 months, clusters and valuation for a named stock | `ticker` |
 | `signalprism_investor_activity` | Which followed big investors are active: last activity, open stakes, latest 13F, recent filings | `days` |
 | `signalprism_investor_profile` | One named investor (slug, display name or a unique part such as `icahn`): stakes, Form 4 trades, top 13F holdings, excluded issuers | `investor` |
+| `signalprism_investor_changes` | Quarter-over-quarter 13F changes (new, added, trimmed, exited) of one investor, or of all followed investors when `investor` is omitted; needs SignalPrism 0.7.0+ | `investor`, `period`, `kinds`, `limit` |
 | `signalprism_status` | SignalPrism's health as data: reachable, last and last good poll, parse errors, SEC backoff, latest problem | — |
 
 <img src="screenshots/prism-status.png" alt="prism_status answering: Check the status of my Prism apps." width="640">
@@ -163,6 +164,21 @@ Latest 13F (...): period 2026-09-30, filed 2026-11-14, 87 holdings. Showing the 
 ```
 
 `signalprism_investor_activity` says when it shows only the latest 3 of a longer list, and names what the last activity was, such as `last activity 2026-12-11 (Form 4 buy)`.
+
+## Example: 13F changes
+
+Question: *What did Sample Activist change last quarter?*
+
+The model calls `signalprism_investor_changes` with `investor: "sample activist"`. Changes come largest first, in words, with the weight in the investor's own 13F portfolio (synthetic data, abridged). A missing filer or an incomplete previous quarter is said once in the header and is never an exit:
+
+```text
+Provisional (previous quarter incomplete): Sample Activist LP (synthetic): 13F changes 2026-06-30 to 2026-09-30, complete.
+Showing 8 of 8 matching changes, largest value first. This period in total: 6 new, 1 added, 1 exited.
+  BLUEFIELD ENERGY INC (BFLD): added 80K shares (+114.3%) between 2026-06-30 and 2026-09-30, now 44.4% of Sample Activist LP (synthetic)'s 13F portfolio (was 57.9%)
+  ACME ROBOTICS CORP (ACMR): exited between 2026-06-30 and 2026-09-30 (was 42.1% of Sample Activist LP (synthetic)'s 13F portfolio)
+```
+
+Without `investor` the tool answers for all followed investors (new, added, trimmed and exited positions, 5 each by default; investors with no 13F for the quarter are named in one closing line). `period` is a quarter end such as `2026-09-30`; `kinds` can add `added`, `trimmed`, `unchanged` and `not_reported`.
 
 ## Example: a ticker not on your watch list
 

@@ -1,6 +1,6 @@
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { readFileSync } from "node:fs";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parseInvestor, parseInvestors } from "../src/signalprism/schema.js";
 import { callTool, connectToFakeSignalPrism, type FakeSignalPrism, stopFakeSignalPrism } from "./helpers.js";
 
@@ -63,8 +63,8 @@ describe("investor tools", () => {
     expect(text).toContain("activist stake filing (over 5%): 8.3% (up from 8%) in Delta Fern Logistics Inc");
     expect(text).toContain("quarterly holdings report of US-listed stocks, up to 45 days old");
     expect(text).toContain("BLUEFIELD ENERGY INC (BFLD), on your watch list: 150,000 shares");
-    expect(text).toContain("Excluded in your settings (shown, never alerted): SIMPLEX HOLDINGS INC (SMPLX)");
-    expect(text).toContain("[excluded in your settings]");
+    expect(text).toContain("Excluded issuers (no alerts or badge for this investor): SIMPLEX HOLDINGS INC (SMPLX)");
+    expect(text).toContain("[excluded issuer (no alerts or badge for this investor)]");
     expect(text).not.toMatch(/controlled company/);
   });
 
@@ -128,16 +128,11 @@ describe("investor tools", () => {
     await stopFakeSignalPrism(off.fake);
   });
 
-  it("still honours the 0.9.x config key, and lists no old tool name", async () => {
-    const warn = vi.spyOn(console, "error").mockImplementation(() => {});
-    const off = await connectToFakeSignalPrism({ tools: { signalprism_investor: false } });
+  it("switches the changes tool off like the others", async () => {
+    const off = await connectToFakeSignalPrism({ tools: { signalprism_investor_changes: false } });
     const names = (await off.client.listTools()).tools.map((t) => t.name);
-    expect(names).not.toContain("signalprism_investor_profile");
-    expect(names).toContain("signalprism_investor_activity");
-    expect(names).not.toContain("signalprism_investor");
-    expect(names).not.toContain("signalprism_investors");
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("signalprism_investor is now signalprism_investor_profile"));
-    warn.mockRestore();
+    expect(names).not.toContain("signalprism_investor_changes");
+    expect(names).toContain("signalprism_investor_profile");
     await off.client.close();
     await stopFakeSignalPrism(off.fake);
   });
@@ -177,10 +172,10 @@ describe("investor lines on ticker tools", () => {
     expect((structured.insider as Json).investors).toHaveLength(1);
   });
 
-  it("an excluded investor says excluded in your settings and shows its Form 4 buy", async () => {
+  it("an excluded investor says excluded issuer and shows its Form 4 buy", async () => {
     const { text } = await callTool(client, "signalprism_ticker", { ticker: "SMPLX" });
-    expect(text).toContain("Sample Activist LP (synthetic): excluded in your settings (shown, never alerted)");
-    expect(text).toContain("Form 4: bought 600,000 shares on 2026-12-02 [excluded in your settings]");
+    expect(text).toContain("Sample Activist LP (synthetic): excluded issuer (no alerts or badge for this investor)");
+    expect(text).toContain("Form 4: bought 600,000 shares on 2026-12-02 [excluded issuer (no alerts or badge for this investor)]");
   });
 
   it("signalprism_recent shows the Superinvestor-held line", async () => {

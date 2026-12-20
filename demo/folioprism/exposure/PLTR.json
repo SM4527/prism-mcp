@@ -1,30 +1,30 @@
 {
-  "asOf": "2026-12-11T03:09:39.197Z",
-  "priceTime": "2026-12-11T01:02:36.000Z",
-  "coveragePct": "99.8103",
+  "asOf": "2026-12-20T00:23:29.798Z",
+  "priceTime": "2026-12-19T01:02:02.000Z",
+  "coveragePct": "99.8110",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "PLTR",
       "held": true,
-      "totalPct": "0.6134",
+      "totalPct": "0.6301",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.3774"
+          "pct": "0.3979"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1368"
+          "pct": "0.1346"
         },
         {
           "fund": "VTI",
-          "pct": "0.0992"
+          "pct": "0.0976"
         }
       ],
       "inTop50": true,
-      "rank": 23,
+      "rank": 22,
       "mergedWith": []
     }
   ]

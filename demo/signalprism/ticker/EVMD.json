@@ -1,9 +1,10 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
+  "tracked": true,
   "ticker": "EVMD",
   "company": "EVERGREEN MEDICAL INC",
   "held_via": null,
-  "since": "2025-12-10",
+  "since": "2025-12-19",
   "plan_count": 1,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +21,8 @@
       "avg_price": "12.5",
       "pct_increase": "33.3333",
       "new_position": false,
-      "txn_date": "2026-11-05",
-      "filed_at": "2026-11-06",
+      "txn_date": "2026-11-12",
+      "filed_at": "2026-11-13",
       "form_type": "4",
       "score": 3,
       "score_parts": [
@@ -38,6 +39,7 @@
           "points": -2
         }
       ],
+      "security_class": null,
       "badges": [
         "plan-suspected"
       ],
@@ -48,9 +50,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000005/999999999926000009/9999999999-26-000009-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "12.86",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "11.7777",
         "pct_vs_dma": "9.1894",
         "high_52w": "13.01",
@@ -71,14 +73,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-11-09",
+        "baseDate": "2026-11-16",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-12-09",
-            "priceDate": "2026-12-09",
+            "targetDate": "2026-12-16",
+            "priceDate": "2026-12-16",
             "returnPct": "4.4679",
             "benchmarkReturnPct": "2.6154",
             "excessPp": "1.8525"
@@ -87,7 +89,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-02-07",
+            "targetDate": "2027-02-14",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -112,8 +114,8 @@
       "avg_price": "12",
       "pct_increase": "50",
       "new_position": false,
-      "txn_date": "2026-11-04",
-      "filed_at": "2026-11-05",
+      "txn_date": "2026-11-11",
+      "filed_at": "2026-11-12",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -126,6 +128,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [
         "plan:10b5-1"
       ],

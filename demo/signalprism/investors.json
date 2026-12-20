@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10 22:09 ET",
+  "asOf": "2026-12-19 19:23 ET",
   "days": 400,
   "investors": [
     {
@@ -16,6 +16,8 @@
       "latest13f": null,
       "openStakes": 0,
       "lastActivity": null,
+      "latestChanges": null,
+      "filerIssues": [],
       "recent": {
         "stakes": [],
         "trades": []
@@ -39,6 +41,8 @@
       "latest13f": null,
       "openStakes": 0,
       "lastActivity": null,
+      "latestChanges": null,
+      "filerIssues": [],
       "recent": {
         "stakes": [],
         "trades": []
@@ -62,6 +66,8 @@
       "latest13f": null,
       "openStakes": 0,
       "lastActivity": null,
+      "latestChanges": null,
+      "filerIssues": [],
       "recent": {
         "stakes": [],
         "trades": []
@@ -76,18 +82,49 @@
         {
           "cik": "0009999001",
           "label": "Sample Activist LP"
+        },
+        {
+          "cik": "0009999011",
+          "label": "Sample Activist Capital Inc (old filer, 13F moved)"
+        },
+        {
+          "cik": "0009999012",
+          "label": "Sample Activist Advisers LLC (second filer)"
         }
       ],
       "latest13f": {
-        "period": "2026-09-12",
-        "filedAt": "2026-11-11"
+        "period": "2026-09-30",
+        "filedAt": "2026-11-23"
       },
       "openStakes": 4,
-      "lastActivity": "2026-12-11",
+      "lastActivity": "2026-12-18",
+      "latestChanges": {
+        "period": "2026-09-30",
+        "previousPeriod": "2026-06-30",
+        "final": false,
+        "counts": {
+          "new": 6,
+          "added": 1,
+          "trimmed": 0,
+          "exited": 1,
+          "unchanged": 0,
+          "notReported": 0
+        }
+      },
+      "filerIssues": [
+        {
+          "filerCik": "0009999011",
+          "label": "Sample Activist Capital Inc (old filer, 13F moved)",
+          "period": "2026-06-30",
+          "kind": "13f_missing",
+          "detail": "13F missing from Sample Activist Capital Inc (old filer, 13F moved) for 2026-06-30: check for a new filer"
+        }
+      ],
       "recent": {
         "stakes": [
           {
             "accession": "9999999999-26-000211",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D/A",
             "issuer": {
               "cik": "0009700032",
@@ -98,14 +135,16 @@
             },
             "stakePct": "4.1",
             "prevStakePct": "8",
-            "eventDate": "2026-12-09",
-            "filedAt": "2026-12-10",
+            "open": false,
+            "eventDate": "2026-12-16",
+            "filedAt": "2026-12-17",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700032/999999999926000211/9999999999-26-000211-index.htm"
           },
           {
             "accession": "9999999999-26-000210",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D/A",
             "issuer": {
               "cik": "0009700033",
@@ -116,14 +155,16 @@
             },
             "stakePct": "8.3",
             "prevStakePct": "8",
-            "eventDate": "2026-12-09",
-            "filedAt": "2026-12-10",
+            "open": true,
+            "eventDate": "2026-12-16",
+            "filedAt": "2026-12-17",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700033/999999999926000210/9999999999-26-000210-index.htm"
           },
           {
             "accession": "9999999999-26-000209",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13G/A",
             "issuer": {
               "cik": "0009700035",
@@ -134,14 +175,16 @@
             },
             "stakePct": "6.1",
             "prevStakePct": "5.5",
-            "eventDate": "2026-12-08",
-            "filedAt": "2026-12-09",
+            "open": true,
+            "eventDate": "2026-12-15",
+            "filedAt": "2026-12-16",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700035/999999999926000209/9999999999-26-000209-index.htm"
           },
           {
             "accession": "9999999999-26-000208",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D",
             "issuer": {
               "cik": "0009700031",
@@ -152,14 +195,16 @@
             },
             "stakePct": "9.8",
             "prevStakePct": null,
-            "eventDate": "2026-12-08",
-            "filedAt": "2026-12-09",
+            "open": true,
+            "eventDate": "2026-12-15",
+            "filedAt": "2026-12-16",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700031/999999999926000208/9999999999-26-000208-index.htm"
           },
           {
             "accession": "9999999999-26-000206",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D",
             "issuer": {
               "cik": "0009700034",
@@ -170,14 +215,16 @@
             },
             "stakePct": "9.9",
             "prevStakePct": null,
-            "eventDate": "2026-11-20",
-            "filedAt": "2026-11-21",
+            "open": true,
+            "eventDate": "2026-11-27",
+            "filedAt": "2026-11-28",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700034/999999999926000206/9999999999-26-000206-index.htm"
           },
           {
             "accession": "9999999999-26-000205",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D/A",
             "issuer": {
               "cik": "0009700033",
@@ -188,14 +235,16 @@
             },
             "stakePct": "8",
             "prevStakePct": "6",
-            "eventDate": "2026-11-05",
-            "filedAt": "2026-11-06",
+            "open": true,
+            "eventDate": "2026-11-12",
+            "filedAt": "2026-11-13",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700033/999999999926000205/9999999999-26-000205-index.htm"
           },
           {
             "accession": "9999999999-26-000204",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D",
             "issuer": {
               "cik": "0009700032",
@@ -206,14 +255,16 @@
             },
             "stakePct": "8",
             "prevStakePct": null,
-            "eventDate": "2026-10-19",
-            "filedAt": "2026-10-20",
+            "open": false,
+            "eventDate": "2026-10-26",
+            "filedAt": "2026-10-27",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700032/999999999926000204/9999999999-26-000204-index.htm"
           },
           {
             "accession": "9999999999-26-000203",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13D",
             "issuer": {
               "cik": "0009700033",
@@ -224,14 +275,16 @@
             },
             "stakePct": "6",
             "prevStakePct": null,
-            "eventDate": "2026-10-01",
-            "filedAt": "2026-10-02",
+            "open": true,
+            "eventDate": "2026-10-08",
+            "filedAt": "2026-10-09",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700033/999999999926000203/9999999999-26-000203-index.htm"
           },
           {
             "accession": "9999999999-26-000201",
+            "filerCik": "0009999001",
             "formType": "SCHEDULE 13G",
             "issuer": {
               "cik": "0009700035",
@@ -242,14 +295,16 @@
             },
             "stakePct": "5.5",
             "prevStakePct": null,
-            "eventDate": "2026-09-21",
-            "filedAt": "2026-09-22",
+            "open": true,
+            "eventDate": "2026-09-28",
+            "filedAt": "2026-09-29",
             "isLegacy": false,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700035/999999999926000201/9999999999-26-000201-index.htm"
           },
           {
             "accession": "9999999999-26-000202",
+            "filerCik": "0009999001",
             "formType": "SC 13D",
             "issuer": {
               "cik": null,
@@ -260,8 +315,9 @@
             },
             "stakePct": null,
             "prevStakePct": null,
+            "open": false,
             "eventDate": null,
-            "filedAt": "2026-08-13",
+            "filedAt": "2026-08-20",
             "isLegacy": true,
             "excluded": false,
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9999001/999999999926000202/9999999999-26-000202-index.htm"
@@ -279,8 +335,8 @@
             },
             "ownerName": "Sample Activist LP",
             "side": "buy",
-            "txnDate": "2026-12-09",
-            "filedAt": "2026-12-11",
+            "txnDate": "2026-12-16",
+            "filedAt": "2026-12-18",
             "shares": "800000",
             "price": "4.50",
             "valueUsd": "3600000.00",
@@ -299,8 +355,8 @@
             },
             "ownerName": "Sample Activist LP",
             "side": "buy",
-            "txnDate": "2026-12-09",
-            "filedAt": "2026-12-10",
+            "txnDate": "2026-12-16",
+            "filedAt": "2026-12-17",
             "shares": "400000",
             "price": "4.50",
             "valueUsd": "1800000.00",
@@ -319,8 +375,8 @@
             },
             "ownerName": "Sample Activist LP",
             "side": "buy",
-            "txnDate": "2026-12-02",
-            "filedAt": "2026-12-03",
+            "txnDate": "2026-12-09",
+            "filedAt": "2026-12-10",
             "shares": "300000",
             "price": "6.00",
             "valueUsd": "1800000.00",
@@ -339,8 +395,8 @@
             },
             "ownerName": "Sample Activist LP",
             "side": "buy",
-            "txnDate": "2026-12-02",
-            "filedAt": "2026-12-03",
+            "txnDate": "2026-12-09",
+            "filedAt": "2026-12-10",
             "shares": "600000",
             "price": "5.00",
             "valueUsd": "3000000.00",
@@ -359,8 +415,8 @@
             },
             "ownerName": "Sample Activist LP",
             "side": "buy",
-            "txnDate": "2026-12-02",
-            "filedAt": "2026-12-03",
+            "txnDate": "2026-12-09",
+            "filedAt": "2026-12-10",
             "shares": "50000",
             "price": "8.00",
             "valueUsd": "400000.00",
@@ -369,6 +425,42 @@
             "secUrl": "https://www.sec.gov/Archives/edgar/data/9700002/999999999926000103/9999999999-26-000103-index.htm"
           }
         ]
+      }
+    },
+    {
+      "slug": "sample-splits",
+      "displayName": "Sample Splits Fund (synthetic)",
+      "style": "quant",
+      "enabled": true,
+      "filers": [
+        {
+          "cik": "0009999021",
+          "label": "Sample Splits Fund LP"
+        }
+      ],
+      "latest13f": {
+        "period": "2026-09-30",
+        "filedAt": "2026-11-03"
+      },
+      "openStakes": 0,
+      "lastActivity": "2026-11-03",
+      "latestChanges": {
+        "period": "2026-09-30",
+        "previousPeriod": "2026-06-30",
+        "final": true,
+        "counts": {
+          "new": 0,
+          "added": 1,
+          "trimmed": 1,
+          "exited": 0,
+          "unchanged": 5,
+          "notReported": 0
+        }
+      },
+      "filerIssues": [],
+      "recent": {
+        "stakes": [],
+        "trades": []
       }
     },
     {
@@ -385,6 +477,8 @@
       "latest13f": null,
       "openStakes": 0,
       "lastActivity": null,
+      "latestChanges": null,
+      "filerIssues": [],
       "recent": {
         "stakes": [],
         "trades": []

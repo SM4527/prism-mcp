@@ -1,9 +1,10 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
+  "tracked": true,
   "ticker": "CDWD",
   "company": "CEDARWOOD SOFTWARE INC",
   "held_via": null,
-  "since": "2025-12-10",
+  "since": "2025-12-19",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -21,8 +22,8 @@
       "avg_price": "5",
       "pct_increase": "2",
       "new_position": false,
-      "txn_date": "2026-09-29",
-      "filed_at": "2026-09-30",
+      "txn_date": "2026-10-06",
+      "filed_at": "2026-10-07",
       "form_type": "4",
       "score": 2,
       "score_parts": [
@@ -31,6 +32,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [
         "indirect"
       ],
@@ -41,9 +43,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000003/999999999926000005/9999999999-26-000005-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "4.76",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "5.3052",
         "pct_vs_dma": "-10.2759",
         "high_52w": "6.19",
@@ -64,14 +66,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-10-01",
+        "baseDate": "2026-10-08",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-10-31",
-            "priceDate": "2026-10-30",
+            "targetDate": "2026-11-07",
+            "priceDate": "2026-11-06",
             "returnPct": "-5.8704",
             "benchmarkReturnPct": "-3.1506",
             "excessPp": "-2.7198"
@@ -80,7 +82,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2026-12-30",
+            "targetDate": "2027-01-06",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,

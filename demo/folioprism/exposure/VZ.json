@@ -1,30 +1,30 @@
 {
-  "asOf": "2026-12-11T03:09:39.465Z",
-  "priceTime": "2026-12-11T01:02:36.000Z",
-  "coveragePct": "99.8103",
+  "asOf": "2026-12-20T00:23:30.099Z",
+  "priceTime": "2026-12-19T01:02:02.000Z",
+  "coveragePct": "99.8110",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "VZ",
       "held": true,
-      "totalPct": "0.4082",
+      "totalPct": "0.4016",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "SCHD",
-          "pct": "0.2794"
+          "pct": "0.2749"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.0668"
+          "pct": "0.0657"
         },
         {
           "fund": "VTI",
-          "pct": "0.0620"
+          "pct": "0.0610"
         }
       ],
       "inTop50": true,
-      "rank": 41,
+      "rank": 42,
       "mergedWith": []
     }
   ]

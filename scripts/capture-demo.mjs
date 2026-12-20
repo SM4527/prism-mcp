@@ -37,7 +37,7 @@ async function capture(base, path, file) {
 
 rmSync("demo/folioprism", { recursive: true, force: true });
 rmSync("demo/signalprism", { recursive: true, force: true });
-for (const dir of ["folioprism/exposure", "signalprism/ticker", "signalprism/investor"]) mkdirSync(`demo/${dir}`, { recursive: true });
+for (const dir of ["folioprism/exposure", "signalprism/ticker", "signalprism/investor", "signalprism/changes"]) mkdirSync(`demo/${dir}`, { recursive: true });
 
 await capture(FOLIOPRISM, "/api/analysis?mergeShareClasses=1", "folioprism/analysis-merged.json");
 const analysis = await capture(FOLIOPRISM, "/api/analysis?mergeShareClasses=0", "folioprism/analysis.json");
@@ -56,6 +56,16 @@ for (const ticker of tracked) await capture(SIGNALPRISM, `/api/mcp/ticker/${enco
 for (const ticker of UNTRACKED_HELD) await capture(SIGNALPRISM, `/api/mcp/ticker/${ticker}`, `signalprism/ticker/${ticker}.json`);
 const investors = await capture(SIGNALPRISM, "/api/mcp/investors?days=400", "signalprism/investors.json");
 for (const { slug } of investors.investors) await capture(SIGNALPRISM, `/api/mcp/investor/${encodeURIComponent(slug)}`, `signalprism/investor/${slug}.json`);
+// Every kind and the largest limit, so the demo can apply kinds and limit itself.
+const ALL_CHANGES = "kinds=new,added,trimmed,exited,unchanged,not_reported&limit=50";
+await capture(SIGNALPRISM, `/api/mcp/changes?${ALL_CHANGES}`, "signalprism/changes/all.json");
+const changesBySlug = {};
+for (const { slug } of investors.investors) changesBySlug[slug] = await capture(SIGNALPRISM, `/api/mcp/investor/${encodeURIComponent(slug)}/changes?${ALL_CHANGES}`, `signalprism/changes/${slug}.json`);
+// The newest quarter has split detection off by design; the quarter before it has the split and CUSIP cases.
+// The sample quarters follow today's date, so the period is read from availablePeriods, never written here.
+const [, previous] = changesBySlug["sample-splits"].availablePeriods;
+if (!previous) throw new Error("sample-splits has no second period in availablePeriods");
+await capture(SIGNALPRISM, `/api/mcp/investor/sample-splits/changes?period=${previous}&kinds=new,added,trimmed,exited,unchanged&limit=50`, "signalprism/changes/sample-splits-previous.json");
 const missing = await get(SIGNALPRISM, `/api/mcp/ticker/${NOT_TRACKED}`);
 writeFileSync("demo/signalprism/not-tracked.json", `${JSON.stringify(missing, null, 2)}\n`);
 console.log(`Wrote demo/signalprism/not-tracked.json (HTTP ${missing.status})`);

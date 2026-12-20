@@ -59,7 +59,7 @@ Plan: `.notes/EXPOSURE_PLAN.md` section 5.
 ## SignalPrism followed investors (M10)
 
 - **Acceptance patch (before the SignalPrism release):** schemas accept the new optional, nullable fields exactly as in `.notes/contract-m10.md` (signal fields such as `source`, `investor_id`, `superinvestor`; ticker `investors`, entries may carry `excluded: true`; status `investors` including `unresolvedExclusions`; signals `filters.source`). Copy those shapes into `.notes/contract`. Display nothing yet. Tests use the captured fixtures in `fixtures/signalprism/m10/`, and every existing fixture must still validate.
-- **Display minor (after SignalPrism is tagged):** recapture fixtures and demo data from the SignalPrism sample stack only. New tools `signalprism_investor_activity` (`days?`) and `signalprism_investor_profile` (slug or display name, matched case-insensitively). `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` add a "Superinvestor-held (names, basis)" line and a short Big investors summary when present; excluded pairs say "excluded in your settings".
+- **Display minor (after SignalPrism is tagged):** recapture fixtures and demo data from the SignalPrism sample stack only. New tools `signalprism_investor_activity` (`days?`) and `signalprism_investor_profile` (slug or display name, matched case-insensitively). `signalprism_recent`, `signalprism_ticker` and `prism_ticker_overview` add a "Superinvestor-held (names, basis)" line and a short Big investors summary when present; excluded pairs say "excluded issuer (no alerts or badge for this investor)".
 - Plain words: "13D" → "activist stake filing (over 5%)"; "13G" → "passive stake filing (over 5%)"; "13F" → "quarterly holdings report of US-listed stocks, up to 45 days old". Tool descriptions say these are past positions from public filings, not recommendations.
 - Schemas follow the portability rules (nullable as `anyOf`, free-form objects as `additionalProperties: true`); MCP Inspector shows no ⚠.
 - Errors still return `isError`; missing investor fields are not errors.
@@ -72,3 +72,7 @@ Plan: `.notes/EXPOSURE_PLAN.md` section 5.
 - Words for small models: "added 1.2M shares (+15%) between 2026-06-30 and 2026-09-30"; "exited (held 3.2% of <investor>'s 13F portfolio)"; "new position"; "split-adjusted 10-for-1, unchanged"; "CUSIP changed, same company"; "not reported yet: 13F missing from <filer>, not an exit"; "no earlier 13F on file" (never "all new"). Always say the 13F date and that these are past positions, not recommendations.
 - Schemas follow the portability rules; MCP Inspector shows no ⚠. Missing change fields are not errors; errors still return `isError`.
 - Refresh `.notes/contract` after each release. Release per the tag-driven checklist; Claude Code never pushes, tags or publishes.
+
+## Tooling
+
+Run tools from `node_modules`, never via `npx`: `npm test`, `npm run lint`, `node_modules/.bin/tsc --noEmit`, `node_modules/.bin/vitest`. Don't add dependencies or fetch from npm without asking first.

@@ -1,9 +1,10 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
+  "tracked": true,
   "ticker": "FLCN",
   "company": "FALCONRIDGE LOGISTICS INC",
   "held_via": null,
-  "since": "2025-12-10",
+  "since": "2025-12-19",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +21,8 @@
       "avg_price": "30",
       "pct_increase": "10",
       "new_position": false,
-      "txn_date": "2026-11-03",
-      "filed_at": "2026-11-09",
+      "txn_date": "2026-11-10",
+      "filed_at": "2026-11-16",
       "form_type": "4/A",
       "score": 5,
       "score_parts": [
@@ -42,6 +43,7 @@
           "points": -1
         }
       ],
+      "security_class": null,
       "badges": [
         "late"
       ],
@@ -52,9 +54,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000006/999999999926000011/9999999999-26-000011-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "32.93",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "30.7636",
         "pct_vs_dma": "7.0423",
         "high_52w": "36.33",
@@ -75,14 +77,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-11-06",
+        "baseDate": "2026-11-13",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-12-06",
-            "priceDate": "2026-12-04",
+            "targetDate": "2026-12-13",
+            "priceDate": "2026-12-11",
             "returnPct": "2.9431",
             "benchmarkReturnPct": "0.5988",
             "excessPp": "2.3443"
@@ -91,7 +93,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-02-04",
+            "targetDate": "2027-02-11",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,

@@ -1,10 +1,14 @@
 import { getJson } from "../http.js";
 import {
+  type AllChangesResponse,
   type ClustersResponse,
+  type InvestorChangesResponse,
   type InvestorResponse,
   type InvestorsResponse,
+  parseAllChanges,
   parseClusters,
   parseInvestor,
+  parseInvestorChanges,
   parseInvestors,
   parseSignals,
   parseStatus,
@@ -26,6 +30,13 @@ export interface SignalsQuery {
   includePlan?: boolean;
 }
 
+/** Inputs of the 13F changes endpoints; unset ones use SignalPrism's defaults. */
+export interface ChangesQuery {
+  period?: string;
+  kinds?: string[];
+  limit?: number;
+}
+
 export interface ClientOptions {
   ttlMs?: number;
   timeoutMs?: number;
@@ -42,7 +53,12 @@ export interface SignalPrismClient {
   ticker(symbol: string): Promise<TickerResponse>;
   investors(days?: number): Promise<InvestorsResponse>;
   investor(slug: string): Promise<InvestorResponse>;
+  /** Needs SignalPrism 0.7.0; a 404 is a `NotFoundError` whose `body` tells why. */
+  investorChanges(slug: string, query: ChangesQuery): Promise<InvestorChangesResponse>;
+  allChanges(query: ChangesQuery): Promise<AllChangesResponse>;
 }
+
+const changesParams = ({ kinds, ...rest }: ChangesQuery) => ({ ...rest, kinds: kinds?.join(",") });
 
 /** The path with a query string of only the params that are set, named as SignalPrism names them. */
 export function withQuery(path: string, params: Record<string, string | number | boolean | undefined>): string {
@@ -80,5 +96,8 @@ export function createSignalPrismClient(
       get(`/api/mcp/ticker/${encodeURIComponent(symbol)}`, parseTicker, `SignalPrism has no data for ${symbol}: not on your watch list and no followed investor holds it.`),
     investors: (days) => get(withQuery("/api/mcp/investors", { days }), parseInvestors),
     investor: (slug) => get(`/api/mcp/investor/${encodeURIComponent(slug)}`, parseInvestor, `SignalPrism does not follow an investor called ${slug}`),
+    investorChanges: (slug, query) =>
+      get(withQuery(`/api/mcp/investor/${encodeURIComponent(slug)}/changes`, changesParams(query)), parseInvestorChanges, `SignalPrism has no 13F changes for ${slug}`),
+    allChanges: (query) => get(withQuery("/api/mcp/changes", changesParams(query)), parseAllChanges, "SignalPrism has no /api/mcp/changes"),
   };
 }

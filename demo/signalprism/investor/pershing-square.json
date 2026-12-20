@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10 22:09 ET",
+  "asOf": "2026-12-19 19:23 ET",
   "slug": "pershing-square",
   "displayName": "Pershing Square (Bill Ackman)",
   "style": "activist",
@@ -18,5 +18,8 @@
   "trades": [],
   "f13": null,
   "excludedIssuers": [],
-  "unresolvedExclusions": []
+  "unresolvedExclusions": [],
+  "f13Period": null,
+  "changes": null,
+  "optionRowsCount": null
 }

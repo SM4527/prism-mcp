@@ -42,7 +42,9 @@ const CALLS: [string, Record<string, unknown>][] = [
   ["signalprism_clusters", {}],
   ["signalprism_ticker", { ticker: "ACMR" }],
   ["signalprism_investor_activity", {}],
-  ["signalprism_investor_profile", { investor: "sample" }],
+  ["signalprism_investor_profile", { investor: "Sample Activist" }],
+  ["signalprism_investor_changes", { investor: "Sample Activist" }],
+  ["signalprism_investor_changes", {}],
   ["signalprism_status", {}],
 ];
 
@@ -50,7 +52,7 @@ describe("demo mode", () => {
   it("answers every tool without the network and labels each answer once", async () => {
     const client = await demoClient();
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(CALLS.map(([name]) => name).sort());
+    expect(tools.map((t) => t.name).sort()).toEqual([...new Set(CALLS.map(([name]) => name))].sort());
     for (const [name, args] of CALLS) {
       const result = await callTool(client, name, args);
       expect(result.isError, `${name}: ${result.text}`).toBe(false);
@@ -134,11 +136,13 @@ describe("demo mode", () => {
 
   it("filters the signals superset by days, minScore, role, plan and round trips", async () => {
     const count = async (query: string) => ((await demoJson("", `/api/mcp/signals${query}`, OPTIONS)) as { count: number }).count;
-    expect(await count("")).toBe(7);
-    expect(await count("?days=7")).toBe(2);
-    expect(await count("?days=400")).toBe(18);
-    expect(await count("?days=400&includePlan=true")).toBe(20);
-    expect(await count("?days=400&includeRoundTrips=true")).toBe(19);
+    // Dec 19 2026 capture. MRDX-A (SignalPrism 0.6.1's synthetic Class A buy, older than the last demo capture) added one signal
+    // to the default, days=400, plan and round-trip counts; all other signals only shifted later with the capture date.
+    expect(await count("")).toBe(8);
+    expect(await count("?days=7")).toBe(1);
+    expect(await count("?days=400")).toBe(19);
+    expect(await count("?days=400&includePlan=true")).toBe(21);
+    expect(await count("?days=400&includeRoundTrips=true")).toBe(20);
     expect(await count("?days=400&minScore=8")).toBe(4);
     expect(await count("?days=400&role=CFO")).toBe(2);
     expect(await count("?heldOnly=true")).toBe(1);
@@ -148,7 +152,7 @@ describe("demo mode", () => {
     vi.useFakeTimers({ now: new Date("2031-01-01") });
     const doc = (await demoJson("", "/api/mcp/signals", OPTIONS)) as { count: number };
     vi.useRealTimers();
-    expect(doc.count).toBe(7);
+    expect(doc.count).toBe(8);
   });
 
   it("answers an untracked ticker the way SignalPrism does and an unheld one the way FolioPrism does", async () => {

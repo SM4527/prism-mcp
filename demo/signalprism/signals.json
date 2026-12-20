@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
   "filters": {
     "days": 400,
     "min_score": 0,
@@ -10,7 +10,7 @@
     "include_round_trips": true,
     "source": "watchlist"
   },
-  "count": 21,
+  "count": 22,
   "truncated": false,
   "signals": [
     {
@@ -26,8 +26,8 @@
       "avg_price": "15",
       "pct_increase": "16",
       "new_position": false,
-      "txn_date": "2026-12-09",
-      "filed_at": "2026-12-10",
+      "txn_date": "2026-12-16",
+      "filed_at": "2026-12-17",
       "form_type": "4",
       "score": 6,
       "score_parts": [
@@ -44,6 +44,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -52,9 +53,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000009/999999999926000014/9999999999-26-000014-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "15",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "15.3417",
         "pct_vs_dma": "-2.2273",
         "high_52w": "16.32",
@@ -116,8 +117,8 @@
       "avg_price": "14",
       "pct_increase": "10",
       "new_position": false,
-      "txn_date": "2026-12-02",
-      "filed_at": "2026-12-03",
+      "txn_date": "2026-12-09",
+      "filed_at": "2026-12-10",
       "form_type": "4",
       "score": 4,
       "score_parts": [
@@ -134,6 +135,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "3000",
@@ -142,7 +144,7 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000042/999999999926000020/9999999999-26-000020-index.htm",
       "enrichment": {
         "status": "failed",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": null,
         "close_date": null,
         "dma200": null,
@@ -218,8 +220,8 @@
       "avg_price": "8.2",
       "pct_increase": "25",
       "new_position": false,
-      "txn_date": "2026-12-02",
-      "filed_at": "2026-12-03",
+      "txn_date": "2026-12-09",
+      "filed_at": "2026-12-10",
       "form_type": "4",
       "score": 0,
       "score_parts": [
@@ -236,6 +238,7 @@
           "points": -3
         }
       ],
+      "security_class": null,
       "badges": [
         "round-trip"
       ],
@@ -246,7 +249,7 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000041/999999999926000019/9999999999-26-000019-index.htm",
       "enrichment": {
         "status": "failed",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": null,
         "close_date": null,
         "dma200": null,
@@ -284,6 +287,111 @@
       "superinvestor": null
     },
     {
+      "ticker": "MRDX-A",
+      "company": "MERIDIAN HOLDINGS CO",
+      "insiders": [
+        "Reyes Imani"
+      ],
+      "role": "COO",
+      "title_raw": "See Remarks",
+      "shares": "21",
+      "value_usd": "14730000.1",
+      "avg_price": "701428.57619",
+      "pct_increase": "9.2105",
+      "new_position": false,
+      "txn_date": "2026-12-08",
+      "filed_at": "2026-12-09",
+      "form_type": "4",
+      "score": 7,
+      "score_parts": [
+        {
+          "label": "COO",
+          "points": 2
+        },
+        {
+          "label": "$14.7M",
+          "points": 3
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        }
+      ],
+      "security_class": "Class A",
+      "badges": [
+        "indirect"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": false,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9700061/999999999926000025/9999999999-26-000025-index.htm",
+      "enrichment": {
+        "status": "failed",
+        "as_of": "2026-12-18 07:00 ET",
+        "close": null,
+        "close_date": null,
+        "dma200": null,
+        "pct_vs_dma": null,
+        "high_52w": null,
+        "low_52w": null,
+        "pos_52w": null,
+        "eps_ttm": null,
+        "eps_basis": null,
+        "eps_q4_derived": false,
+        "pe_ttm": null,
+        "pe_at_insider_price": null,
+        "bvps": null,
+        "pb": null,
+        "equity_includes_nci": null,
+        "fundamentals_period_end": null,
+        "price_source": "mock",
+        "null_reasons": {
+          "close": "price_unavailable",
+          "dma200": "price_unavailable",
+          "pct_vs_dma": "price_unavailable",
+          "high_52w": "price_unavailable",
+          "low_52w": "price_unavailable",
+          "pos_52w": "price_unavailable",
+          "eps_ttm": "facts_unavailable",
+          "pe_ttm": "price_unavailable",
+          "pe_at_insider_price": "facts_unavailable",
+          "bvps": "facts_unavailable",
+          "pb": "price_unavailable"
+        }
+      },
+      "returns": {
+        "basis": "price_return_split_adjusted",
+        "benchmark": "SPY",
+        "baseDate": null,
+        "horizons": [
+          {
+            "days": 30,
+            "status": "pending",
+            "reason": null,
+            "targetDate": null,
+            "priceDate": null,
+            "returnPct": null,
+            "benchmarkReturnPct": null,
+            "excessPp": null
+          },
+          {
+            "days": 90,
+            "status": "pending",
+            "reason": null,
+            "targetDate": null,
+            "priceDate": null,
+            "returnPct": null,
+            "benchmarkReturnPct": null,
+            "excessPp": null
+          }
+        ]
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
+    },
+    {
       "ticker": "ACMR",
       "company": "ACME ROBOTICS CORP",
       "insiders": [
@@ -296,8 +404,8 @@
       "avg_price": "10.4",
       "pct_increase": "60",
       "new_position": false,
-      "txn_date": "2026-11-30",
-      "filed_at": "2026-12-01",
+      "txn_date": "2026-12-07",
+      "filed_at": "2026-12-08",
       "form_type": "4",
       "score": 8,
       "score_parts": [
@@ -318,6 +426,7 @@
           "points": 3
         }
       ],
+      "security_class": null,
       "badges": [
         "cluster"
       ],
@@ -328,9 +437,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000001/999999999926000003/9999999999-26-000003-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "11.07",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "10.6507",
         "pct_vs_dma": "3.9368",
         "high_52w": "13.05",
@@ -351,13 +460,13 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-12-02",
+        "baseDate": "2026-12-09",
         "horizons": [
           {
             "days": 30,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-01",
+            "targetDate": "2027-01-08",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -367,7 +476,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-03-02",
+            "targetDate": "2027-03-09",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -392,8 +501,8 @@
       "avg_price": "8",
       "pct_increase": "20",
       "new_position": false,
-      "txn_date": "2026-11-17",
-      "filed_at": "2026-11-27",
+      "txn_date": "2026-11-24",
+      "filed_at": "2026-12-04",
       "form_type": "4",
       "score": 6,
       "score_parts": [
@@ -418,6 +527,7 @@
           "points": -1
         }
       ],
+      "security_class": null,
       "badges": [
         "late"
       ],
@@ -428,9 +538,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000012/999999999926000016/9999999999-26-000016-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "8.07",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "8.8632",
         "pct_vs_dma": "-8.9494",
         "high_52w": "10.69",
@@ -492,8 +602,8 @@
       "avg_price": "596.1",
       "pct_increase": "4.1553",
       "new_position": false,
-      "txn_date": "2026-11-26",
-      "filed_at": "2026-11-27",
+      "txn_date": "2026-12-03",
+      "filed_at": "2026-12-04",
       "form_type": "4",
       "score": 4,
       "score_parts": [
@@ -510,6 +620,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -518,7 +629,7 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/18230/000000000026000003/0000000000-26-000003-index.htm",
       "enrichment": {
         "status": "partial",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": null,
         "close_date": null,
         "dma200": null,
@@ -591,10 +702,10 @@
       "avg_price": "20",
       "pct_increase": "10",
       "new_position": false,
-      "txn_date": "2026-11-23",
-      "filed_at": "2026-11-26",
+      "txn_date": "2026-11-30",
+      "filed_at": "2026-12-03",
       "form_type": "4",
-      "score": 9,
+      "score": 8,
       "score_parts": [
         {
           "label": "CFO",
@@ -611,21 +722,27 @@
         {
           "label": "cluster",
           "points": 3
+        },
+        {
+          "label": "filed late",
+          "points": -1
         }
       ],
+      "security_class": null,
       "badges": [
+        "late",
         "cluster"
       ],
       "round_trip": false,
       "sold_same_day_shares": "0",
-      "rule_match": true,
+      "rule_match": false,
       "held_via": null,
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000001/999999999926000002/9999999999-26-000002-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "11.07",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "10.6507",
         "pct_vs_dma": "3.9368",
         "high_52w": "13.05",
@@ -636,6 +753,103 @@
         "eps_q4_derived": true,
         "pe_ttm": "14.0127",
         "pe_at_insider_price": "25.3165",
+        "bvps": "4",
+        "pb": "2.7675",
+        "equity_includes_nci": false,
+        "fundamentals_period_end": "2026-09-30",
+        "price_source": "mock",
+        "null_reasons": {}
+      },
+      "returns": {
+        "basis": "price_return_split_adjusted",
+        "benchmark": "SPY",
+        "baseDate": "2026-12-04",
+        "horizons": [
+          {
+            "days": 30,
+            "status": "pending",
+            "reason": null,
+            "targetDate": "2027-01-03",
+            "priceDate": null,
+            "returnPct": null,
+            "benchmarkReturnPct": null,
+            "excessPp": null
+          },
+          {
+            "days": 90,
+            "status": "pending",
+            "reason": null,
+            "targetDate": "2027-03-04",
+            "priceDate": null,
+            "returnPct": null,
+            "benchmarkReturnPct": null,
+            "excessPp": null
+          }
+        ]
+      },
+      "source": "watchlist",
+      "investor_id": null,
+      "superinvestor": null
+    },
+    {
+      "ticker": "ACMR",
+      "company": "ACME ROBOTICS CORP",
+      "insiders": [
+        "Rivera Dana"
+      ],
+      "role": "CEO",
+      "title_raw": "Chairman and Chief Executive Officer",
+      "shares": "3500",
+      "value_usd": "35450",
+      "avg_price": "10.128571",
+      "pct_increase": "35",
+      "new_position": false,
+      "txn_date": "2026-11-23",
+      "filed_at": "2026-11-26",
+      "form_type": "4",
+      "score": 10,
+      "score_parts": [
+        {
+          "label": "CEO",
+          "points": 3
+        },
+        {
+          "label": "+35% holdings",
+          "points": 2
+        },
+        {
+          "label": "first buy in 12 months",
+          "points": 2
+        },
+        {
+          "label": "cluster",
+          "points": 3
+        }
+      ],
+      "security_class": null,
+      "badges": [
+        "cluster"
+      ],
+      "round_trip": false,
+      "sold_same_day_shares": "0",
+      "rule_match": true,
+      "held_via": null,
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000001/999999999926000001/9999999999-26-000001-index.htm",
+      "enrichment": {
+        "status": "ok",
+        "as_of": "2026-12-18 07:00 ET",
+        "close": "11.07",
+        "close_date": "2026-12-16",
+        "dma200": "10.6507",
+        "pct_vs_dma": "3.9368",
+        "high_52w": "13.05",
+        "low_52w": "9.15",
+        "pos_52w": "49.2308",
+        "eps_ttm": "0.79",
+        "eps_basis": "diluted",
+        "eps_q4_derived": true,
+        "pe_ttm": "14.0127",
+        "pe_at_insider_price": "12.8210",
         "bvps": "4",
         "pb": "2.7675",
         "equity_includes_nci": false,
@@ -675,102 +889,6 @@
       "superinvestor": null
     },
     {
-      "ticker": "ACMR",
-      "company": "ACME ROBOTICS CORP",
-      "insiders": [
-        "Rivera Dana"
-      ],
-      "role": "CEO",
-      "title_raw": "Chairman and Chief Executive Officer",
-      "shares": "3500",
-      "value_usd": "35450",
-      "avg_price": "10.128571",
-      "pct_increase": "35",
-      "new_position": false,
-      "txn_date": "2026-11-16",
-      "filed_at": "2026-11-19",
-      "form_type": "4",
-      "score": 10,
-      "score_parts": [
-        {
-          "label": "CEO",
-          "points": 3
-        },
-        {
-          "label": "+35% holdings",
-          "points": 2
-        },
-        {
-          "label": "first buy in 12 months",
-          "points": 2
-        },
-        {
-          "label": "cluster",
-          "points": 3
-        }
-      ],
-      "badges": [
-        "cluster"
-      ],
-      "round_trip": false,
-      "sold_same_day_shares": "0",
-      "rule_match": true,
-      "held_via": null,
-      "sec_url": "https://www.sec.gov/Archives/edgar/data/9000001/999999999926000001/9999999999-26-000001-index.htm",
-      "enrichment": {
-        "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
-        "close": "11.07",
-        "close_date": "2026-12-09",
-        "dma200": "10.6507",
-        "pct_vs_dma": "3.9368",
-        "high_52w": "13.05",
-        "low_52w": "9.15",
-        "pos_52w": "49.2308",
-        "eps_ttm": "0.79",
-        "eps_basis": "diluted",
-        "eps_q4_derived": true,
-        "pe_ttm": "14.0127",
-        "pe_at_insider_price": "12.8210",
-        "bvps": "4",
-        "pb": "2.7675",
-        "equity_includes_nci": false,
-        "fundamentals_period_end": "2026-09-30",
-        "price_source": "mock",
-        "null_reasons": {}
-      },
-      "returns": {
-        "basis": "price_return_split_adjusted",
-        "benchmark": "SPY",
-        "baseDate": "2026-11-20",
-        "horizons": [
-          {
-            "days": 30,
-            "status": "pending",
-            "reason": null,
-            "targetDate": "2026-12-20",
-            "priceDate": null,
-            "returnPct": null,
-            "benchmarkReturnPct": null,
-            "excessPp": null
-          },
-          {
-            "days": 90,
-            "status": "pending",
-            "reason": null,
-            "targetDate": "2027-02-18",
-            "priceDate": null,
-            "returnPct": null,
-            "benchmarkReturnPct": null,
-            "excessPp": null
-          }
-        ]
-      },
-      "source": "watchlist",
-      "investor_id": null,
-      "superinvestor": null
-    },
-    {
       "ticker": "FLCN",
       "company": "FALCONRIDGE LOGISTICS INC",
       "insiders": [
@@ -783,8 +901,8 @@
       "avg_price": "30",
       "pct_increase": "10",
       "new_position": false,
-      "txn_date": "2026-11-03",
-      "filed_at": "2026-11-09",
+      "txn_date": "2026-11-10",
+      "filed_at": "2026-11-16",
       "form_type": "4/A",
       "score": 5,
       "score_parts": [
@@ -805,6 +923,7 @@
           "points": -1
         }
       ],
+      "security_class": null,
       "badges": [
         "late"
       ],
@@ -815,9 +934,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000006/999999999926000011/9999999999-26-000011-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "32.93",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "30.7636",
         "pct_vs_dma": "7.0423",
         "high_52w": "36.33",
@@ -838,14 +957,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-11-06",
+        "baseDate": "2026-11-13",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-12-06",
-            "priceDate": "2026-12-04",
+            "targetDate": "2026-12-13",
+            "priceDate": "2026-12-11",
             "returnPct": "2.9431",
             "benchmarkReturnPct": "0.5988",
             "excessPp": "2.3443"
@@ -854,7 +973,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-02-04",
+            "targetDate": "2027-02-11",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -879,8 +998,8 @@
       "avg_price": "12.5",
       "pct_increase": "33.3333",
       "new_position": false,
-      "txn_date": "2026-11-05",
-      "filed_at": "2026-11-06",
+      "txn_date": "2026-11-12",
+      "filed_at": "2026-11-13",
       "form_type": "4",
       "score": 3,
       "score_parts": [
@@ -897,6 +1016,7 @@
           "points": -2
         }
       ],
+      "security_class": null,
       "badges": [
         "plan-suspected"
       ],
@@ -907,9 +1027,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000005/999999999926000009/9999999999-26-000009-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "12.86",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "11.7777",
         "pct_vs_dma": "9.1894",
         "high_52w": "13.01",
@@ -930,14 +1050,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-11-09",
+        "baseDate": "2026-11-16",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-12-09",
-            "priceDate": "2026-12-09",
+            "targetDate": "2026-12-16",
+            "priceDate": "2026-12-16",
             "returnPct": "4.4679",
             "benchmarkReturnPct": "2.6154",
             "excessPp": "1.8525"
@@ -946,7 +1066,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-02-07",
+            "targetDate": "2027-02-14",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -971,8 +1091,8 @@
       "avg_price": "12",
       "pct_increase": "50",
       "new_position": false,
-      "txn_date": "2026-11-04",
-      "filed_at": "2026-11-05",
+      "txn_date": "2026-11-11",
+      "filed_at": "2026-11-12",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -985,6 +1105,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [
         "plan:10b5-1"
       ],
@@ -1012,8 +1133,8 @@
       "avg_price": "1000",
       "pct_increase": "20",
       "new_position": false,
-      "txn_date": "2026-10-29",
-      "filed_at": "2026-10-30",
+      "txn_date": "2026-11-05",
+      "filed_at": "2026-11-06",
       "form_type": "4",
       "score": 7,
       "score_parts": [
@@ -1034,6 +1155,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [
         "non-common"
       ],
@@ -1044,9 +1166,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000008/999999999926000013/9999999999-26-000013-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "968.97",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "1037.1499",
         "pct_vs_dma": "-6.5738",
         "high_52w": "1133.31",
@@ -1067,14 +1189,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-11-02",
+        "baseDate": "2026-11-09",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-12-02",
-            "priceDate": "2026-12-02",
+            "targetDate": "2026-12-09",
+            "priceDate": "2026-12-09",
             "returnPct": "-3.1089",
             "benchmarkReturnPct": "0.3771",
             "excessPp": "-3.4860"
@@ -1083,7 +1205,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-31",
+            "targetDate": "2027-02-07",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -1108,10 +1230,10 @@
       "avg_price": "50",
       "pct_increase": "7.0588",
       "new_position": false,
-      "txn_date": "2026-10-27",
-      "filed_at": "2026-10-28",
+      "txn_date": "2026-11-03",
+      "filed_at": "2026-11-04",
       "form_type": "4",
-      "score": 5,
+      "score": 6,
       "score_parts": [
         {
           "label": "CEO",
@@ -1120,8 +1242,13 @@
         {
           "label": "first buy in 12 months",
           "points": 2
+        },
+        {
+          "label": "Superinvestor-held (Sample Activist LP (synthetic), 13F 2026-09-30)",
+          "points": 1
         }
       ],
+      "security_class": null,
       "badges": [
         "indirect"
       ],
@@ -1132,9 +1259,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000004/999999999926000006/9999999999-26-000006-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "46.5",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "50.1515",
         "pct_vs_dma": "-7.2809",
         "high_52w": "63.04",
@@ -1155,14 +1282,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-10-29",
+        "baseDate": "2026-11-05",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-28",
-            "priceDate": "2026-11-27",
+            "targetDate": "2026-12-05",
+            "priceDate": "2026-12-04",
             "returnPct": "-4.7979",
             "benchmarkReturnPct": "2.1799",
             "excessPp": "-6.9778"
@@ -1171,7 +1298,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-27",
+            "targetDate": "2027-02-03",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -1181,7 +1308,12 @@
       },
       "source": "watchlist",
       "investor_id": null,
-      "superinvestor": null
+      "superinvestor": {
+        "investors": [
+          "Sample Activist LP (synthetic)"
+        ],
+        "basis": "13F 2026-09-30"
+      }
     },
     {
       "ticker": "BFLD",
@@ -1196,8 +1328,8 @@
       "avg_price": "25.5",
       "pct_increase": null,
       "new_position": true,
-      "txn_date": "2026-10-20",
-      "filed_at": "2026-10-21",
+      "txn_date": "2026-10-27",
+      "filed_at": "2026-10-28",
       "form_type": "4",
       "score": 8,
       "score_parts": [
@@ -1214,10 +1346,11 @@
           "points": 2
         },
         {
-          "label": "Superinvestor-held (Sample Activist LP (synthetic), 13F 2026-09-12)",
+          "label": "Superinvestor-held (Sample Activist LP (synthetic), 13F 2026-09-30)",
           "points": 1
         }
       ],
+      "security_class": "Class A",
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -1226,9 +1359,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000002/999999999926000004/9999999999-26-000004-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "23.92",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "27.0163",
         "pct_vs_dma": "-11.4607",
         "high_52w": "29.81",
@@ -1249,14 +1382,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-10-22",
+        "baseDate": "2026-10-29",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-21",
-            "priceDate": "2026-11-20",
+            "targetDate": "2026-11-28",
+            "priceDate": "2026-11-27",
             "returnPct": "-1.0963",
             "benchmarkReturnPct": "-0.0064",
             "excessPp": "-1.0899"
@@ -1265,7 +1398,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-20",
+            "targetDate": "2027-01-27",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -1279,7 +1412,7 @@
         "investors": [
           "Sample Activist LP (synthetic)"
         ],
-        "basis": "13F 2026-09-12"
+        "basis": "13F 2026-09-30"
       }
     },
     {
@@ -1295,8 +1428,8 @@
       "avg_price": "202.78",
       "pct_increase": "1.0936",
       "new_position": false,
-      "txn_date": "2026-10-14",
-      "filed_at": "2026-10-15",
+      "txn_date": "2026-10-21",
+      "filed_at": "2026-10-22",
       "form_type": "4",
       "score": 1,
       "score_parts": [
@@ -1305,6 +1438,7 @@
           "points": 1
         }
       ],
+      "security_class": null,
       "badges": [
         "plan:drip"
       ],
@@ -1333,8 +1467,8 @@
       "avg_price": "5",
       "pct_increase": "2",
       "new_position": false,
-      "txn_date": "2026-09-29",
-      "filed_at": "2026-09-30",
+      "txn_date": "2026-10-06",
+      "filed_at": "2026-10-07",
       "form_type": "4",
       "score": 2,
       "score_parts": [
@@ -1343,6 +1477,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [
         "indirect"
       ],
@@ -1353,9 +1488,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000003/999999999926000005/9999999999-26-000005-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "4.76",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "5.3052",
         "pct_vs_dma": "-10.2759",
         "high_52w": "6.19",
@@ -1376,14 +1511,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-10-01",
+        "baseDate": "2026-10-08",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-10-31",
-            "priceDate": "2026-10-30",
+            "targetDate": "2026-11-07",
+            "priceDate": "2026-11-06",
             "returnPct": "-5.8704",
             "benchmarkReturnPct": "-3.1506",
             "excessPp": "-2.7198"
@@ -1392,7 +1527,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2026-12-30",
+            "targetDate": "2027-01-06",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -1417,8 +1552,8 @@
       "avg_price": "108",
       "pct_increase": "13.3333",
       "new_position": false,
-      "txn_date": "2026-08-27",
-      "filed_at": "2026-08-28",
+      "txn_date": "2026-09-03",
+      "filed_at": "2026-09-04",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -1435,6 +1570,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -1443,9 +1579,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000010/999999999926000024/9999999999-26-000024-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "111.65",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "100.7982",
         "pct_vs_dma": "10.7659",
         "high_52w": "115.69",
@@ -1466,14 +1602,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-08-31",
+        "baseDate": "2026-09-07",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-09-30",
-            "priceDate": "2026-09-30",
+            "targetDate": "2026-10-07",
+            "priceDate": "2026-10-07",
             "returnPct": "-0.4911",
             "benchmarkReturnPct": "-0.0328",
             "excessPp": "-0.4583"
@@ -1482,8 +1618,8 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-29",
-            "priceDate": "2026-11-27",
+            "targetDate": "2026-12-06",
+            "priceDate": "2026-12-04",
             "returnPct": "4.5657",
             "benchmarkReturnPct": "-1.7800",
             "excessPp": "6.3457"
@@ -1507,8 +1643,8 @@
       "avg_price": "11",
       "pct_increase": "30",
       "new_position": false,
-      "txn_date": "2026-08-27",
-      "filed_at": "2026-08-28",
+      "txn_date": "2026-09-03",
+      "filed_at": "2026-09-04",
       "form_type": "4",
       "score": 6,
       "score_parts": [
@@ -1525,6 +1661,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -1533,9 +1670,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000001/999999999926000021/9999999999-26-000021-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "11.07",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "10.6507",
         "pct_vs_dma": "3.9368",
         "high_52w": "13.05",
@@ -1556,14 +1693,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-08-31",
+        "baseDate": "2026-09-07",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-09-30",
-            "priceDate": "2026-09-30",
+            "targetDate": "2026-10-07",
+            "priceDate": "2026-10-07",
             "returnPct": "-3.8087",
             "benchmarkReturnPct": "-0.0328",
             "excessPp": "-3.7759"
@@ -1572,8 +1709,8 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-29",
-            "priceDate": "2026-11-27",
+            "targetDate": "2026-12-06",
+            "priceDate": "2026-12-04",
             "returnPct": "-8.5031",
             "benchmarkReturnPct": "-1.7800",
             "excessPp": "-6.7231"
@@ -1597,8 +1734,8 @@
       "avg_price": "26",
       "pct_increase": "15",
       "new_position": false,
-      "txn_date": "2026-08-20",
-      "filed_at": "2026-08-21",
+      "txn_date": "2026-08-27",
+      "filed_at": "2026-08-28",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -1615,6 +1752,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -1623,9 +1761,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000002/999999999926000022/9999999999-26-000022-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "23.92",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "27.0163",
         "pct_vs_dma": "-11.4607",
         "high_52w": "29.81",
@@ -1646,14 +1784,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-08-24",
+        "baseDate": "2026-08-31",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-09-23",
-            "priceDate": "2026-09-23",
+            "targetDate": "2026-09-30",
+            "priceDate": "2026-09-30",
             "returnPct": "-0.7027",
             "benchmarkReturnPct": "1.2898",
             "excessPp": "-1.9925"
@@ -1662,8 +1800,8 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-22",
-            "priceDate": "2026-11-20",
+            "targetDate": "2026-11-29",
+            "priceDate": "2026-11-27",
             "returnPct": "-6.5828",
             "benchmarkReturnPct": "-0.8151",
             "excessPp": "-5.7677"
@@ -1687,8 +1825,8 @@
       "avg_price": "52",
       "pct_increase": "20",
       "new_position": false,
-      "txn_date": "2026-07-30",
-      "filed_at": "2026-07-31",
+      "txn_date": "2026-08-06",
+      "filed_at": "2026-08-07",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -1705,6 +1843,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -1713,9 +1852,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000004/999999999926000023/9999999999-26-000023-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "46.5",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "50.1515",
         "pct_vs_dma": "-7.2809",
         "high_52w": "63.04",
@@ -1736,14 +1875,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-08-03",
+        "baseDate": "2026-08-10",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-09-02",
-            "priceDate": "2026-09-02",
+            "targetDate": "2026-09-09",
+            "priceDate": "2026-09-09",
             "returnPct": "-1.0259",
             "benchmarkReturnPct": "2.0143",
             "excessPp": "-3.0402"
@@ -1752,8 +1891,8 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-01",
-            "priceDate": "2026-10-30",
+            "targetDate": "2026-11-08",
+            "priceDate": "2026-11-06",
             "returnPct": "1.5593",
             "benchmarkReturnPct": "-2.3615",
             "excessPp": "3.9208"
@@ -1777,8 +1916,8 @@
       "avg_price": "9.0399",
       "pct_increase": "11.3406",
       "new_position": false,
-      "txn_date": "2026-06-24",
-      "filed_at": "2026-06-25",
+      "txn_date": "2026-07-01",
+      "filed_at": "2026-07-02",
       "form_type": "4",
       "score": 4,
       "score_parts": [
@@ -1795,6 +1934,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -1803,7 +1943,7 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/1572694/000000000026000007/0000000000-26-000007-index.htm",
       "enrichment": {
         "status": "partial",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": null,
         "close_date": null,
         "dma200": null,

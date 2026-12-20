@@ -1,9 +1,10 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
+  "tracked": true,
   "ticker": "HLFD",
   "company": "HARBORLIGHT FOODS INC",
   "held_via": null,
-  "since": "2025-12-10",
+  "since": "2025-12-19",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +21,8 @@
       "avg_price": "8",
       "pct_increase": "20",
       "new_position": false,
-      "txn_date": "2026-11-17",
-      "filed_at": "2026-11-27",
+      "txn_date": "2026-11-24",
+      "filed_at": "2026-12-04",
       "form_type": "4",
       "score": 6,
       "score_parts": [
@@ -46,6 +47,7 @@
           "points": -1
         }
       ],
+      "security_class": null,
       "badges": [
         "late"
       ],
@@ -56,9 +58,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000012/999999999926000016/9999999999-26-000016-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "8.07",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "8.8632",
         "pct_vs_dma": "-8.9494",
         "high_52w": "10.69",

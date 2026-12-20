@@ -1,0 +1,309 @@
+{
+  "asOf": "2026-12-19 19:23 ET",
+  "slug": "sample-splits",
+  "displayName": "Sample Splits Fund (synthetic)",
+  "style": "quant",
+  "enabled": true,
+  "filers": [
+    {
+      "cik": "0009999021",
+      "label": "Sample Splits Fund LP"
+    }
+  ],
+  "stakes": [],
+  "trades": [],
+  "f13": {
+    "period": "2026-09-30",
+    "filedAt": "2026-11-03",
+    "totalValueUsd": "8159",
+    "holdingCount": 7,
+    "holdings": [
+      {
+        "cusip": "910004100",
+        "nameOfIssuer": "VANTAGE PINE INDUSTRIAL CORP",
+        "issuer": {
+          "cik": "0009700088",
+          "ticker": null,
+          "name": "VANTAGE PINE INDUSTRIAL CORP",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "150000",
+        "valueUsd": "2430",
+        "pctOfPortfolio": "29.7831",
+        "excluded": true
+      },
+      {
+        "cusip": "910001107",
+        "nameOfIssuer": "SPLITTER ONE INC",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "SPLITTER ONE INC",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "200000",
+        "valueUsd": "2150",
+        "pctOfPortfolio": "26.3513",
+        "excluded": false
+      },
+      {
+        "cusip": "910005101",
+        "nameOfIssuer": "PRICEMOVE CAPITAL INC",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "PRICEMOVE CAPITAL INC",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "30000",
+        "valueUsd": "1520",
+        "pctOfPortfolio": "18.6297",
+        "excluded": false
+      },
+      {
+        "cusip": "910012109",
+        "nameOfIssuer": "REVERSE ROCK CORP",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "REVERSE ROCK CORP",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "40000",
+        "valueUsd": "790",
+        "pctOfPortfolio": "9.6826",
+        "excluded": false
+      },
+      {
+        "cusip": "910013100",
+        "nameOfIssuer": "NAMEPAIR HOLDINGS INC",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "NAMEPAIR HOLDINGS INC",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "55000",
+        "valueUsd": "570",
+        "pctOfPortfolio": "6.9862",
+        "excluded": false
+      },
+      {
+        "cusip": "910006102",
+        "nameOfIssuer": "KEEPER ONE INC",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "KEEPER ONE INC",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "46000",
+        "valueUsd": "495",
+        "pctOfPortfolio": "6.0669",
+        "excluded": false
+      },
+      {
+        "cusip": "910008104",
+        "nameOfIssuer": "NEWCOMER LTD",
+        "issuer": {
+          "cik": null,
+          "ticker": null,
+          "name": "NEWCOMER LTD",
+          "onWatchlist": false,
+          "heldVia": null
+        },
+        "shares": "20000",
+        "valueUsd": "204",
+        "pctOfPortfolio": "2.5003",
+        "excluded": false
+      }
+    ],
+    "newHoldingsPending": false
+  },
+  "excludedIssuers": [
+    {
+      "issuer": {
+        "cik": "0009700088",
+        "ticker": null,
+        "name": null,
+        "onWatchlist": false,
+        "heldVia": null
+      },
+      "addedBy": "cusip",
+      "sourceValue": "910004100"
+    }
+  ],
+  "unresolvedExclusions": [],
+  "f13Period": {
+    "period": "2026-09-30",
+    "previousPeriod": "2026-06-30",
+    "status": "complete",
+    "deadline": "2026-11-16",
+    "filers": [
+      {
+        "cik": "0009999021",
+        "label": "Sample Splits Fund LP",
+        "state": "filed",
+        "accession": "9999999999-26-000313"
+      }
+    ]
+  },
+  "changes": {
+    "period": "2026-09-30",
+    "previousPeriod": "2026-06-30",
+    "final": true,
+    "counts": {
+      "new": 0,
+      "added": 1,
+      "trimmed": 1,
+      "exited": 0,
+      "unchanged": 5,
+      "notReported": 0
+    },
+    "items": [
+      {
+        "ticker": null,
+        "name": "VANTAGE PINE INDUSTRIAL CORP",
+        "cusip": "910004100",
+        "previousCusip": null,
+        "kind": "unchanged",
+        "sharesPrev": "150000",
+        "sharesNow": "150000",
+        "sharesChange": "0",
+        "sharesChangePct": "0.0000",
+        "valueUsdPrev": "2400000",
+        "valueUsdNow": "2430",
+        "pctOfPortfolioPrev": "29.9625",
+        "pctOfPortfolioNow": "29.7831",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": true,
+        "note": null
+      },
+      {
+        "ticker": null,
+        "name": "SPLITTER ONE INC",
+        "cusip": "910001107",
+        "previousCusip": null,
+        "kind": "unchanged",
+        "sharesPrev": "200000",
+        "sharesNow": "200000",
+        "sharesChange": "0",
+        "sharesChangePct": "0.0000",
+        "valueUsdPrev": "2100000",
+        "valueUsdNow": "2150",
+        "pctOfPortfolioPrev": "26.2172",
+        "pctOfPortfolioNow": "26.3513",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": false,
+        "note": null
+      },
+      {
+        "ticker": null,
+        "name": "PRICEMOVE CAPITAL INC",
+        "cusip": "910005101",
+        "previousCusip": null,
+        "kind": "unchanged",
+        "sharesPrev": "30000",
+        "sharesNow": "30000",
+        "sharesChange": "0",
+        "sharesChangePct": "0.0000",
+        "valueUsdPrev": "1500000",
+        "valueUsdNow": "1520",
+        "pctOfPortfolioPrev": "18.7266",
+        "pctOfPortfolioNow": "18.6297",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": false,
+        "note": null
+      },
+      {
+        "ticker": null,
+        "name": "REVERSE ROCK CORP",
+        "cusip": "910012109",
+        "previousCusip": null,
+        "kind": "unchanged",
+        "sharesPrev": "40000",
+        "sharesNow": "40000",
+        "sharesChange": "0",
+        "sharesChangePct": "0.0000",
+        "valueUsdPrev": "780000",
+        "valueUsdNow": "790",
+        "pctOfPortfolioPrev": "9.7378",
+        "pctOfPortfolioNow": "9.6826",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": false,
+        "note": null
+      },
+      {
+        "ticker": null,
+        "name": "NAMEPAIR HOLDINGS INC",
+        "cusip": "910013100",
+        "previousCusip": null,
+        "kind": "unchanged",
+        "sharesPrev": "55000",
+        "sharesNow": "55000",
+        "sharesChange": "0",
+        "sharesChangePct": "0.0000",
+        "valueUsdPrev": "560000",
+        "valueUsdNow": "570",
+        "pctOfPortfolioPrev": "6.9913",
+        "pctOfPortfolioNow": "6.9862",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": false,
+        "note": null
+      },
+      {
+        "ticker": null,
+        "name": "KEEPER ONE INC",
+        "cusip": "910006102",
+        "previousCusip": null,
+        "kind": "added",
+        "sharesPrev": "40000",
+        "sharesNow": "46000",
+        "sharesChange": "6000",
+        "sharesChangePct": "15.0000",
+        "valueUsdPrev": "420000",
+        "valueUsdNow": "495",
+        "pctOfPortfolioPrev": "5.2434",
+        "pctOfPortfolioNow": "6.0669",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": false,
+        "note": null
+      },
+      {
+        "ticker": null,
+        "name": "NEWCOMER LTD",
+        "cusip": "910008104",
+        "previousCusip": null,
+        "kind": "trimmed",
+        "sharesPrev": "25000",
+        "sharesNow": "20000",
+        "sharesChange": "-5000",
+        "sharesChangePct": "-20.0000",
+        "valueUsdPrev": "250000",
+        "valueUsdNow": "204",
+        "pctOfPortfolioPrev": "3.1211",
+        "pctOfPortfolioNow": "2.5003",
+        "splitRatio": null,
+        "amended": false,
+        "excluded": false,
+        "note": null
+      }
+    ],
+    "itemsTotal": 7,
+    "summarySentAt": null,
+    "correctedAt": null
+  },
+  "optionRowsCount": 0
+}

@@ -101,6 +101,33 @@ function investor(slug: string, options: GetOptions): Doc {
   throw new NotFoundError(options.notFound ?? `not in demo data: ${slug}`);
 }
 
+/**
+ * A changes answer built from the captured full one: the captured period only, `kinds` and `limit` applied to its items
+ * like SignalPrism does. Defaults: new, added, trimmed, exited; limit 10 for one investor and 5 for all. (SignalPrism's own default for all is new and exited; the tool sends all four kinds.)
+ */
+function changes(slug: string | undefined, params: URLSearchParams, options: GetOptions): Doc {
+  const file = (name: string) => `signalprism/changes/${name}.json`;
+  if (!/^[a-z0-9-]+$/.test(slug ?? "all") || !existsSync(join(DEMO_DIR, file(slug ?? "all")))) throw new NotFoundError(options.notFound ?? `not in demo data: ${slug}`, { error: "not_found" });
+  const newest = read(file(slug ?? "all"));
+  const earlier = slug && existsSync(join(DEMO_DIR, file(`${slug}-previous`))) ? read(file(`${slug}-previous`)) : undefined;
+  const period = params.get("period");
+  const captured = (d: Doc) => (slug ? d.f13Period?.period : d.period);
+  const doc = [newest, earlier].find((d) => d && (!period || captured(d) === period));
+  if (!doc) throw new NotFoundError("period not on file", { error: "period_not_on_file", availablePeriods: newest.availablePeriods ?? [captured(newest)] });
+  const kinds = new Set((params.get("kinds") ?? "new,added,trimmed,exited").split(","));
+  const limit = Number(params.get("limit") ?? (slug ? 10 : 5));
+  const pick = (items: Doc[]) => {
+    const matching = items.filter((i) => kinds.has(i.kind));
+    return { matching: matching.length, items: matching.slice(0, limit) };
+  };
+  if (!slug) {
+    return { ...doc, investors: doc.investors.map((i: Doc) => ({ ...i, itemsMatching: pick(i.items).matching, items: pick(i.items).items })) };
+  }
+  if (!doc.changes) return doc;
+  const { matching, items } = pick(doc.changes.items);
+  return { ...doc, changes: { ...doc.changes, itemsMatching: matching, items } };
+}
+
 /** Answers from the bundled `demo/` captures instead of the network. Any path it doesn't map is an error. */
 export const demoJson: JsonSource = async (_baseUrl, path, options) => {
   const { pathname, searchParams } = new URL(path, "http://demo");
@@ -112,6 +139,9 @@ export const demoJson: JsonSource = async (_baseUrl, path, options) => {
   if (pathname === "/api/mcp/signals") return signals(searchParams);
   if (pathname === "/api/mcp/clusters") return clusters(searchParams);
   if (pathname === "/api/mcp/investors") return investors(searchParams);
+  if (pathname === "/api/mcp/changes") return changes(undefined, searchParams, options);
+  const changesSlug = pathname.match(/^\/api\/mcp\/investor\/([^/]+)\/changes$/)?.[1];
+  if (changesSlug) return changes(decodeURIComponent(changesSlug).toLowerCase(), searchParams, options);
   const slug = pathname.match(/^\/api\/mcp\/investor\/(.+)$/)?.[1];
   if (slug) return investor(decodeURIComponent(slug).toLowerCase(), options);
   const symbol = pathname.match(/^\/api\/mcp\/ticker\/(.+)$/)?.[1];
