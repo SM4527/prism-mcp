@@ -1,5 +1,6 @@
 import { Decimal } from "decimal.js";
 import type { BigInvestor, Holding, Stake, Trade } from "../../signalprism/schema.js";
+import { moveWords } from "./change-text.js";
 import { dollars, EXCLUDED_TEXT, F13_WORDS, listLines, sharesText, stakeFormWords } from "./shared.js";
 
 type Issuer = Stake["issuer"];
@@ -106,9 +107,10 @@ const RECENT_TRADES = 3;
 
 function bigInvestorText(b: BigInvestor): string {
   const parts = [
-    b.excluded ? `${EXCLUDED_TEXT} (shown, never alerted)` : null,
+    b.excluded ? EXCLUDED_TEXT : null,
     b.stake ? `${stakeFormWords(b.stake.formType)} ${pctWords(b.stake.stakePct, b.stake.prevStakePct)}, filed ${b.stake.filedAt}` : null,
     b.f13 ? `13F as of ${b.f13.period}: ${sharesText(b.f13.shares)}` : null,
+    b.change ? `13F change: ${moveWords(b.change, b.change.previousPeriod, b.change.period)}` : null,
     ...b.trades.slice(0, RECENT_TRADES).map((t) => `Form 4: ${t.side === "buy" ? "bought" : "sold"} ${sharesText(t.shares)} on ${t.txnDate ?? "an unknown date"}${t.excluded ? ` [${EXCLUDED_TEXT}]` : ""}`),
     b.trades.length > RECENT_TRADES ? `${b.trades.length - RECENT_TRADES} more Form 4 trades in the structured result` : null,
   ].filter(Boolean);

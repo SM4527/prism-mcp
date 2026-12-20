@@ -4,6 +4,7 @@ import { NotFoundError } from "../../http.js";
 import { InvestorResponse, type InvestorsResponse } from "../../signalprism/schema.js";
 import { registerTool, type ToolContext } from "../register.js";
 import { toolResult } from "../result.js";
+import { periodStatusWords } from "./change-text.js";
 import { F13_WEIGHT_NOTE, holdingText, issuerText, stakeLines, tradeText } from "./investor-text.js";
 import { asOfLine, FILING_WORDS, F13_WORDS, listLines, plural, SIGNAL_NOTICE } from "./shared.js";
 
@@ -22,14 +23,14 @@ export function findInvestor(investors: Followed[], name: string): { match?: Fol
   return { match: partial.length === 1 ? partial[0] : undefined, candidates: partial };
 }
 
-function choices(investors: Followed[]): string {
+export function choices(investors: Followed[]): string {
   return investors.map((i) => `${i.displayName} (${i.slug})`).join(", ");
 }
 
 const TICKER_SHAPE = /^[A-Za-z]{1,5}(\.[A-Za-z])?$/;
 
 /** True when the name looks like a ticker that SignalPrism tracks. */
-async function isKnownTicker(ctx: ToolContext, name: string): Promise<boolean> {
+export async function isKnownTicker(ctx: ToolContext, name: string): Promise<boolean> {
   if (!TICKER_SHAPE.test(name)) return false;
   try {
     await ctx.signalprism.ticker(name.toUpperCase());
@@ -40,11 +41,11 @@ async function isKnownTicker(ctx: ToolContext, name: string): Promise<boolean> {
   }
 }
 
-function error(text: string) {
+export function error(text: string) {
   return { isError: true, content: [{ type: "text" as const, text }] };
 }
 
-function notFound(name: string, followed: Followed[], candidates: Followed[]) {
+export function notFound(name: string, followed: Followed[], candidates: Followed[]) {
   const text =
     candidates.length > 1
       ? `"${name}" matches ${candidates.length} followed investors: ${choices(candidates)}. Ask again with one of these names.`
@@ -68,7 +69,7 @@ export function registerInvestorProfile(server: McpServer, ctx: ToolContext): vo
     {
       title: "SignalPrism one followed investor",
       description:
-        "Everything about one named big investor: stake filings by issuer (open stakes first, then exits), Form 4 trades, the latest 13F's top holdings as a share of that investor's portfolio, and excluded issuers. Use for \"what has Icahn filed lately?\" or \"what does Pershing hold?\". Only for a named investor or fund, never a stock ticker: for \"which big investors hold <TICKER>\" use signalprism_ticker; for \"which big investors are active?\" use signalprism_investor_activity. " +
+        "Everything about one named big investor: stake filings by issuer (open stakes first, then exits), Form 4 trades, the latest 13F's top holdings as a share of that investor's portfolio, and excluded issuers. Use for \"what has Icahn filed lately?\" or \"what does Pershing hold?\". Only for a named investor or fund, never a stock ticker: for \"which big investors hold <TICKER>\" use signalprism_ticker; for \"which big investors are active?\" use signalprism_investor_activity; for changes since last quarter use signalprism_investor_changes. " +
         FILING_WORDS +
         " " +
         SIGNAL_NOTICE,
@@ -92,7 +93,8 @@ export function registerInvestorProfile(server: McpServer, ctx: ToolContext): vo
         ...stakeLines(r.stakes),
         ...listLines(r.trades.map(tradeText), "trades"),
         ...(r.f13 ? f13Lines(r.f13, r.displayName) : ["No 13F on file."]),
-        ...(excluded.length > 0 ? [`Excluded in your settings (shown, never alerted): ${excluded.join("; ")}.`] : []),
+        ...(r.f13Period ? [`13F changes status for ${r.f13Period.period}: ${periodStatusWords(r.f13Period)}. For the changes use signalprism_investor_changes.`] : []),
+        ...(excluded.length > 0 ? [`Excluded issuers (no alerts or badge for this investor): ${excluded.join("; ")}.`] : []),
         ...(r.unresolvedExclusions.length > 0 ? [`Exclusions SignalPrism could not match to an issuer yet: ${r.unresolvedExclusions.join(", ")}.`] : []),
       ];
       return toolResult([asOfLine(r.asOf), head, ...lines].join("\n"), r);

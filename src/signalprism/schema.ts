@@ -1,6 +1,5 @@
 import * as z from "zod";
 import { FormatMismatchError } from "../http.js";
-import { liftInvestor, liftInvestors, liftStatus, liftTicker } from "./f13-changes.js";
 
 /**
  * Response contract of SignalPrism's /api/mcp/*, mirrored from SignalPrism. Money is US dollars
@@ -99,6 +98,65 @@ export const Trade = z.looseObject({
   secUrl: z.string(),
 });
 
+/**
+ * 13F quarter-over-quarter shapes added in SignalPrism 0.7.0. Numbers are decimal strings, counts are non-negative
+ * integers, dates are plain strings. `kind`, `status` and `state` are plain strings so a new value never breaks parsing;
+ * nested objects are loose like their neighbours, so a new field never fails a whole answer.
+ */
+const count = z.int().nonnegative();
+const nullText = z.string().nullable();
+
+/** `state`: filed, waiting, missing, reported_elsewhere, retired, ignored. */
+const F13Filer = z.looseObject({ cik: z.string(), label: nullText, state: z.string(), accession: nullText });
+
+/** `status`: complete, waiting, filer_missing, no_previous. */
+export const F13Period = z.looseObject({
+  period: z.string(),
+  previousPeriod: nullText,
+  status: z.string(),
+  deadline: nullText,
+  filers: z.array(F13Filer),
+});
+
+export const ChangeCounts = z.looseObject({ new: count, added: count, trimmed: count, exited: count, unchanged: count, notReported: count });
+
+/** `kind`: new, added, trimmed, exited, unchanged, not_reported. `note` is SignalPrism's own short remark, if any. */
+export const ChangeItem = z.looseObject({
+  ticker: nullText,
+  name: z.string(),
+  cusip: z.string(),
+  previousCusip: nullText,
+  kind: z.string(),
+  sharesPrev: nullText,
+  sharesNow: nullText,
+  sharesChange: nullText,
+  sharesChangePct: nullText,
+  valueUsdPrev: nullText,
+  valueUsdNow: nullText,
+  pctOfPortfolioPrev: nullText,
+  pctOfPortfolioNow: nullText,
+  splitRatio: nullText,
+  amended: z.boolean(),
+  excluded: z.boolean(),
+  note: nullText.optional(),
+});
+
+const Changes = z.looseObject({
+  period: z.string(),
+  previousPeriod: nullText,
+  final: z.boolean(),
+  counts: ChangeCounts,
+  items: z.array(ChangeItem),
+  itemsTotal: count,
+  summarySentAt: nullText,
+  correctedAt: nullText,
+});
+
+const LatestChanges = z.looseObject({ period: z.string(), previousPeriod: nullText, final: z.boolean(), counts: ChangeCounts });
+const FilerIssue = z.looseObject({ filerCik: z.string(), label: nullText, period: z.string(), kind: z.string(), detail: nullText });
+const IssuerChange = z.looseObject({ period: z.string(), previousPeriod: nullText, kind: z.string(), sharesChange: nullText, sharesChangePct: nullText, splitRatio: nullText });
+const F13Wave = z.looseObject({ wavePeriod: z.string(), deadline: nullText, complete: count, waiting: count, filersMissing: count });
+
 export const Stake = z.looseObject({
   accession: z.string(),
   formType: z.string(),
@@ -112,6 +170,8 @@ export const Stake = z.looseObject({
   secUrl: z.string(),
   /** Added in SignalPrism 0.6.1: issuer-level, the same on every row of an issuer. */
   open: z.boolean().optional(),
+  /** Added in SignalPrism 0.7.0. */
+  filerCik: nullText.optional(),
 });
 
 export const Holding = z.looseObject({
@@ -137,6 +197,9 @@ export const InvestorSummary = z.looseObject({
   openStakes: z.number().int(),
   lastActivity: z.string().nullable(),
   recent: z.looseObject({ stakes: z.array(Stake), trades: z.array(Trade) }),
+  /** Added in SignalPrism 0.7.0. */
+  latestChanges: LatestChanges.nullable().optional(),
+  filerIssues: z.array(FilerIssue).nullable().optional(),
 });
 
 export const InvestorsResponse = z.strictObject({
@@ -166,7 +229,41 @@ export const InvestorResponse = z.strictObject({
     .nullable(),
   excludedIssuers: z.array(z.looseObject({ issuer: Issuer, addedBy: z.string(), sourceValue: z.string().nullable() })),
   unresolvedExclusions: z.array(z.string()),
+  /** Added in SignalPrism 0.7.0. */
+  f13Period: F13Period.nullable().optional(),
+  changes: Changes.nullable().optional(),
+  optionRowsCount: count.nullable().optional(),
 });
+
+/** `GET /api/mcp/investor/[slug]/changes`: `changes` is null when the period has no diff; counts and `itemsTotal` cover the whole period. */
+export const InvestorChangesResponse = z.strictObject({
+  investor: z.looseObject({ slug: z.string(), displayName: z.string() }),
+  f13Period: F13Period.nullable(),
+  changes: Changes.extend({ itemsMatching: count }).nullable(),
+  availablePeriods: z.array(z.string()),
+});
+
+/** `GET /api/mcp/changes`: every followed investor; one that is not complete has its status and no items. */
+export const AllChangesResponse = z.strictObject({
+  period: z.string().nullable(),
+  previousPeriod: nullText,
+  investors: z.array(
+    z.looseObject({
+      slug: z.string(),
+      displayName: z.string(),
+      status: z.string(),
+      counts: ChangeCounts.nullable(),
+      itemsMatching: count,
+      items: z.array(ChangeItem),
+      /** Not sent by SignalPrism 0.7.1; used when present (same shape as `f13Period.filers`, `final` as in `changes`). */
+      final: z.boolean().optional(),
+      filers: z.array(F13Filer).optional(),
+    }),
+  ),
+});
+
+/** The 404 body of the changes endpoints when the period is not on file. */
+export const PeriodNotOnFile = z.looseObject({ error: z.literal("period_not_on_file"), availablePeriods: z.array(z.string()) });
 
 export const BigInvestor = z.looseObject({
   slug: z.string(),
@@ -184,6 +281,8 @@ export const BigInvestor = z.looseObject({
     .nullable(),
   f13: z.looseObject({ period: z.string(), shares: z.string(), valueUsd: z.string() }).nullable(),
   trades: z.array(Trade),
+  /** Added in SignalPrism 0.7.0. */
+  change: IssuerChange.nullable().optional(),
 });
 
 export const SignalItem = z.strictObject({
@@ -320,6 +419,8 @@ export const StatusResponse = z.strictObject({
       unresolvedCusips: z.number().int(),
       unresolvedExclusions: z.number().int(),
       parseErrors: z.number().int(),
+      /** Added in SignalPrism 0.7.0. */
+      f13: F13Wave.nullable().optional(),
     })
     .optional(),
 });
@@ -356,6 +457,10 @@ export type BigInvestor = z.infer<typeof BigInvestor>;
 export type Stake = z.infer<typeof Stake>;
 export type Trade = z.infer<typeof Trade>;
 export type Holding = z.infer<typeof Holding>;
+export type ChangeItem = z.infer<typeof ChangeItem>;
+export type F13Period = z.infer<typeof F13Period>;
+export type InvestorChangesResponse = z.infer<typeof InvestorChangesResponse>;
+export type AllChangesResponse = z.infer<typeof AllChangesResponse>;
 
 function parser<T>(schema: z.ZodType<T>): (raw: unknown) => T {
   return (raw) => {
@@ -385,15 +490,14 @@ function dropBadEnrichment(raw: unknown, where: string): unknown {
 }
 
 const parseSignalsStrict = parser(SignalsResponse);
-const parseTickerStrict = parser(TickerResponse);
 
 export const parseSignals = (raw: unknown) => parseSignalsStrict(dropBadEnrichment(raw, "signals"));
 export const parseClusters = parser(ClustersResponse);
-const parseStatusStrict = parser(StatusResponse);
-const parseInvestorsStrict = parser(InvestorsResponse);
-const parseInvestorStrict = parser(InvestorResponse);
+export const parseStatus = parser(StatusResponse);
+export const parseInvestors = parser(InvestorsResponse);
+export const parseInvestor = parser(InvestorResponse);
+export const parseInvestorChanges = parser(InvestorChangesResponse);
+export const parseAllChanges = parser(AllChangesResponse);
 
-export const parseTicker = (raw: unknown) => parseTickerStrict(liftTicker(dropBadEnrichment(raw, "ticker")));
-export const parseStatus = (raw: unknown) => parseStatusStrict(liftStatus(raw));
-export const parseInvestors = (raw: unknown) => parseInvestorsStrict(liftInvestors(raw));
-export const parseInvestor = (raw: unknown) => parseInvestorStrict(liftInvestor(raw));
+const parseTickerStrict = parser(TickerResponse);
+export const parseTicker = (raw: unknown) => parseTickerStrict(dropBadEnrichment(raw, "ticker"));

@@ -1,9 +1,10 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
+  "tracked": true,
   "ticker": "BFLD",
   "company": "BLUEFIELD ENERGY INC",
   "held_via": null,
-  "since": "2025-12-10",
+  "since": "2025-12-19",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +21,8 @@
       "avg_price": "25.5",
       "pct_increase": null,
       "new_position": true,
-      "txn_date": "2026-10-20",
-      "filed_at": "2026-10-21",
+      "txn_date": "2026-10-27",
+      "filed_at": "2026-10-28",
       "form_type": "4",
       "score": 8,
       "score_parts": [
@@ -38,10 +39,11 @@
           "points": 2
         },
         {
-          "label": "Superinvestor-held (Sample Activist LP (synthetic), 13F 2026-09-12)",
+          "label": "Superinvestor-held (Sample Activist LP (synthetic), 13F 2026-09-30)",
           "points": 1
         }
       ],
+      "security_class": "Class A",
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -50,9 +52,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000002/999999999926000004/9999999999-26-000004-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "23.92",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "27.0163",
         "pct_vs_dma": "-11.4607",
         "high_52w": "29.81",
@@ -73,14 +75,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-10-22",
+        "baseDate": "2026-10-29",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-21",
-            "priceDate": "2026-11-20",
+            "targetDate": "2026-11-28",
+            "priceDate": "2026-11-27",
             "returnPct": "-1.0963",
             "benchmarkReturnPct": "-0.0064",
             "excessPp": "-1.0899"
@@ -89,7 +91,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-20",
+            "targetDate": "2027-01-27",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,
@@ -103,7 +105,7 @@
         "investors": [
           "Sample Activist LP (synthetic)"
         ],
-        "basis": "13F 2026-09-12"
+        "basis": "13F 2026-09-30"
       }
     },
     {
@@ -119,8 +121,8 @@
       "avg_price": "26",
       "pct_increase": "15",
       "new_position": false,
-      "txn_date": "2026-08-20",
-      "filed_at": "2026-08-21",
+      "txn_date": "2026-08-27",
+      "filed_at": "2026-08-28",
       "form_type": "4",
       "score": 5,
       "score_parts": [
@@ -137,6 +139,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [],
       "round_trip": false,
       "sold_same_day_shares": "0",
@@ -145,9 +148,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000002/999999999926000022/9999999999-26-000022-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "23.92",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "27.0163",
         "pct_vs_dma": "-11.4607",
         "high_52w": "29.81",
@@ -168,14 +171,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-08-24",
+        "baseDate": "2026-08-31",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-09-23",
-            "priceDate": "2026-09-23",
+            "targetDate": "2026-09-30",
+            "priceDate": "2026-09-30",
             "returnPct": "-0.7027",
             "benchmarkReturnPct": "1.2898",
             "excessPp": "-1.9925"
@@ -184,8 +187,8 @@
             "days": 90,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-11-22",
-            "priceDate": "2026-11-20",
+            "targetDate": "2026-11-29",
+            "priceDate": "2026-11-27",
             "returnPct": "-6.5828",
             "benchmarkReturnPct": "-0.8151",
             "excessPp": "-5.7677"
@@ -205,9 +208,17 @@
       "excluded": false,
       "stake": null,
       "f13": {
-        "period": "2026-09-12",
+        "period": "2026-09-30",
         "shares": "150000",
         "valueUsd": "3000000"
+      },
+      "change": {
+        "period": "2026-09-30",
+        "previousPeriod": "2026-06-30",
+        "kind": "added",
+        "sharesChange": "80000",
+        "sharesChangePct": "114.2857",
+        "splitRatio": null
       },
       "trades": []
     }

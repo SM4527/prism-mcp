@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10 22:09 ET",
+  "asOf": "2026-12-19 19:23 ET",
   "slug": "icahn",
   "displayName": "Carl Icahn",
   "style": "activist",
@@ -22,5 +22,8 @@
     "CVI",
     "IEP",
     "UAN"
-  ]
+  ],
+  "f13Period": null,
+  "changes": null,
+  "optionRowsCount": null
 }

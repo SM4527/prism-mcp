@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-11T03:09:39.174Z",
-  "priceTime": "2026-12-11T01:02:36.000Z",
-  "coveragePct": "99.8103",
+  "asOf": "2026-12-20T00:23:29.827Z",
+  "priceTime": "2026-12-19T01:02:02.000Z",
+  "coveragePct": "99.8110",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "JPM",
       "held": true,
-      "totalPct": "0.6205",
+      "totalPct": "0.6105",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "VTI",
-          "pct": "0.3156"
+          "pct": "0.3105"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.3049"
+          "pct": "0.3000"
         }
       ],
       "inTop50": true,
-      "rank": 22,
+      "rank": 24,
       "mergedWith": []
     }
   ]

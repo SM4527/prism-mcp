@@ -48,23 +48,6 @@ export function assertLoopback(url: string): void {
   if (!LOOPBACK_HOSTS.has(host)) refuse(`${url} is not a loopback address (127.0.0.1, localhost or [::1]).`);
 }
 
-/** Tool names renamed in 0.10.0; the old config keys still work in 0.10.x and are dropped in 0.11. */
-const RENAMED_TOOLS: Record<string, string> = {
-  signalprism_investors: "signalprism_investor_activity",
-  signalprism_investor: "signalprism_investor_profile",
-};
-
-/** The tools with old names replaced by new ones, warning on stderr; a new key already set wins. */
-function renameOldTools(app: string, tools: Record<string, boolean>): Record<string, boolean> {
-  const result: Record<string, boolean> = {};
-  for (const [name, on] of Object.entries(tools)) {
-    const renamed = app === "signalprism" ? RENAMED_TOOLS[name] : undefined;
-    if (renamed) console.error(`prism-mcp: apps.${app}.tools.${name} is now ${renamed}; the old name works in 0.10.x only.`);
-    result[renamed ?? name] = tools[renamed ?? name] ?? on;
-  }
-  return result;
-}
-
 function assertKnownTools(app: string, tools: Record<string, boolean>): void {
   for (const name of Object.keys(tools)) {
     if (!APP_TOOLS[app].includes(name)) refuse(`unknown tool in config: apps.${app}.tools.${name}`);
@@ -89,7 +72,6 @@ export function parseConfig(raw: unknown): Config {
   const config = result.data;
   for (const [name, app] of Object.entries(config.apps)) {
     assertLoopback(app.baseUrl);
-    app.tools = renameOldTools(name, app.tools);
     assertKnownTools(name, app.tools);
   }
   const logDir = config.logDir.replace(/^~(?=$|[/\\])/, homedir());

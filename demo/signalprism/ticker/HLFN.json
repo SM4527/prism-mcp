@@ -1,9 +1,10 @@
 {
-  "as_of": "2026-12-10 22:09 ET",
+  "as_of": "2026-12-19 19:23 ET",
+  "tracked": true,
   "ticker": "HLFN",
   "company": "HARBORLIGHT FINANCIAL INC",
   "held_via": null,
-  "since": "2025-12-10",
+  "since": "2025-12-19",
   "plan_count": 0,
   "round_trip_count": 0,
   "signals": [
@@ -20,8 +21,8 @@
       "avg_price": "1000",
       "pct_increase": "20",
       "new_position": false,
-      "txn_date": "2026-10-29",
-      "filed_at": "2026-10-30",
+      "txn_date": "2026-11-05",
+      "filed_at": "2026-11-06",
       "form_type": "4",
       "score": 7,
       "score_parts": [
@@ -42,6 +43,7 @@
           "points": 2
         }
       ],
+      "security_class": null,
       "badges": [
         "non-common"
       ],
@@ -52,9 +54,9 @@
       "sec_url": "https://www.sec.gov/Archives/edgar/data/9000008/999999999926000013/9999999999-26-000013-index.htm",
       "enrichment": {
         "status": "ok",
-        "as_of": "2026-12-11 07:00 ET",
+        "as_of": "2026-12-18 07:00 ET",
         "close": "968.97",
-        "close_date": "2026-12-09",
+        "close_date": "2026-12-16",
         "dma200": "1037.1499",
         "pct_vs_dma": "-6.5738",
         "high_52w": "1133.31",
@@ -75,14 +77,14 @@
       "returns": {
         "basis": "price_return_split_adjusted",
         "benchmark": "SPY",
-        "baseDate": "2026-11-02",
+        "baseDate": "2026-11-09",
         "horizons": [
           {
             "days": 30,
             "status": "ok",
             "reason": null,
-            "targetDate": "2026-12-02",
-            "priceDate": "2026-12-02",
+            "targetDate": "2026-12-09",
+            "priceDate": "2026-12-09",
             "returnPct": "-3.1089",
             "benchmarkReturnPct": "0.3771",
             "excessPp": "-3.4860"
@@ -91,7 +93,7 @@
             "days": 90,
             "status": "pending",
             "reason": null,
-            "targetDate": "2027-01-31",
+            "targetDate": "2027-02-07",
             "priceDate": null,
             "returnPct": null,
             "benchmarkReturnPct": null,

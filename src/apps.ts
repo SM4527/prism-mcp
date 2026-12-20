@@ -15,6 +15,7 @@ export const APP_TOOLS: Record<string, readonly string[]> = {
     "signalprism_ticker",
     "signalprism_investor_activity",
     "signalprism_investor_profile",
+    "signalprism_investor_changes",
     "signalprism_status",
   ],
 };

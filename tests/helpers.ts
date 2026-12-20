@@ -105,7 +105,9 @@ const SIGNALPRISM_PARAMS: Record<string, string[]> = {
   "/api/mcp/signals": ["days", "minScore", "role", "heldOnly", "watchedOnly", "includePlan"],
   "/api/mcp/clusters": ["days"],
   "/api/mcp/investors": ["days"],
+  "/api/mcp/changes": ["period", "kinds", "limit"],
 };
+const CHANGES_PARAMS = ["period", "kinds", "limit"];
 
 export interface FakeSignalPrism {
   baseUrl: string;
@@ -115,6 +117,8 @@ export interface FakeSignalPrism {
   bodies: Record<string, string>;
   /** Wait this long before answering, to test timeouts. */
   delayMs: number;
+  /** How the 13F changes routes answer 404: "route" is a page without JSON (SignalPrism before 0.7.0), "investor" is JSON. */
+  changesNotFound?: "route" | "investor";
 }
 
 function respondSignalPrism(fake: FakeSignalPrism, req: IncomingMessage, res: ServerResponse): void {
@@ -126,9 +130,20 @@ function respondSignalPrism(fake: FakeSignalPrism, req: IncomingMessage, res: Se
     }, fake.delayMs);
   };
   const body = (name: string) => fake.bodies[name] ?? signalFixture(name);
-  const allowed = SIGNALPRISM_PARAMS[url.pathname] ?? [];
+  const changesSlug = url.pathname.match(/^\/api\/mcp\/investor\/([^/]+)\/changes$/)?.[1];
+  const allowed = changesSlug ? CHANGES_PARAMS : (SIGNALPRISM_PARAMS[url.pathname] ?? []);
   if (req.method !== "GET") return send(405, '{"error":"method not allowed"}');
   if ([...url.searchParams.keys()].some((key) => !allowed.includes(key))) return send(400, '{"error":"unknown parameter"}');
+  if (fake.changesNotFound && (changesSlug || url.pathname === "/api/mcp/changes")) {
+    return fake.changesNotFound === "route" ? send(404, "<html>404</html>") : send(404, '{"error":"investor_not_found"}');
+  }
+  if (changesSlug || url.pathname === "/api/mcp/changes") {
+    const name = changesSlug ? `0.7.1/investor-changes-${changesSlug}` : "0.7.1/changes";
+    const period = url.searchParams.get("period");
+    if (period && period !== "2026-09-30") return send(404, '{"error":"period_not_on_file","availablePeriods":["2026-09-30","2026-06-30"]}');
+    if (!fake.bodies[name] && !existsSync(`${SIGNAL_FIXTURES}/${name}.json`)) return send(404, '{"error":"investor_not_found"}');
+    return send(200, body(name));
+  }
   if (url.pathname === "/api/mcp/status") return send(200, body("status"));
   if (url.pathname === "/api/mcp/clusters") return send(200, body("clusters"));
   if (url.pathname === "/api/mcp/signals") {

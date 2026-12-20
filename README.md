@@ -49,8 +49,9 @@ To use it from a chat app, add it to LM Studio (local, recommended for real data
 | "Are several insiders buying the same stock?" | `signalprism_clusters` |
 | "Which big investors are active?" | `signalprism_investor_activity` |
 | "What has Icahn filed lately?" | `signalprism_investor_profile` |
+| "What did Pershing buy or sell last quarter?" | `signalprism_investor_changes` (needs SignalPrism 0.7.0+) |
 
-15 tools in all. The 13 FolioPrism and SignalPrism tools can each be switched off in the config (SignalPrism is off until you enable it there). Full list, parameters and example answers: [docs/TOOLS.md](docs/TOOLS.md).
+16 tools in all. The 14 FolioPrism and SignalPrism tools can each be switched off in the config (SignalPrism is off until you enable it there). Full list, parameters and example answers: [docs/TOOLS.md](docs/TOOLS.md).
 
 Read-only by design: there are no tools that change anything. Editing the watch list, alert rules or drift limits stays in FolioPrism and SignalPrism themselves.
 

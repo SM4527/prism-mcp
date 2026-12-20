@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0
+
+- New tool `signalprism_investor_changes`: quarter-over-quarter 13F changes per followed investor or across all of them (new, added, trimmed, exited; split and CUSIP-change notes; missing filers reported as such, never as exits). Investor profile and activity show the 13F period status, filer flags and latest change counts; ticker answers show each investor's change in that stock. Needs SignalPrism 0.7.0+ for the new tool; everything else still works with 0.6.x.
+- Removed the old investor config-key shim: `signalprism_investors` and `signalprism_investor` under `apps.signalprism.tools` are now refused as unknown tools; use `signalprism_investor_activity` and `signalprism_investor_profile`.
+- The 13F change fields are now part of the normal schemas (no longer lifted off), so `structuredContent` of the investor, investors and ticker tools carries them.
+
 ## 0.10.2
 
 - Accepts SignalPrism 0.7.0's 13F quarter-over-quarter fields (investor `f13Period`, `changes`, `optionRowsCount`, stake `filerCik`; investors `latestChanges`, `filerIssues`; ticker `investors[].change`; status `investors.f13`). Nothing is shown yet; output is unchanged. Works with SignalPrism 0.6.x.

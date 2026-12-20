@@ -3,8 +3,8 @@
     "name": "My Portfolio",
     "benchmark": "SPY",
     "benchmarkHoldingsAsOf": "2026-06-30",
-    "totalCents": "14178975",
-    "asOf": "2026-12-11T01:02:36.000Z",
+    "totalCents": "14412125",
+    "asOf": "2026-12-19T01:02:02.000Z",
     "staleTickers": [],
     "unpricedTickers": []
   },
@@ -13,9 +13,9 @@
       "id": 1,
       "ticker": "VTI",
       "name": "Vanguard Total Stock Market ETF",
-      "livePrice": "347.49",
+      "livePrice": "359.8",
       "priceKind": "PRICE",
-      "asOf": "2026-12-10T21:00:00.000Z",
+      "asOf": "2026-12-18T21:00:00.000Z",
       "source": "cache",
       "stale": false,
       "valueCents": "4000000"
@@ -24,9 +24,9 @@
       "id": 2,
       "ticker": "FXAIX",
       "name": "Fidelity 500 Index",
-      "livePrice": "245.36",
+      "livePrice": "253.47",
       "priceKind": "NAV",
-      "asOf": "2026-12-11T01:02:36.000Z",
+      "asOf": "2026-12-19T01:02:02.000Z",
       "source": "cache",
       "stale": false,
       "valueCents": "3000000"
@@ -35,20 +35,20 @@
       "id": 3,
       "ticker": "QQQ",
       "name": "Invesco QQQ Trust",
-      "livePrice": "632.6",
+      "livePrice": "677.9",
       "priceKind": "PRICE",
-      "asOf": "2026-12-10T21:00:00.000Z",
+      "asOf": "2026-12-18T21:00:01.000Z",
       "source": "cache",
       "stale": false,
-      "valueCents": "3163000"
+      "valueCents": "3389500"
     },
     {
       "id": 4,
       "ticker": "SCHD",
       "name": "Schwab U.S. Dividend Equity ETF",
-      "livePrice": "34.35",
+      "livePrice": "34.19",
       "priceKind": "PRICE",
-      "asOf": "2026-12-10T21:00:00.000Z",
+      "asOf": "2026-12-18T21:00:00.000Z",
       "source": "cache",
       "stale": false,
       "valueCents": "1000000"
@@ -57,9 +57,9 @@
       "id": 5,
       "ticker": "BND",
       "name": "Vanguard Total Bond Market Index Fund ETF Shares",
-      "livePrice": "71.25",
+      "livePrice": "70.87",
       "priceKind": "PRICE",
-      "asOf": "2026-12-10T21:00:01.000Z",
+      "asOf": "2026-12-18T21:00:00.000Z",
       "source": "cache",
       "stale": false,
       "valueCents": "1500000"
@@ -68,23 +68,23 @@
       "id": 6,
       "ticker": "AAPL",
       "name": "Apple Inc.",
-      "livePrice": "341.43",
+      "livePrice": "337.76",
       "priceKind": "PRICE",
-      "asOf": "2026-12-10T21:00:01.000Z",
+      "asOf": "2026-12-18T21:00:00.000Z",
       "source": "cache",
       "stale": false,
-      "valueCents": "853575"
+      "valueCents": "844400"
     },
     {
       "id": 7,
       "ticker": "MSFT",
       "name": "Microsoft Corporation",
-      "livePrice": "441.6",
+      "livePrice": "452.15",
       "priceKind": "PRICE",
-      "asOf": "2026-12-10T21:00:01.000Z",
+      "asOf": "2026-12-18T21:00:01.000Z",
       "source": "cache",
       "stale": false,
-      "valueCents": "662400"
+      "valueCents": "678225"
     }
   ],
   "intersection": {
@@ -92,40 +92,40 @@
       {
         "ticker": "AAPL",
         "name": "Apple Inc.",
-        "portfolioPct": "11.1151",
-        "portfolioPctDisplay": "11.12",
-        "valueCents": "1576001",
+        "portfolioPct": "11.0090",
+        "portfolioPctDisplay": "11.01",
+        "valueCents": "1586636",
         "children": [
           {
             "sourceTicker": "AAPL",
             "sourceName": "Direct Holding",
             "fundWeightPct": "100.0000",
-            "portfolioPct": "6.0200",
-            "portfolioPctDisplay": "6.02",
-            "valueCents": "853575"
+            "portfolioPct": "5.8589",
+            "portfolioPctDisplay": "5.86",
+            "valueCents": "844400"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "8.7457",
-            "portfolioPct": "1.9510",
-            "portfolioPctDisplay": "1.95",
-            "valueCents": "276626"
+            "portfolioPct": "2.0569",
+            "portfolioPctDisplay": "2.06",
+            "valueCents": "296436"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "5.8716",
-            "portfolioPct": "1.6564",
-            "portfolioPctDisplay": "1.66",
+            "portfolioPct": "1.6296",
+            "portfolioPctDisplay": "1.63",
             "valueCents": "234864"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "7.0312",
-            "portfolioPct": "1.4877",
-            "portfolioPctDisplay": "1.49",
+            "portfolioPct": "1.4636",
+            "portfolioPctDisplay": "1.46",
             "valueCents": "210936"
           }
         ]
@@ -133,40 +133,40 @@
       {
         "ticker": "MSFT",
         "name": "Microsoft Corporation",
-        "portfolioPct": "8.3879",
-        "portfolioPctDisplay": "8.39",
-        "valueCents": "1189319",
+        "portfolioPct": "8.4629",
+        "portfolioPctDisplay": "8.46",
+        "valueCents": "1219680",
         "children": [
           {
             "sourceTicker": "MSFT",
             "sourceName": "Direct Holding",
             "fundWeightPct": "100.0000",
-            "portfolioPct": "4.6717",
-            "portfolioPctDisplay": "4.67",
-            "valueCents": "662400"
+            "portfolioPct": "4.7059",
+            "portfolioPctDisplay": "4.70",
+            "valueCents": "678225"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "6.4174",
-            "portfolioPct": "1.4316",
-            "portfolioPctDisplay": "1.43",
-            "valueCents": "202982"
+            "portfolioPct": "1.5093",
+            "portfolioPctDisplay": "1.51",
+            "valueCents": "217518"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "5.6935",
-            "portfolioPct": "1.2046",
-            "portfolioPctDisplay": "1.21",
+            "portfolioPct": "1.1852",
+            "portfolioPctDisplay": "1.19",
             "valueCents": "170805"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "3.8283",
-            "portfolioPct": "1.0800",
-            "portfolioPctDisplay": "1.08",
+            "portfolioPct": "1.0625",
+            "portfolioPctDisplay": "1.06",
             "valueCents": "153132"
           }
         ]
@@ -174,65 +174,65 @@
       {
         "ticker": "NVDA",
         "name": "NVIDIA Corp",
-        "portfolioPct": "4.8822",
-        "portfolioPctDisplay": "4.88",
-        "valueCents": "692252",
+        "portfolioPct": "4.9005",
+        "portfolioPctDisplay": "4.90",
+        "valueCents": "706263",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "6.3554",
-            "portfolioPct": "1.7929",
-            "portfolioPctDisplay": "1.79",
+            "portfolioPct": "1.7639",
+            "portfolioPctDisplay": "1.76",
             "valueCents": "254216"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "8.0793",
-            "portfolioPct": "1.7094",
-            "portfolioPctDisplay": "1.71",
+            "portfolioPct": "1.6818",
+            "portfolioPctDisplay": "1.68",
             "valueCents": "242379"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "6.1858",
-            "portfolioPct": "1.3799",
-            "portfolioPctDisplay": "1.38",
-            "valueCents": "195657"
+            "portfolioPct": "1.4548",
+            "portfolioPctDisplay": "1.46",
+            "valueCents": "209668"
           }
         ]
       },
       {
         "ticker": "AMZN",
         "name": "Amazon.com Inc",
-        "portfolioPct": "2.8076",
-        "portfolioPctDisplay": "2.81",
-        "valueCents": "398086",
+        "portfolioPct": "2.8393",
+        "portfolioPctDisplay": "2.84",
+        "valueCents": "409207",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "4.9102",
-            "portfolioPct": "1.0954",
-            "portfolioPctDisplay": "1.10",
-            "valueCents": "155310"
+            "portfolioPct": "1.1548",
+            "portfolioPctDisplay": "1.16",
+            "valueCents": "166431"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "3.1879",
-            "portfolioPct": "0.8993",
-            "portfolioPctDisplay": "0.90",
+            "portfolioPct": "0.8848",
+            "portfolioPctDisplay": "0.88",
             "valueCents": "127516"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "3.8420",
-            "portfolioPct": "0.8129",
-            "portfolioPctDisplay": "0.81",
+            "portfolioPct": "0.7997",
+            "portfolioPctDisplay": "0.80",
             "valueCents": "115260"
           }
         ]
@@ -240,65 +240,65 @@
       {
         "ticker": "GOOGL",
         "name": "Alphabet Inc Class A",
-        "portfolioPct": "2.0815",
-        "portfolioPctDisplay": "2.08",
-        "valueCents": "295142",
+        "portfolioPct": "2.0922",
+        "portfolioPctDisplay": "2.09",
+        "valueCents": "301525",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "2.8955",
-            "portfolioPct": "0.8168",
-            "portfolioPctDisplay": "0.82",
+            "portfolioPct": "0.8037",
+            "portfolioPctDisplay": "0.80",
             "valueCents": "115820"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "3.0064",
-            "portfolioPct": "0.6361",
-            "portfolioPctDisplay": "0.63",
-            "valueCents": "90192"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "2.8179",
-            "portfolioPct": "0.6286",
+            "portfolioPct": "0.6627",
+            "portfolioPctDisplay": "0.66",
+            "valueCents": "95513"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "3.0064",
+            "portfolioPct": "0.6258",
             "portfolioPctDisplay": "0.63",
-            "valueCents": "89130"
+            "valueCents": "90192"
           }
         ]
       },
       {
         "ticker": "AVGO",
         "name": "Broadcom Inc",
-        "portfolioPct": "1.8965",
-        "portfolioPctDisplay": "1.90",
-        "valueCents": "268904",
+        "portfolioPct": "1.9108",
+        "portfolioPctDisplay": "1.91",
+        "valueCents": "275391",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "2.4710",
-            "portfolioPct": "0.6971",
-            "portfolioPctDisplay": "0.70",
+            "portfolioPct": "0.6858",
+            "portfolioPctDisplay": "0.69",
             "valueCents": "98840"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "2.8640",
-            "portfolioPct": "0.6389",
-            "portfolioPctDisplay": "0.64",
-            "valueCents": "90588"
+            "portfolioPct": "0.6736",
+            "portfolioPctDisplay": "0.67",
+            "valueCents": "97075"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "2.6492",
-            "portfolioPct": "0.5605",
-            "portfolioPctDisplay": "0.56",
+            "portfolioPct": "0.5514",
+            "portfolioPctDisplay": "0.55",
             "valueCents": "79476"
           }
         ]
@@ -306,32 +306,32 @@
       {
         "ticker": "GOOG",
         "name": "Alphabet Inc Class C",
-        "portfolioPct": "1.7353",
-        "portfolioPctDisplay": "1.74",
-        "valueCents": "246044",
+        "portfolioPct": "1.7484",
+        "portfolioPctDisplay": "1.75",
+        "valueCents": "251986",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "2.2800",
-            "portfolioPct": "0.6432",
-            "portfolioPctDisplay": "0.64",
+            "portfolioPct": "0.6328",
+            "portfolioPctDisplay": "0.63",
             "valueCents": "91200"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "2.6237",
-            "portfolioPct": "0.5853",
-            "portfolioPctDisplay": "0.59",
-            "valueCents": "82988"
+            "portfolioPct": "0.6170",
+            "portfolioPctDisplay": "0.62",
+            "valueCents": "88930"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "2.3952",
-            "portfolioPct": "0.5068",
-            "portfolioPctDisplay": "0.51",
+            "portfolioPct": "0.4986",
+            "portfolioPctDisplay": "0.50",
             "valueCents": "71856"
           }
         ]
@@ -339,32 +339,32 @@
       {
         "ticker": "MU",
         "name": "Micron Technology Inc",
-        "portfolioPct": "1.6870",
-        "portfolioPctDisplay": "1.69",
-        "valueCents": "239199",
+        "portfolioPct": "1.7185",
+        "portfolioPctDisplay": "1.72",
+        "valueCents": "247668",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "3.7388",
-            "portfolioPct": "0.8340",
-            "portfolioPctDisplay": "0.83",
-            "valueCents": "118258"
+            "portfolioPct": "0.8793",
+            "portfolioPctDisplay": "0.88",
+            "valueCents": "126727"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "1.7984",
-            "portfolioPct": "0.5074",
-            "portfolioPctDisplay": "0.51",
+            "portfolioPct": "0.4992",
+            "portfolioPctDisplay": "0.50",
             "valueCents": "71936"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "1.6335",
-            "portfolioPct": "0.3456",
-            "portfolioPctDisplay": "0.35",
+            "portfolioPct": "0.3400",
+            "portfolioPctDisplay": "0.34",
             "valueCents": "49005"
           }
         ]
@@ -372,31 +372,31 @@
       {
         "ticker": "META",
         "name": "Meta Platforms Inc",
-        "portfolioPct": "1.5791",
-        "portfolioPctDisplay": "1.58",
-        "valueCents": "223899",
+        "portfolioPct": "1.6025",
+        "portfolioPctDisplay": "1.60",
+        "valueCents": "230957",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "3.1163",
-            "portfolioPct": "0.6952",
-            "portfolioPctDisplay": "0.70",
-            "valueCents": "98569"
+            "portfolioPct": "0.7329",
+            "portfolioPctDisplay": "0.73",
+            "valueCents": "105627"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "1.7090",
-            "portfolioPct": "0.4821",
-            "portfolioPctDisplay": "0.48",
+            "portfolioPct": "0.4743",
+            "portfolioPctDisplay": "0.47",
             "valueCents": "68360"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "1.8990",
-            "portfolioPct": "0.4018",
+            "portfolioPct": "0.3953",
             "portfolioPctDisplay": "0.40",
             "valueCents": "56970"
           }
@@ -405,31 +405,31 @@
       {
         "ticker": "TSLA",
         "name": "Tesla Inc",
-        "portfolioPct": "1.5575",
-        "portfolioPctDisplay": "1.56",
-        "valueCents": "220834",
+        "portfolioPct": "1.5861",
+        "portfolioPctDisplay": "1.59",
+        "valueCents": "228597",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "3.4274",
-            "portfolioPct": "0.7646",
-            "portfolioPctDisplay": "0.77",
-            "valueCents": "108409"
+            "portfolioPct": "0.8060",
+            "portfolioPctDisplay": "0.81",
+            "valueCents": "116172"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "1.6368",
-            "portfolioPct": "0.4618",
-            "portfolioPctDisplay": "0.46",
+            "portfolioPct": "0.4543",
+            "portfolioPctDisplay": "0.45",
             "valueCents": "65472"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "1.5651",
-            "portfolioPct": "0.3311",
+            "portfolioPct": "0.3258",
             "portfolioPctDisplay": "0.33",
             "valueCents": "46953"
           }
@@ -438,31 +438,31 @@
       {
         "ticker": "AMD",
         "name": "Advanced Micro Devices Inc",
-        "portfolioPct": "1.5208",
-        "portfolioPctDisplay": "1.52",
-        "valueCents": "215630",
+        "portfolioPct": "1.5600",
+        "portfolioPctDisplay": "1.56",
+        "valueCents": "224831",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "4.0623",
-            "portfolioPct": "0.9062",
-            "portfolioPctDisplay": "0.91",
-            "valueCents": "128491"
+            "portfolioPct": "0.9554",
+            "portfolioPctDisplay": "0.96",
+            "valueCents": "137692"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "1.3087",
-            "portfolioPct": "0.3692",
-            "portfolioPctDisplay": "0.37",
+            "portfolioPct": "0.3632",
+            "portfolioPctDisplay": "0.36",
             "valueCents": "52348"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "1.1597",
-            "portfolioPct": "0.2454",
+            "portfolioPct": "0.2414",
             "portfolioPctDisplay": "0.24",
             "valueCents": "34791"
           }
@@ -471,23 +471,23 @@
       {
         "ticker": "WMT",
         "name": "Walmart Inc",
-        "portfolioPct": "0.9890",
-        "portfolioPctDisplay": "0.99",
-        "valueCents": "140236",
+        "portfolioPct": "1.0187",
+        "portfolioPctDisplay": "1.02",
+        "valueCents": "146821",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "2.9073",
-            "portfolioPct": "0.6485",
-            "portfolioPctDisplay": "0.65",
-            "valueCents": "91958"
+            "portfolioPct": "0.6837",
+            "portfolioPctDisplay": "0.68",
+            "valueCents": "98543"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.6860",
-            "portfolioPct": "0.1935",
+            "portfolioPct": "0.1904",
             "portfolioPctDisplay": "0.19",
             "valueCents": "27440"
           },
@@ -495,7 +495,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.6946",
-            "portfolioPct": "0.1470",
+            "portfolioPct": "0.1446",
             "portfolioPctDisplay": "0.15",
             "valueCents": "20838"
           }
@@ -504,23 +504,23 @@
       {
         "ticker": "COST",
         "name": "Costco Wholesale Corp",
-        "portfolioPct": "0.8049",
-        "portfolioPctDisplay": "0.80",
-        "valueCents": "114122",
+        "portfolioPct": "0.8277",
+        "portfolioPctDisplay": "0.83",
+        "valueCents": "119293",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "2.2828",
-            "portfolioPct": "0.5092",
-            "portfolioPctDisplay": "0.51",
-            "valueCents": "72205"
+            "portfolioPct": "0.5369",
+            "portfolioPctDisplay": "0.54",
+            "valueCents": "77376"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.5734",
-            "portfolioPct": "0.1618",
+            "portfolioPct": "0.1591",
             "portfolioPctDisplay": "0.16",
             "valueCents": "22936"
           },
@@ -528,7 +528,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.6327",
-            "portfolioPct": "0.1339",
+            "portfolioPct": "0.1317",
             "portfolioPctDisplay": "0.13",
             "valueCents": "18981"
           }
@@ -537,15 +537,15 @@
       {
         "ticker": "AMGN",
         "name": "Amgen Inc",
-        "portfolioPct": "0.7328",
-        "portfolioPctDisplay": "0.73",
-        "valueCents": "103905",
+        "portfolioPct": "0.7387",
+        "portfolioPctDisplay": "0.74",
+        "valueCents": "106456",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "4.6962",
-            "portfolioPct": "0.3312",
+            "portfolioPct": "0.3259",
             "portfolioPctDisplay": "0.33",
             "valueCents": "46962"
           },
@@ -553,23 +553,23 @@
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.1264",
-            "portfolioPct": "0.2513",
-            "portfolioPctDisplay": "0.25",
-            "valueCents": "35628"
+            "portfolioPct": "0.2649",
+            "portfolioPctDisplay": "0.27",
+            "valueCents": "38179"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2700",
-            "portfolioPct": "0.0762",
-            "portfolioPctDisplay": "0.08",
+            "portfolioPct": "0.0749",
+            "portfolioPctDisplay": "0.07",
             "valueCents": "10800"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.3505",
-            "portfolioPct": "0.0741",
+            "portfolioPct": "0.0730",
             "portfolioPctDisplay": "0.07",
             "valueCents": "10515"
           }
@@ -578,23 +578,23 @@
       {
         "ticker": "CSCO",
         "name": "Cisco Systems Inc",
-        "portfolioPct": "0.7030",
-        "portfolioPctDisplay": "0.70",
-        "valueCents": "99678",
+        "portfolioPct": "0.7199",
+        "portfolioPctDisplay": "0.72",
+        "valueCents": "103750",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.7979",
-            "portfolioPct": "0.4011",
-            "portfolioPctDisplay": "0.40",
-            "valueCents": "56868"
+            "portfolioPct": "0.4228",
+            "portfolioPctDisplay": "0.42",
+            "valueCents": "60940"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.5757",
-            "portfolioPct": "0.1624",
+            "portfolioPct": "0.1598",
             "portfolioPctDisplay": "0.16",
             "valueCents": "23028"
           },
@@ -602,57 +602,32 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.6594",
-            "portfolioPct": "0.1395",
+            "portfolioPct": "0.1373",
             "portfolioPctDisplay": "0.14",
             "valueCents": "19782"
           }
         ]
       },
       {
-        "ticker": "LLY",
-        "name": "Eli Lilly & Co",
-        "portfolioPct": "0.6887",
-        "portfolioPctDisplay": "0.69",
-        "valueCents": "97655",
-        "children": [
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "1.4045",
-            "portfolioPct": "0.3962",
-            "portfolioPctDisplay": "0.40",
-            "valueCents": "56180"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "1.3825",
-            "portfolioPct": "0.2925",
-            "portfolioPctDisplay": "0.29",
-            "valueCents": "41475"
-          }
-        ]
-      },
-      {
         "ticker": "SPCX",
         "name": "Space Exploration Technologies Corp",
-        "portfolioPct": "0.6839",
-        "portfolioPctDisplay": "0.68",
-        "valueCents": "96967",
+        "portfolioPct": "0.7182",
+        "portfolioPctDisplay": "0.72",
+        "valueCents": "103512",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "2.8895",
-            "portfolioPct": "0.6446",
-            "portfolioPctDisplay": "0.64",
-            "valueCents": "91395"
+            "portfolioPct": "0.6795",
+            "portfolioPctDisplay": "0.68",
+            "valueCents": "97940"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.1393",
-            "portfolioPct": "0.0393",
+            "portfolioPct": "0.0387",
             "portfolioPctDisplay": "0.04",
             "valueCents": "5572"
           }
@@ -661,23 +636,23 @@
       {
         "ticker": "TXN",
         "name": "Texas Instruments Inc",
-        "portfolioPct": "0.6816",
-        "portfolioPctDisplay": "0.68",
-        "valueCents": "96646",
+        "portfolioPct": "0.6903",
+        "portfolioPctDisplay": "0.69",
+        "valueCents": "99486",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.2536",
-            "portfolioPct": "0.2797",
-            "portfolioPctDisplay": "0.28",
-            "valueCents": "39651"
+            "portfolioPct": "0.2948",
+            "portfolioPctDisplay": "0.30",
+            "valueCents": "42491"
           },
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.1239",
-            "portfolioPct": "0.2203",
+            "portfolioPct": "0.2168",
             "portfolioPctDisplay": "0.22",
             "valueCents": "31239"
           },
@@ -685,7 +660,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.3748",
-            "portfolioPct": "0.1057",
+            "portfolioPct": "0.1040",
             "portfolioPctDisplay": "0.10",
             "valueCents": "14992"
           },
@@ -693,90 +668,90 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.3588",
-            "portfolioPct": "0.0759",
-            "portfolioPctDisplay": "0.08",
+            "portfolioPct": "0.0747",
+            "portfolioPctDisplay": "0.07",
             "valueCents": "10764"
+          }
+        ]
+      },
+      {
+        "ticker": "LLY",
+        "name": "Eli Lilly & Co",
+        "portfolioPct": "0.6776",
+        "portfolioPctDisplay": "0.68",
+        "valueCents": "97655",
+        "children": [
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "1.4045",
+            "portfolioPct": "0.3898",
+            "portfolioPctDisplay": "0.39",
+            "valueCents": "56180"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "1.3825",
+            "portfolioPct": "0.2878",
+            "portfolioPctDisplay": "0.29",
+            "valueCents": "41475"
           }
         ]
       },
       {
         "ticker": "INTC",
         "name": "Intel Corp",
-        "portfolioPct": "0.6610",
-        "portfolioPctDisplay": "0.66",
-        "valueCents": "93718",
+        "portfolioPct": "0.6715",
+        "portfolioPctDisplay": "0.67",
+        "valueCents": "96772",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.3484",
-            "portfolioPct": "0.3008",
-            "portfolioPctDisplay": "0.30",
-            "valueCents": "42650"
+            "portfolioPct": "0.3171",
+            "portfolioPctDisplay": "0.32",
+            "valueCents": "45704"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.7757",
-            "portfolioPct": "0.2188",
-            "portfolioPctDisplay": "0.22",
+            "portfolioPct": "0.2153",
+            "portfolioPctDisplay": "0.21",
             "valueCents": "31028"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.6680",
-            "portfolioPct": "0.1414",
+            "portfolioPct": "0.1391",
             "portfolioPctDisplay": "0.14",
             "valueCents": "20040"
           }
         ]
       },
       {
-        "ticker": "BRK.B",
-        "name": "Berkshire Hathaway Inc",
-        "portfolioPct": "0.6464",
-        "portfolioPctDisplay": "0.65",
-        "valueCents": "91647",
-        "children": [
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "1.2441",
-            "portfolioPct": "0.3510",
-            "portfolioPctDisplay": "0.35",
-            "valueCents": "49764"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "1.3961",
-            "portfolioPct": "0.2954",
-            "portfolioPctDisplay": "0.30",
-            "valueCents": "41883"
-          }
-        ]
-      },
-      {
         "ticker": "AMAT",
         "name": "Applied Materials Inc",
-        "portfolioPct": "0.6328",
-        "portfolioPctDisplay": "0.63",
-        "valueCents": "89720",
+        "portfolioPct": "0.6432",
+        "portfolioPctDisplay": "0.64",
+        "valueCents": "92692",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.3123",
-            "portfolioPct": "0.2928",
-            "portfolioPctDisplay": "0.29",
-            "valueCents": "41508"
+            "portfolioPct": "0.3087",
+            "portfolioPctDisplay": "0.31",
+            "valueCents": "44480"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.7931",
-            "portfolioPct": "0.2237",
+            "portfolioPct": "0.2201",
             "portfolioPctDisplay": "0.22",
             "valueCents": "31724"
           },
@@ -784,65 +759,65 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5496",
-            "portfolioPct": "0.1163",
-            "portfolioPctDisplay": "0.12",
+            "portfolioPct": "0.1144",
+            "portfolioPctDisplay": "0.11",
             "valueCents": "16488"
           }
         ]
       },
       {
-        "ticker": "JPM",
-        "name": "JPMorgan Chase & Co",
-        "portfolioPct": "0.6205",
-        "portfolioPctDisplay": "0.62",
-        "valueCents": "87987",
+        "ticker": "BRK.B",
+        "name": "Berkshire Hathaway Inc",
+        "portfolioPct": "0.6359",
+        "portfolioPctDisplay": "0.64",
+        "valueCents": "91647",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "1.1187",
-            "portfolioPct": "0.3156",
-            "portfolioPctDisplay": "0.32",
-            "valueCents": "44748"
+            "fundWeightPct": "1.2441",
+            "portfolioPct": "0.3453",
+            "portfolioPctDisplay": "0.35",
+            "valueCents": "49764"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "1.4413",
-            "portfolioPct": "0.3049",
-            "portfolioPctDisplay": "0.30",
-            "valueCents": "43239"
+            "fundWeightPct": "1.3961",
+            "portfolioPct": "0.2906",
+            "portfolioPctDisplay": "0.29",
+            "valueCents": "41883"
           }
         ]
       },
       {
         "ticker": "PLTR",
         "name": "Palantir Technologies Inc",
-        "portfolioPct": "0.6134",
-        "portfolioPctDisplay": "0.61",
-        "valueCents": "86977",
+        "portfolioPct": "0.6301",
+        "portfolioPctDisplay": "0.63",
+        "valueCents": "90809",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.6919",
-            "portfolioPct": "0.3774",
-            "portfolioPctDisplay": "0.37",
-            "valueCents": "53515"
+            "portfolioPct": "0.3979",
+            "portfolioPctDisplay": "0.40",
+            "valueCents": "57347"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.6466",
-            "portfolioPct": "0.1368",
-            "portfolioPctDisplay": "0.14",
+            "portfolioPct": "0.1346",
+            "portfolioPctDisplay": "0.13",
             "valueCents": "19398"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.3516",
-            "portfolioPct": "0.0992",
+            "portfolioPct": "0.0976",
             "portfolioPctDisplay": "0.10",
             "valueCents": "14064"
           }
@@ -851,23 +826,23 @@
       {
         "ticker": "LRCX",
         "name": "Lam Research Corp",
-        "portfolioPct": "0.6091",
-        "portfolioPctDisplay": "0.61",
-        "valueCents": "86365",
+        "portfolioPct": "0.6188",
+        "portfolioPctDisplay": "0.62",
+        "valueCents": "89181",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.2433",
-            "portfolioPct": "0.2774",
-            "portfolioPctDisplay": "0.28",
-            "valueCents": "39326"
+            "portfolioPct": "0.2924",
+            "portfolioPctDisplay": "0.29",
+            "valueCents": "42142"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.7487",
-            "portfolioPct": "0.2112",
+            "portfolioPct": "0.2078",
             "portfolioPctDisplay": "0.21",
             "valueCents": "29948"
           },
@@ -875,40 +850,65 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5697",
-            "portfolioPct": "0.1205",
+            "portfolioPct": "0.1186",
             "portfolioPctDisplay": "0.12",
             "valueCents": "17091"
           }
         ]
       },
       {
+        "ticker": "JPM",
+        "name": "JPMorgan Chase & Co",
+        "portfolioPct": "0.6105",
+        "portfolioPctDisplay": "0.61",
+        "valueCents": "87987",
+        "children": [
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "1.1187",
+            "portfolioPct": "0.3105",
+            "portfolioPctDisplay": "0.31",
+            "valueCents": "44748"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "1.4413",
+            "portfolioPct": "0.3000",
+            "portfolioPctDisplay": "0.30",
+            "valueCents": "43239"
+          }
+        ]
+      },
+      {
         "ticker": "PEP",
         "name": "PepsiCo Inc",
-        "portfolioPct": "0.5928",
-        "portfolioPctDisplay": "0.59",
-        "valueCents": "84051",
+        "portfolioPct": "0.5975",
+        "portfolioPctDisplay": "0.60",
+        "valueCents": "86109",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.6380",
-            "portfolioPct": "0.2566",
-            "portfolioPctDisplay": "0.26",
+            "portfolioPct": "0.2524",
+            "portfolioPctDisplay": "0.25",
             "valueCents": "36380"
           },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.9089",
-            "portfolioPct": "0.2028",
-            "portfolioPctDisplay": "0.20",
-            "valueCents": "28749"
+            "portfolioPct": "0.2138",
+            "portfolioPctDisplay": "0.22",
+            "valueCents": "30807"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2557",
-            "portfolioPct": "0.0721",
+            "portfolioPct": "0.0710",
             "portfolioPctDisplay": "0.07",
             "valueCents": "10228"
           },
@@ -916,7 +916,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.2898",
-            "portfolioPct": "0.0613",
+            "portfolioPct": "0.0603",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8694"
           }
@@ -925,23 +925,23 @@
       {
         "ticker": "MRK",
         "name": "Merck & Co Inc",
-        "portfolioPct": "0.5761",
-        "portfolioPctDisplay": "0.58",
+        "portfolioPct": "0.5668",
+        "portfolioPctDisplay": "0.57",
         "valueCents": "81682",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "4.7600",
-            "portfolioPct": "0.3357",
-            "portfolioPctDisplay": "0.34",
+            "portfolioPct": "0.3303",
+            "portfolioPctDisplay": "0.33",
             "valueCents": "47600"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.4385",
-            "portfolioPct": "0.1237",
+            "portfolioPct": "0.1217",
             "portfolioPctDisplay": "0.12",
             "valueCents": "17540"
           },
@@ -949,7 +949,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5514",
-            "portfolioPct": "0.1167",
+            "portfolioPct": "0.1148",
             "portfolioPctDisplay": "0.12",
             "valueCents": "16542"
           }
@@ -958,23 +958,23 @@
       {
         "ticker": "UNH",
         "name": "UnitedHealth Group Inc",
-        "portfolioPct": "0.5293",
-        "portfolioPctDisplay": "0.53",
+        "portfolioPct": "0.5208",
+        "portfolioPctDisplay": "0.52",
         "valueCents": "75053",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.8164",
-            "portfolioPct": "0.2692",
-            "portfolioPctDisplay": "0.27",
+            "portfolioPct": "0.2648",
+            "portfolioPctDisplay": "0.26",
             "valueCents": "38164"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.5215",
-            "portfolioPct": "0.1471",
+            "portfolioPct": "0.1448",
             "portfolioPctDisplay": "0.15",
             "valueCents": "20860"
           },
@@ -982,7 +982,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5343",
-            "portfolioPct": "0.1130",
+            "portfolioPct": "0.1112",
             "portfolioPctDisplay": "0.11",
             "valueCents": "16029"
           }
@@ -991,23 +991,23 @@
       {
         "ticker": "CVX",
         "name": "Chevron Corp",
-        "portfolioPct": "0.5288",
-        "portfolioPctDisplay": "0.53",
+        "portfolioPct": "0.5202",
+        "portfolioPctDisplay": "0.52",
         "valueCents": "74974",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "4.0149",
-            "portfolioPct": "0.2832",
-            "portfolioPctDisplay": "0.29",
+            "portfolioPct": "0.2786",
+            "portfolioPctDisplay": "0.28",
             "valueCents": "40149"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5831",
-            "portfolioPct": "0.1234",
+            "portfolioPct": "0.1214",
             "portfolioPctDisplay": "0.12",
             "valueCents": "17493"
           },
@@ -1015,16 +1015,49 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.4333",
-            "portfolioPct": "0.1222",
+            "portfolioPct": "0.1202",
             "portfolioPctDisplay": "0.12",
             "valueCents": "17332"
           }
         ]
       },
       {
+        "ticker": "PANW",
+        "name": "Palo Alto Networks Inc",
+        "portfolioPct": "0.5100",
+        "portfolioPctDisplay": "0.51",
+        "valueCents": "73503",
+        "children": [
+          {
+            "sourceTicker": "QQQ",
+            "sourceName": "Invesco QQQ Trust",
+            "fundWeightPct": "1.3004",
+            "portfolioPct": "0.3058",
+            "portfolioPctDisplay": "0.30",
+            "valueCents": "44077"
+          },
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "0.3845",
+            "portfolioPct": "0.1067",
+            "portfolioPctDisplay": "0.11",
+            "valueCents": "15380"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "0.4682",
+            "portfolioPct": "0.0975",
+            "portfolioPctDisplay": "0.10",
+            "valueCents": "14046"
+          }
+        ]
+      },
+      {
         "ticker": "HD",
         "name": "Home Depot Inc/The",
-        "portfolioPct": "0.5144",
+        "portfolioPct": "0.5061",
         "portfolioPctDisplay": "0.51",
         "valueCents": "72933",
         "children": [
@@ -1032,7 +1065,7 @@
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.8702",
-            "portfolioPct": "0.2730",
+            "portfolioPct": "0.2686",
             "portfolioPctDisplay": "0.27",
             "valueCents": "38702"
           },
@@ -1040,7 +1073,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.4858",
-            "portfolioPct": "0.1370",
+            "portfolioPct": "0.1348",
             "portfolioPctDisplay": "0.14",
             "valueCents": "19432"
           },
@@ -1048,7 +1081,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.4933",
-            "portfolioPct": "0.1044",
+            "portfolioPct": "0.1027",
             "portfolioPctDisplay": "0.10",
             "valueCents": "14799"
           }
@@ -1057,15 +1090,15 @@
       {
         "ticker": "KO",
         "name": "Coca-Cola Co/The",
-        "portfolioPct": "0.5122",
-        "portfolioPctDisplay": "0.51",
+        "portfolioPct": "0.5039",
+        "portfolioPctDisplay": "0.50",
         "valueCents": "72620",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "4.1600",
-            "portfolioPct": "0.2934",
+            "portfolioPct": "0.2887",
             "portfolioPctDisplay": "0.29",
             "valueCents": "41600"
           },
@@ -1073,7 +1106,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5188",
-            "portfolioPct": "0.1098",
+            "portfolioPct": "0.1080",
             "portfolioPctDisplay": "0.11",
             "valueCents": "15564"
           },
@@ -1081,8 +1114,8 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.3864",
-            "portfolioPct": "0.1090",
-            "portfolioPctDisplay": "0.11",
+            "portfolioPct": "0.1072",
+            "portfolioPctDisplay": "0.10",
             "valueCents": "15456"
           }
         ]
@@ -1090,23 +1123,23 @@
       {
         "ticker": "PG",
         "name": "Procter & Gamble Co/The",
-        "portfolioPct": "0.5109",
-        "portfolioPctDisplay": "0.51",
+        "portfolioPct": "0.5026",
+        "portfolioPctDisplay": "0.50",
         "valueCents": "72435",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.8249",
-            "portfolioPct": "0.2698",
-            "portfolioPctDisplay": "0.27",
+            "portfolioPct": "0.2654",
+            "portfolioPctDisplay": "0.26",
             "valueCents": "38249"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.4717",
-            "portfolioPct": "0.1331",
+            "portfolioPct": "0.1309",
             "portfolioPctDisplay": "0.13",
             "valueCents": "18868"
           },
@@ -1114,73 +1147,40 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5106",
-            "portfolioPct": "0.1080",
+            "portfolioPct": "0.1063",
             "portfolioPctDisplay": "0.11",
             "valueCents": "15318"
           }
         ]
       },
       {
-        "ticker": "PANW",
-        "name": "Palo Alto Networks Inc",
-        "portfolioPct": "0.4976",
-        "portfolioPctDisplay": "0.50",
-        "valueCents": "70558",
-        "children": [
-          {
-            "sourceTicker": "QQQ",
-            "sourceName": "Invesco QQQ Trust",
-            "fundWeightPct": "1.3004",
-            "portfolioPct": "0.2901",
-            "portfolioPctDisplay": "0.29",
-            "valueCents": "41132"
-          },
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "0.3845",
-            "portfolioPct": "0.1085",
-            "portfolioPctDisplay": "0.11",
-            "valueCents": "15380"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "0.4682",
-            "portfolioPct": "0.0990",
-            "portfolioPctDisplay": "0.10",
-            "valueCents": "14046"
-          }
-        ]
-      },
-      {
         "ticker": "NFLX",
         "name": "Netflix Inc",
-        "portfolioPct": "0.4871",
-        "portfolioPctDisplay": "0.49",
-        "valueCents": "69066",
+        "portfolioPct": "0.4976",
+        "portfolioPctDisplay": "0.50",
+        "valueCents": "71714",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.1692",
-            "portfolioPct": "0.2608",
-            "portfolioPctDisplay": "0.26",
-            "valueCents": "36982"
+            "portfolioPct": "0.2750",
+            "portfolioPctDisplay": "0.28",
+            "valueCents": "39630"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.4154",
-            "portfolioPct": "0.1172",
-            "portfolioPctDisplay": "0.12",
+            "portfolioPct": "0.1153",
+            "portfolioPctDisplay": "0.11",
             "valueCents": "16616"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.5156",
-            "portfolioPct": "0.1091",
+            "portfolioPct": "0.1073",
             "portfolioPctDisplay": "0.11",
             "valueCents": "15468"
           }
@@ -1189,31 +1189,31 @@
       {
         "ticker": "QCOM",
         "name": "QUALCOMM Inc",
-        "portfolioPct": "0.4868",
+        "portfolioPct": "0.4913",
         "portfolioPctDisplay": "0.49",
-        "valueCents": "69022",
+        "valueCents": "70806",
         "children": [
-          {
-            "sourceTicker": "SCHD",
-            "sourceName": "Schwab U.S. Dividend Equity ETF",
-            "fundWeightPct": "2.5195",
-            "portfolioPct": "0.1777",
-            "portfolioPctDisplay": "0.18",
-            "valueCents": "25195"
-          },
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.7878",
-            "portfolioPct": "0.1757",
-            "portfolioPctDisplay": "0.18",
-            "valueCents": "24918"
+            "portfolioPct": "0.1853",
+            "portfolioPctDisplay": "0.19",
+            "valueCents": "26702"
+          },
+          {
+            "sourceTicker": "SCHD",
+            "sourceName": "Schwab U.S. Dividend Equity ETF",
+            "fundWeightPct": "2.5195",
+            "portfolioPct": "0.1748",
+            "portfolioPctDisplay": "0.17",
+            "valueCents": "25195"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2691",
-            "portfolioPct": "0.0759",
+            "portfolioPct": "0.0747",
             "portfolioPctDisplay": "0.07",
             "valueCents": "10764"
           },
@@ -1221,7 +1221,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.2715",
-            "portfolioPct": "0.0575",
+            "portfolioPct": "0.0565",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8145"
           }
@@ -1230,7 +1230,7 @@
       {
         "ticker": "ABT",
         "name": "Abbott Laboratories",
-        "portfolioPct": "0.4531",
+        "portfolioPct": "0.4457",
         "portfolioPctDisplay": "0.45",
         "valueCents": "64241",
         "children": [
@@ -1238,7 +1238,7 @@
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "4.6793",
-            "portfolioPct": "0.3300",
+            "portfolioPct": "0.3247",
             "portfolioPctDisplay": "0.33",
             "valueCents": "46793"
           },
@@ -1246,7 +1246,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2184",
-            "portfolioPct": "0.0616",
+            "portfolioPct": "0.0606",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8736"
           },
@@ -1254,7 +1254,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.2904",
-            "portfolioPct": "0.0615",
+            "portfolioPct": "0.0604",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8712"
           }
@@ -1263,7 +1263,7 @@
       {
         "ticker": "JNJ",
         "name": "Johnson & Johnson",
-        "portfolioPct": "0.4429",
+        "portfolioPct": "0.4357",
         "portfolioPctDisplay": "0.44",
         "valueCents": "62795",
         "children": [
@@ -1271,7 +1271,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.8447",
-            "portfolioPct": "0.2383",
+            "portfolioPct": "0.2344",
             "portfolioPctDisplay": "0.24",
             "valueCents": "33788"
           },
@@ -1279,16 +1279,49 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.9669",
-            "portfolioPct": "0.2046",
+            "portfolioPct": "0.2013",
             "portfolioPctDisplay": "0.20",
             "valueCents": "29007"
           }
         ]
       },
       {
+        "ticker": "KLAC",
+        "name": "KLA Corp",
+        "portfolioPct": "0.4325",
+        "portfolioPctDisplay": "0.43",
+        "valueCents": "62332",
+        "children": [
+          {
+            "sourceTicker": "QQQ",
+            "sourceName": "Invesco QQQ Trust",
+            "fundWeightPct": "0.8899",
+            "portfolioPct": "0.2093",
+            "portfolioPctDisplay": "0.21",
+            "valueCents": "30163"
+          },
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "0.5445",
+            "portfolioPct": "0.1511",
+            "portfolioPctDisplay": "0.15",
+            "valueCents": "21780"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "0.3463",
+            "portfolioPct": "0.0721",
+            "portfolioPctDisplay": "0.07",
+            "valueCents": "10389"
+          }
+        ]
+      },
+      {
         "ticker": "XOM",
         "name": "ExxonMobil Holdings Corp",
-        "portfolioPct": "0.4341",
+        "portfolioPct": "0.4271",
         "portfolioPctDisplay": "0.43",
         "valueCents": "61556",
         "children": [
@@ -1296,7 +1329,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.7829",
-            "portfolioPct": "0.2208",
+            "portfolioPct": "0.2173",
             "portfolioPctDisplay": "0.22",
             "valueCents": "31316"
           },
@@ -1304,90 +1337,32 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "1.0080",
-            "portfolioPct": "0.2133",
+            "portfolioPct": "0.2098",
             "portfolioPctDisplay": "0.21",
             "valueCents": "30240"
           }
         ]
       },
       {
-        "ticker": "KLAC",
-        "name": "KLA Corp",
-        "portfolioPct": "0.4254",
-        "portfolioPctDisplay": "0.43",
-        "valueCents": "60317",
-        "children": [
-          {
-            "sourceTicker": "QQQ",
-            "sourceName": "Invesco QQQ Trust",
-            "fundWeightPct": "0.8899",
-            "portfolioPct": "0.1985",
-            "portfolioPctDisplay": "0.20",
-            "valueCents": "28148"
-          },
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "0.5445",
-            "portfolioPct": "0.1536",
-            "portfolioPctDisplay": "0.16",
-            "valueCents": "21780"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "0.3463",
-            "portfolioPct": "0.0733",
-            "portfolioPctDisplay": "0.07",
-            "valueCents": "10389"
-          }
-        ]
-      },
-      {
-        "ticker": "V",
-        "name": "Visa Inc",
-        "portfolioPct": "0.4189",
-        "portfolioPctDisplay": "0.42",
-        "valueCents": "59395",
-        "children": [
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "0.7714",
-            "portfolioPct": "0.2176",
-            "portfolioPctDisplay": "0.22",
-            "valueCents": "30856"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "0.9513",
-            "portfolioPct": "0.2013",
-            "portfolioPctDisplay": "0.20",
-            "valueCents": "28539"
-          }
-        ]
-      },
-      {
         "ticker": "LIN",
         "name": "Linde PLC",
-        "portfolioPct": "0.4131",
-        "portfolioPctDisplay": "0.41",
-        "valueCents": "58576",
+        "portfolioPct": "0.4239",
+        "portfolioPctDisplay": "0.42",
+        "valueCents": "61086",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "1.1082",
-            "portfolioPct": "0.2472",
-            "portfolioPctDisplay": "0.25",
-            "valueCents": "35052"
+            "portfolioPct": "0.2607",
+            "portfolioPctDisplay": "0.26",
+            "valueCents": "37562"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.3316",
-            "portfolioPct": "0.0935",
+            "portfolioPct": "0.0920",
             "portfolioPctDisplay": "0.09",
             "valueCents": "13264"
           },
@@ -1395,32 +1370,90 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.3420",
-            "portfolioPct": "0.0724",
+            "portfolioPct": "0.0712",
             "portfolioPctDisplay": "0.07",
             "valueCents": "10260"
           }
         ]
       },
       {
+        "ticker": "CRWD",
+        "name": "Crowdstrike Holdings Inc",
+        "portfolioPct": "0.4127",
+        "portfolioPctDisplay": "0.41",
+        "valueCents": "59472",
+        "children": [
+          {
+            "sourceTicker": "QQQ",
+            "sourceName": "Invesco QQQ Trust",
+            "fundWeightPct": "1.1392",
+            "portfolioPct": "0.2679",
+            "portfolioPctDisplay": "0.27",
+            "valueCents": "38613"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "0.3553",
+            "portfolioPct": "0.0740",
+            "portfolioPctDisplay": "0.07",
+            "valueCents": "10659"
+          },
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "0.2550",
+            "portfolioPct": "0.0708",
+            "portfolioPctDisplay": "0.07",
+            "valueCents": "10200"
+          }
+        ]
+      },
+      {
+        "ticker": "V",
+        "name": "Visa Inc",
+        "portfolioPct": "0.4121",
+        "portfolioPctDisplay": "0.41",
+        "valueCents": "59395",
+        "children": [
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "0.7714",
+            "portfolioPct": "0.2141",
+            "portfolioPctDisplay": "0.21",
+            "valueCents": "30856"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "0.9513",
+            "portfolioPct": "0.1980",
+            "portfolioPctDisplay": "0.20",
+            "valueCents": "28539"
+          }
+        ]
+      },
+      {
         "ticker": "VZ",
         "name": "Verizon Communications Inc",
-        "portfolioPct": "0.4082",
-        "portfolioPctDisplay": "0.41",
+        "portfolioPct": "0.4016",
+        "portfolioPctDisplay": "0.40",
         "valueCents": "57880",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.9620",
-            "portfolioPct": "0.2794",
-            "portfolioPctDisplay": "0.28",
+            "portfolioPct": "0.2749",
+            "portfolioPctDisplay": "0.27",
             "valueCents": "39620"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.3156",
-            "portfolioPct": "0.0668",
+            "portfolioPct": "0.0657",
             "portfolioPctDisplay": "0.07",
             "valueCents": "9468"
           },
@@ -1428,57 +1461,24 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2198",
-            "portfolioPct": "0.0620",
+            "portfolioPct": "0.0610",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8792"
           }
         ]
       },
       {
-        "ticker": "CRWD",
-        "name": "Crowdstrike Holdings Inc",
-        "portfolioPct": "0.4012",
-        "portfolioPctDisplay": "0.40",
-        "valueCents": "56892",
-        "children": [
-          {
-            "sourceTicker": "QQQ",
-            "sourceName": "Invesco QQQ Trust",
-            "fundWeightPct": "1.1392",
-            "portfolioPct": "0.2541",
-            "portfolioPctDisplay": "0.25",
-            "valueCents": "36033"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "0.3553",
-            "portfolioPct": "0.0752",
-            "portfolioPctDisplay": "0.08",
-            "valueCents": "10659"
-          },
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "0.2550",
-            "portfolioPct": "0.0719",
-            "portfolioPctDisplay": "0.07",
-            "valueCents": "10200"
-          }
-        ]
-      },
-      {
         "ticker": "ADP",
         "name": "Automatic Data Processing Inc",
-        "portfolioPct": "0.3949",
-        "portfolioPctDisplay": "0.39",
-        "valueCents": "55999",
+        "portfolioPct": "0.3975",
+        "portfolioPctDisplay": "0.40",
+        "valueCents": "57289",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "2.7844",
-            "portfolioPct": "0.1963",
+            "portfolioPct": "0.1932",
             "portfolioPctDisplay": "0.19",
             "valueCents": "27844"
           },
@@ -1486,15 +1486,15 @@
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.5698",
-            "portfolioPct": "0.1271",
-            "portfolioPctDisplay": "0.13",
-            "valueCents": "18023"
+            "portfolioPct": "0.1340",
+            "portfolioPctDisplay": "0.14",
+            "valueCents": "19313"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.1728",
-            "portfolioPct": "0.0366",
+            "portfolioPct": "0.0360",
             "portfolioPctDisplay": "0.04",
             "valueCents": "5184"
           },
@@ -1502,7 +1502,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.1237",
-            "portfolioPct": "0.0349",
+            "portfolioPct": "0.0343",
             "portfolioPctDisplay": "0.03",
             "valueCents": "4948"
           }
@@ -1511,23 +1511,23 @@
       {
         "ticker": "COP",
         "name": "ConocoPhillips",
-        "portfolioPct": "0.3781",
-        "portfolioPctDisplay": "0.38",
+        "portfolioPct": "0.3720",
+        "portfolioPctDisplay": "0.37",
         "valueCents": "53613",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "3.9292",
-            "portfolioPct": "0.2771",
-            "portfolioPctDisplay": "0.28",
+            "portfolioPct": "0.2726",
+            "portfolioPctDisplay": "0.27",
             "valueCents": "39292"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.2439",
-            "portfolioPct": "0.0516",
+            "portfolioPct": "0.0508",
             "portfolioPctDisplay": "0.05",
             "valueCents": "7317"
           },
@@ -1535,7 +1535,7 @@
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.1751",
-            "portfolioPct": "0.0494",
+            "portfolioPct": "0.0486",
             "portfolioPctDisplay": "0.05",
             "valueCents": "7004"
           }
@@ -1544,23 +1544,23 @@
       {
         "ticker": "GILD",
         "name": "Gilead Sciences Inc",
-        "portfolioPct": "0.3386",
-        "portfolioPctDisplay": "0.34",
-        "valueCents": "48011",
+        "portfolioPct": "0.3486",
+        "portfolioPctDisplay": "0.35",
+        "valueCents": "50239",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.9835",
-            "portfolioPct": "0.2194",
-            "portfolioPctDisplay": "0.22",
-            "valueCents": "31108"
+            "portfolioPct": "0.2313",
+            "portfolioPctDisplay": "0.23",
+            "valueCents": "33336"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2167",
-            "portfolioPct": "0.0611",
+            "portfolioPct": "0.0602",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8668"
           },
@@ -1568,7 +1568,7 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.2745",
-            "portfolioPct": "0.0581",
+            "portfolioPct": "0.0571",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8235"
           }
@@ -1577,31 +1577,31 @@
       {
         "ticker": "ADI",
         "name": "Analog Devices Inc",
-        "portfolioPct": "0.3257",
+        "portfolioPct": "0.3341",
         "portfolioPctDisplay": "0.33",
-        "valueCents": "46185",
+        "valueCents": "48153",
         "children": [
           {
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.8688",
-            "portfolioPct": "0.1938",
-            "portfolioPctDisplay": "0.19",
-            "valueCents": "27480"
+            "portfolioPct": "0.2043",
+            "portfolioPctDisplay": "0.20",
+            "valueCents": "29448"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.2673",
-            "portfolioPct": "0.0754",
-            "portfolioPctDisplay": "0.08",
+            "portfolioPct": "0.0742",
+            "portfolioPctDisplay": "0.07",
             "valueCents": "10692"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.2671",
-            "portfolioPct": "0.0565",
+            "portfolioPct": "0.0556",
             "portfolioPctDisplay": "0.06",
             "valueCents": "8013"
           }
@@ -1610,15 +1610,15 @@
       {
         "ticker": "SNDK",
         "name": "Sandisk Corp",
-        "portfolioPct": "0.3244",
-        "portfolioPctDisplay": "0.32",
-        "valueCents": "45998",
+        "portfolioPct": "0.3275",
+        "portfolioPctDisplay": "0.33",
+        "valueCents": "47206",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.4652",
-            "portfolioPct": "0.1312",
+            "portfolioPct": "0.1291",
             "portfolioPctDisplay": "0.13",
             "valueCents": "18608"
           },
@@ -1626,65 +1626,32 @@
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.5335",
-            "portfolioPct": "0.1190",
-            "portfolioPctDisplay": "0.12",
-            "valueCents": "16875"
+            "portfolioPct": "0.1255",
+            "portfolioPctDisplay": "0.13",
+            "valueCents": "18083"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.3505",
-            "portfolioPct": "0.0742",
+            "portfolioPct": "0.0729",
             "portfolioPctDisplay": "0.07",
             "valueCents": "10515"
           }
         ]
       },
       {
-        "ticker": "BMY",
-        "name": "Bristol-Myers Squibb Co",
-        "portfolioPct": "0.3237",
-        "portfolioPctDisplay": "0.32",
-        "valueCents": "45898",
-        "children": [
-          {
-            "sourceTicker": "SCHD",
-            "sourceName": "Schwab U.S. Dividend Equity ETF",
-            "fundWeightPct": "3.3211",
-            "portfolioPct": "0.2342",
-            "portfolioPctDisplay": "0.23",
-            "valueCents": "33211"
-          },
-          {
-            "sourceTicker": "VTI",
-            "sourceName": "Vanguard Total Stock Market ETF",
-            "fundWeightPct": "0.1626",
-            "portfolioPct": "0.0459",
-            "portfolioPctDisplay": "0.05",
-            "valueCents": "6504"
-          },
-          {
-            "sourceTicker": "FXAIX",
-            "sourceName": "Fidelity 500 Index Fund",
-            "fundWeightPct": "0.2061",
-            "portfolioPct": "0.0436",
-            "portfolioPctDisplay": "0.04",
-            "valueCents": "6183"
-          }
-        ]
-      },
-      {
         "ticker": "CMCSA",
         "name": "Comcast Corp",
-        "portfolioPct": "0.3208",
+        "portfolioPct": "0.3222",
         "portfolioPctDisplay": "0.32",
-        "valueCents": "45480",
+        "valueCents": "46430",
         "children": [
           {
             "sourceTicker": "SCHD",
             "sourceName": "Schwab U.S. Dividend Equity ETF",
             "fundWeightPct": "2.3087",
-            "portfolioPct": "0.1629",
+            "portfolioPct": "0.1602",
             "portfolioPctDisplay": "0.16",
             "valueCents": "23087"
           },
@@ -1692,40 +1659,73 @@
             "sourceTicker": "QQQ",
             "sourceName": "Invesco QQQ Trust",
             "fundWeightPct": "0.4193",
-            "portfolioPct": "0.0935",
-            "portfolioPctDisplay": "0.09",
-            "valueCents": "13262"
+            "portfolioPct": "0.0986",
+            "portfolioPctDisplay": "0.10",
+            "valueCents": "14212"
           },
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.1208",
-            "portfolioPct": "0.0341",
-            "portfolioPctDisplay": "0.04",
+            "portfolioPct": "0.0335",
+            "portfolioPctDisplay": "0.03",
             "valueCents": "4832"
           },
           {
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.1433",
-            "portfolioPct": "0.0303",
+            "portfolioPct": "0.0299",
             "portfolioPctDisplay": "0.03",
             "valueCents": "4299"
           }
         ]
       },
       {
+        "ticker": "BMY",
+        "name": "Bristol-Myers Squibb Co",
+        "portfolioPct": "0.3185",
+        "portfolioPctDisplay": "0.32",
+        "valueCents": "45898",
+        "children": [
+          {
+            "sourceTicker": "SCHD",
+            "sourceName": "Schwab U.S. Dividend Equity ETF",
+            "fundWeightPct": "3.3211",
+            "portfolioPct": "0.2305",
+            "portfolioPctDisplay": "0.23",
+            "valueCents": "33211"
+          },
+          {
+            "sourceTicker": "VTI",
+            "sourceName": "Vanguard Total Stock Market ETF",
+            "fundWeightPct": "0.1626",
+            "portfolioPct": "0.0451",
+            "portfolioPctDisplay": "0.05",
+            "valueCents": "6504"
+          },
+          {
+            "sourceTicker": "FXAIX",
+            "sourceName": "Fidelity 500 Index Fund",
+            "fundWeightPct": "0.2061",
+            "portfolioPct": "0.0429",
+            "portfolioPctDisplay": "0.04",
+            "valueCents": "6183"
+          }
+        ]
+      },
+      {
         "ticker": "ABBV",
         "name": "AbbVie Inc",
-        "portfolioPct": "0.3181",
-        "portfolioPctDisplay": "0.32",
+        "portfolioPct": "0.3130",
+        "portfolioPctDisplay": "0.31",
         "valueCents": "45107",
         "children": [
           {
             "sourceTicker": "VTI",
             "sourceName": "Vanguard Total Stock Market ETF",
             "fundWeightPct": "0.6143",
-            "portfolioPct": "0.1733",
+            "portfolioPct": "0.1705",
             "portfolioPctDisplay": "0.17",
             "valueCents": "24572"
           },
@@ -1733,19 +1733,19 @@
             "sourceTicker": "FXAIX",
             "sourceName": "Fidelity 500 Index Fund",
             "fundWeightPct": "0.6845",
-            "portfolioPct": "0.1448",
-            "portfolioPctDisplay": "0.15",
+            "portfolioPct": "0.1425",
+            "portfolioPctDisplay": "0.14",
             "valueCents": "20535"
           }
         ]
       }
     ],
     "coverage": {
-      "lookThroughPct": "89.1659",
-      "otherPct": "10.8341",
-      "fundCoveredPct": "87.8689",
-      "fundOtherPct": "12.1311",
-      "equityLookThroughPct": "99.8103",
+      "lookThroughPct": "89.3375",
+      "otherPct": "10.6625",
+      "fundCoveredPct": "88.0779",
+      "fundOtherPct": "11.9221",
+      "equityLookThroughPct": "99.8110",
       "items": [
         {
           "ticker": "BND",
@@ -1824,9 +1824,9 @@
     "allocation": {
       "portfolio": {
         "cash": "0.2",
-        "usStock": "87.1",
+        "usStock": "87.3",
         "nonUsStock": "2.2",
-        "bond": "10.5",
+        "bond": "10.3",
         "other": "0.0"
       },
       "benchmark": {
@@ -1841,9 +1841,9 @@
       "portfolio": {
         "cells": {
           "large": {
-            "value": "16.5",
-            "blend": "26.5",
-            "growth": "35.7"
+            "value": "16.6",
+            "blend": "26.6",
+            "growth": "35.6"
           },
           "mid": {
             "value": "4.9",
@@ -1852,7 +1852,7 @@
           },
           "small": {
             "value": "1.1",
-            "blend": "1.0",
+            "blend": "0.9",
             "growth": "1.0"
           }
         },
@@ -1888,20 +1888,20 @@
         "leaves": {
           "basicMaterials": "1.2",
           "consumerCyclical": "8.3",
-          "financialServices": "7.3",
+          "financialServices": "7.2",
           "realEstate": "1.1",
-          "communicationServices": "8.0",
-          "energy": "3.5",
+          "communicationServices": "8.1",
+          "energy": "3.4",
           "industrials": "6.5",
-          "technology": "48.6",
+          "technology": "48.8",
           "consumerDefensive": "5.8",
-          "healthcare": "8.3",
+          "healthcare": "8.2",
           "utilities": "1.4"
         },
         "groups": {
-          "cyclical": "17.9",
-          "sensitive": "66.6",
-          "defensive": "15.5"
+          "cyclical": "17.8",
+          "sensitive": "66.8",
+          "defensive": "15.4"
         },
         "notClassified": "0.0"
       },
@@ -1971,11 +1971,11 @@
     },
     "valuation": {
       "portfolio": {
-        "marketCapMil": "706760.98",
-        "pe": "24.69",
-        "pb": "5.82",
-        "ps": "3.80",
-        "pcf": "17.67"
+        "marketCapMil": "717722.19",
+        "pe": "24.72",
+        "pb": "5.86",
+        "ps": "3.83",
+        "pcf": "17.75"
       },
       "benchmark": {
         "marketCapMil": "1438053.80",
@@ -1987,13 +1987,13 @@
     },
     "fees": {
       "portfolio": {
-        "expenseRatioPct": "0.0592",
-        "feeCents": "8393",
+        "expenseRatioPct": "0.0611",
+        "feeCents": "8801",
         "unknownTickers": []
       },
       "benchmark": {
         "expenseRatioPct": "0.0945",
-        "feeCents": "13399",
+        "feeCents": "13619",
         "unknownTickers": []
       }
     },

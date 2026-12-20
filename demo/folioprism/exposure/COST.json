@@ -1,26 +1,26 @@
 {
-  "asOf": "2026-12-11T03:09:39.031Z",
-  "priceTime": "2026-12-11T01:02:36.000Z",
-  "coveragePct": "99.8103",
+  "asOf": "2026-12-20T00:23:29.664Z",
+  "priceTime": "2026-12-19T01:02:02.000Z",
+  "coveragePct": "99.8110",
   "mergeShareClasses": false,
   "results": [
     {
       "ticker": "COST",
       "held": true,
-      "totalPct": "0.8049",
+      "totalPct": "0.8277",
       "directPct": "0.0000",
       "viaFunds": [
         {
           "fund": "QQQ",
-          "pct": "0.5092"
+          "pct": "0.5369"
         },
         {
           "fund": "VTI",
-          "pct": "0.1618"
+          "pct": "0.1591"
         },
         {
           "fund": "FXAIX",
-          "pct": "0.1339"
+          "pct": "0.1317"
         }
       ],
       "inTop50": true,

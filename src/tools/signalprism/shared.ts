@@ -26,7 +26,7 @@ export const INVESTOR_LINE_NOTICE = "Superinvestor and Big investors lines (whic
 export const FILING_WORDS =
   "13D = activist stake filing (over 5%); 13G = passive stake filing (over 5%); 13F = quarterly holdings report of US-listed stocks, up to 45 days old. These are past positions from public filings, not recommendations.";
 
-export const EXCLUDED_TEXT = "excluded in your settings";
+export const EXCLUDED_TEXT = "excluded issuer (no alerts or badge for this investor)";
 
 export const F13_WORDS = "quarterly holdings report of US-listed stocks, up to 45 days old";
 
@@ -83,13 +83,13 @@ function heldText(heldVia: SignalItem["held_via"]): string {
 }
 
 /** A decimal string rounded to one place, exact; "-0.0" becomes "0.0". */
-function oneDecimal(value: string): string {
+export function oneDecimal(value: string): string {
   const d = new Decimal(value).toDecimalPlaces(1);
   return d.isZero() ? "0.0" : d.toFixed(1);
 }
 
 /** A decimal string rounded to one place with an explicit sign: "+6.1", "-2.3", "0.0" (never "-0.0"). */
-function signedOneDecimal(value: string): string {
+export function signedOneDecimal(value: string): string {
   const text = oneDecimal(value);
   return text === "0.0" || text.startsWith("-") ? text : `+${text}`;
 }

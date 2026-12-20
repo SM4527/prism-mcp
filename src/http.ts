@@ -16,9 +16,16 @@ export class FormatMismatchError extends PrismAppError {
   name = "FormatMismatchError";
 }
 
-/** The app answered 404 and the caller supplied the message to show for it. */
+/** The app answered 404 and the caller supplied the message to show for it; `body` is the JSON it sent, if any. */
 export class NotFoundError extends PrismAppError {
   name = "NotFoundError";
+
+  constructor(
+    message: string,
+    readonly body?: unknown,
+  ) {
+    super(message);
+  }
 }
 
 export interface GetOptions {
@@ -44,7 +51,7 @@ export async function networkJson(baseUrl: string, path: string, options: GetOpt
   } catch (error) {
     throw connectionError(error, url, options);
   }
-  if (response.status === 404 && options.notFound) throw new NotFoundError(options.notFound);
+  if (response.status === 404 && options.notFound) throw new NotFoundError(options.notFound, await response.json().catch(() => undefined));
   if (!response.ok) throw new PrismAppError(`${options.app} returned HTTP ${response.status} for ${url.pathname}`);
   try {
     return await response.json();
