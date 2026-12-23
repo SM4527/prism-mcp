@@ -27,6 +27,8 @@
 
 *`prism_status`: which apps are up, which stack, which tools.*
 
+Screenshots use sample data; percentages and dates change over time.
+
 ## Ticker overview
 
 `prism_ticker_overview` answers "what do I know about TICKER?" in one call: your exposure (directly and through funds), insider signals, clusters and valuation. If one app is off or down it still returns the other half and says why. Round trips (bought and sold the same day) are listed but never called buys.
@@ -40,32 +42,11 @@ Since v0.6.0, stocks beyond the Top 50 show their real percentage and rank (Foli
 <img src="screenshots/overview-cat.png" alt="prism_ticker_overview for CAT, a stock held beyond the Top 50 via funds" width="640">
 
 <details>
-<summary>More overview examples</summary>
-
-<img src="screenshots/overview-hlcm-round-trip.png" alt="prism_ticker_overview for HLCM, a round trip that is not a buy" width="640">
-
-*A round trip is reported as not a buy.*
-
-<img src="screenshots/overview-unknown-ticker.png" alt="prism_ticker_overview for ZZZZ, a ticker SignalPrism does not track" width="640">
-
-*A ticker SignalPrism does not track.*
-
-</details>
-
-<details>
 <summary>More screenshots</summary>
 
-![All prism-mcp tools in LM Studio](tools-lmstudio.png)
+![SignalPrism Status page on the sample stack](signalprism-status.png)
 
-*All prism-mcp tools in LM Studio with a local Qwen3 4B (sample stacks).*
-
-![signalprism_status on the sample stack](signalprism-status.png)
-
-*signalprism_status on the sample stack, with a local Qwen3 4B in LM Studio*
-
-![folioprism_drift in LM Studio](drift-lmstudio.png)
-
-*folioprism_drift in LM Studio with a local Qwen3 4B, against FolioPrism's sample stack.*
+*SignalPrism's Status page (sample data).*
 
 </details>
 
@@ -107,10 +88,6 @@ SignalPrism tracks insider purchases from SEC Form 4 filings. It is off until yo
 ```json
 { "apps": { "signalprism": { "enabled": true } } }
 ```
-
-![SignalPrism Demo](signalprism-demo.gif)
-
-*Sample insider buys & clusters, Qwen3 4B Instruct in LM Studio*
 
 <img src="screenshots/signalprism-recent.png" alt="signalprism_recent listing insider buys in the last 30 days" width="640">
 
