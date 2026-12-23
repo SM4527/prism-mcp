@@ -17,7 +17,7 @@ Prism MCP is a read-only MCP server that connects LM Studio, Claude Desktop or a
 
 *One question, one tool call: holdings, insider buys, cluster and valuation for a ticker. Sample data.*
 
-All screenshots in this README come from the sample stacks, with Qwen3 4B in LM Studio.
+All screenshots in this README come from the sample stacks, with Qwen3 4B in LM Studio. Screenshots use sample data; percentages and dates change over time.
 
 ## Try it
 
@@ -58,11 +58,9 @@ Read-only by design: there are no tools that change anything. Editing the watch 
 <details>
 <summary>More screenshots</summary>
 
-![All prism-mcp tools in LM Studio](docs/tools-lmstudio.png)
-
 ![FolioPrism Demo](docs/demo.gif)
 
-![SignalPrism Demo](docs/signalprism-demo.gif)
+![signalprism_clusters showing an insider buying cluster](docs/screenshots/signalprism-clusters.png)
 
 ![prism_ticker_overview for CAT, a stock held beyond the Top 50 via funds](docs/screenshots/overview-cat.png)
 
