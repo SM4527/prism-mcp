@@ -7,8 +7,6 @@
 [![ci](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SM4527/prism-mcp/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/SM4527/prism-mcp?color=yellow)](LICENSE)
 
-**No need to clone:** `npx -y @smnpm1/prism-mcp --demo` runs it on bundled sample data. To connect your own FolioPrism/SignalPrism, see [docs/SETUP.md](docs/SETUP.md) (or [llms-install.md](llms-install.md) for AI agents).
-
 **Ask an AI assistant about your own portfolio and insider buys. With a local model, nothing leaves your machine.**
 
 Prism MCP is a read-only MCP server that connects LM Studio, Claude Desktop or any MCP client to your self-hosted [FolioPrism](https://github.com/SM4527/folioprism) (portfolio look-through) and [SignalPrism](https://github.com/SM4527/signalprism) (SEC Form 4 insider buys). It runs on your machine, talks only to loopback addresses, and returns percentages, not dollar amounts, by default.
@@ -19,23 +17,52 @@ Prism MCP is a read-only MCP server that connects LM Studio, Claude Desktop or a
 
 All screenshots in this README come from the sample stacks, with Qwen3 4B in LM Studio. Screenshots use sample data; percentages and dates change over time.
 
-## Try it
+## Try it with sample data
 
-Needs Node 24+. No other Prism app is needed: `--demo` answers from bundled sample data.
+Needs Node 24+. Nothing to clone, and no other Prism app is needed: `--demo` answers from bundled sample data.
+
+**1. Add it to your AI app.** In LM Studio, open `mcp.json` ([where to find it](docs/SETUP.md#setup-lm-studio-local-recommended-for-real-data)) and add this. Claude Desktop and other apps that use an `mcpServers` config take the same entry:
+
+```json
+{
+  "mcpServers": {
+    "prism": {
+      "command": "npx",
+      "args": ["-y", "@smnpm1/prism-mcp", "--demo"]
+    }
+  }
+}
+```
+
+Using Cursor? One click:
+
+[![Try the prism-mcp demo in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=prism-mcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBzbW5wbTEvcHJpc20tbWNwIiwiLS1kZW1vIl19)
+
+**2. Ask it something:**
+
+- "What do I know about AAPL?" (how much Apple the sample portfolio holds, directly and through funds)
+- "What do I know about ACMR?" (a made-up company with a cluster of insider buys)
+- "Which stocks do VTI and QQQ both hold?"
+
+Every answer starts with a DEMO DATA line.
+
+<details>
+<summary>No AI app? Call the tools by hand in MCP Inspector</summary>
 
 ```sh
 npx @modelcontextprotocol/inspector npx -y @smnpm1/prism-mcp --demo
 ```
 
-In the Inspector, call `prism_status`, then `prism_ticker_overview` with `AAPL` (look-through exposure across funds) and with `ACMR` (insider buys, cluster, valuation). Every answer starts with a DEMO DATA line.
+Call `prism_status`, then `prism_ticker_overview` with `AAPL` and with `ACMR`.
 
-Or add the demo to Cursor (Grok Build) in one click (needs Node 24+):
+</details>
 
-[![Try the prism-mcp demo in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=prism-mcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBzbW5wbTEvcHJpc20tbWNwIiwiLS1kZW1vIl19)
+Useful? A ⭐ helps other people find it. Something broken or confusing? [Tell me](https://github.com/SM4527/prism-mcp/issues/new/choose).
 
-To run against your own apps, see [docs/SETUP.md](docs/SETUP.md) (FolioPrism's sample stack, or a from-source build).
+## Use it with your own portfolio
 
-To use it from a chat app, add it to LM Studio (local, recommended for real data) or Claude Desktop: [docs/SETUP.md](docs/SETUP.md).
+1. Start [FolioPrism](https://github.com/SM4527/folioprism) and enter your holdings. Add [SignalPrism](https://github.com/SM4527/signalprism) if you want insider buys.
+2. Create a config file and swap `--demo` for `--config <path>`: [docs/SETUP.md](docs/SETUP.md). AI agents can follow [llms-install.md](llms-install.md).
 
 ## What you can ask
 
@@ -89,7 +116,7 @@ flowchart LR
 
 | App | What it adds |
 |---|---|
-| [FolioPrism](https://github.com/SM4527/folioprism) | See your real stock exposure across all your funds. Required. |
+| [FolioPrism](https://github.com/SM4527/folioprism) | See your real stock exposure across all your funds. Needed for your own data, not for the demo. |
 | [SignalPrism](https://github.com/SM4527/signalprism) | Insider buys from SEC Form 4 filings, with phone alerts. Optional. |
 | [PrismBrief](https://github.com/SM4527/prismbrief) | A scheduled weekly Markdown brief built from these same tools. |
 
@@ -111,8 +138,6 @@ Plan, code and tests written in milestone sessions with Claude Code, each milest
 ## Feedback
 
 Tried `--demo` or connected your own FolioPrism/SignalPrism? [Open an issue](https://github.com/SM4527/prism-mcp/issues/new/choose) to report a bug, tell us which local model and client worked for you (for example Qwen3 4B in LM Studio), or ask for a feature. Please leave out your own holdings and amounts; `--demo` output is fine to paste.
-
-If Prism MCP is useful to you, a ⭐ helps others find it.
 
 ## License
 
